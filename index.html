@@ -1085,6 +1085,47 @@
         letter-spacing:.08em;color:var(--lime)}
       .acc-grant{border-color:rgba(182,255,46,.6);color:var(--lime)}
       @media(min-width:760px){.aform.grant-form{grid-template-columns:minmax(0,1fr) auto}}
+
+      /* ===== reset hasła przez admina ===== */
+      .acc-actions{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+      .acc-actions .acc-del{margin-left:0}
+      .acc-reset{border-color:rgba(255,176,46,.55);color:#ffd27a}
+      .acc-reset.confirm{border-color:#ff8a8a;color:#ff9a9a}
+      .acc-reset:disabled{opacity:.55;cursor:wait}
+      .role-pill.reset-wait{border-color:rgba(255,176,46,.65);color:#ffd27a}
+      .temp-pass{border:1px solid rgba(255,176,46,.6);background:rgba(255,176,46,.08);
+        border-radius:18px;padding:18px 20px;margin:0 0 18px;color:#f3e9d2;
+        font-size:.98rem;line-height:1.6}
+      .temp-pass[hidden]{display:none}
+      .temp-pass b{color:#ffd27a}
+      .temp-pass .tp-title{display:block;font-size:1.08rem;font-weight:800;color:var(--ink);margin-bottom:4px}
+      .temp-pass-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 10px}
+      .temp-pass-value{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:1.35rem;
+        font-weight:700;letter-spacing:.04em;color:var(--ink);background:rgba(0,0,0,.35);
+        border:1px dashed rgba(255,210,122,.55);border-radius:12px;padding:10px 16px;
+        overflow-wrap:anywhere;user-select:all}
+      .temp-pass-copy{border:0;border-radius:999px;padding:12px 20px;min-height:48px;
+        background:linear-gradient(180deg,#caff5c,var(--lime) 60%,#9fe81f);color:#0a1405;
+        font-weight:800;font-size:.95rem}
+      .temp-pass-copy:active{transform:scale(.98)}
+      .temp-pass-hide{border:1px solid var(--line);background:transparent;color:#c8cec6;
+        border-radius:999px;padding:11px 18px;min-height:48px;font-weight:700;font-size:.92rem}
+      .temp-pass p{margin:0}
+      /* ekran „Ustaw nowe hasło” — blokuje stronę do czasu ustawienia hasła */
+      body.must-reset .login-screen,body.must-reset main{display:none}
+      .reset-screen{min-height:100dvh;display:flex;align-items:center;justify-content:center;
+        padding:24px 20px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+      .reset-screen[hidden]{display:none}
+      html[data-hatch-view="widget"] .reset-screen{display:none}
+      .reset-screen .login-sub b{color:var(--lime)}
+      .reset-success{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+        border:1px solid rgba(182,255,46,.6);background:rgba(182,255,46,.09);
+        border-radius:16px;padding:14px 18px;margin:16px 0 0;color:#e4f3d8;
+        font-size:.98rem;line-height:1.55}
+      .reset-success[hidden]{display:none}
+      .reset-success b{color:var(--lime)}
+      .reset-success button{margin-left:auto;border:1px solid var(--line);background:transparent;
+        color:#c8cec6;border-radius:999px;padding:8px 15px;font-weight:700;font-size:.88rem;min-height:40px}
       .widget .wlock{display:none;color:#c8cec6;font-size:.95rem;font-weight:600;line-height:1.5}
       .widget.locked .wrow,.widget.locked .wfoot{display:none}
       .widget.locked .wlock{display:block}
@@ -1353,6 +1394,7 @@
         <p class="auth-error" id="login-error" role="alert" hidden></p>
         <p class="login-foot remember-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Konto działa na każdej przeglądarce i telefonie — ten sam login i hasło wszędzie. Na tym urządzeniu strona zapamięta logowanie, więc następnym razem wejdziesz od razu, dopóki sam się nie wylogujesz.</span></p>
         <p class="login-foot">Nie masz konta? Załóż je sam na swoim urządzeniu — konto darmowe widzi pełną analizę tylko 2 meczów losowanych co 12 godzin z dzisiejszej analizy piłki (losowania o 00:00 i 12:00 czasu polskiego) — w danym oknie te same 2 mecze dla każdego darmowego użytkownika, a po 12 godzinach losowana jest kolejna para i poprzednia znika. Pełny dostęp PRO daje admin po Twoim loginie, z dowolnego miejsca.</p>
+        <p class="login-foot">Zapomniałeś hasła? Poproś admina o reset — dostaniesz hasło tymczasowe, a po zalogowaniu nim strona poprosi Cię o ustawienie nowego, własnego hasła.</p>
       </form>
 
       <form id="register-form" method="post" autocomplete="on" hidden>
@@ -1390,7 +1432,44 @@
       </div>
     </section>
 
+    <section class="reset-screen" id="reset-screen" aria-label="Ustaw nowe hasło" hidden>
+      <div class="login-card">
+      <form id="reset-pass-form" method="post" autocomplete="on">
+        <p class="login-kicker">Reset hasła</p>
+        <div class="brand login-brand" aria-hidden="true">
+          <div class="brand-name">Analityk<span class="brand-dot">.</span></div>
+          <p class="brand-by">by haribo</p>
+        </div>
+        <h1 class="register-title">Ustaw nowe hasło</h1>
+        <p class="login-sub">Admin zresetował hasło do konta <b id="reset-login-name">—</b>. Ustaw teraz własne, nowe hasło — bez tego nie wejdziesz dalej. Hasło tymczasowe przestanie działać.</p>
+        <div class="auth-field">
+          <label for="reset-new-pass">Nowe hasło</label>
+          <div class="pw-wrap">
+            <input id="reset-new-pass" name="new-password" type="password" autocomplete="new-password" minlength="6" enterkeyhint="next" required>
+            <button class="pw-toggle" type="button" data-pw-toggle="reset-new-pass" aria-label="Pokaż hasło">Pokaż</button>
+          </div>
+          <p class="auth-hint">Minimum 6 znaków. Wybierz hasło, które zapamiętasz — będzie działać na każdej przeglądarce i telefonie.</p>
+        </div>
+        <div class="auth-field">
+          <label for="reset-new-pass2">Powtórz nowe hasło</label>
+          <div class="pw-wrap">
+            <input id="reset-new-pass2" name="new-password-confirm" type="password" autocomplete="new-password" minlength="6" enterkeyhint="go" required>
+            <button class="pw-toggle" type="button" data-pw-toggle="reset-new-pass2" aria-label="Pokaż hasło">Pokaż</button>
+          </div>
+        </div>
+        <button class="auth-btn" type="submit">Ustaw nowe hasło i wejdź</button>
+        <button class="ghost-btn" type="button" id="reset-logout">Wyloguj się</button>
+        <p class="auth-error" id="reset-pass-error" role="alert" hidden></p>
+        <p class="auth-msg" id="reset-pass-msg" role="status" hidden></p>
+      </form>
+      </div>
+    </section>
+
     <main>
+      <div class="reset-success" id="reset-success" role="status" hidden>
+        <span><b>Hasło ustawione.</b> Od teraz logujesz się nowym hasłem — hasło tymczasowe już nie działa.</span>
+        <button type="button" id="reset-success-close">Zamknij</button>
+      </div>
       <div class="accountbar">
         <span class="who">Zalogowany: <b id="acc-login">—</b><span class="role-pill" id="acc-role">—</span></span>
         <button class="logout-btn" id="logout-btn" type="button">Wyloguj</button>
@@ -1681,8 +1760,19 @@
       <div class="admin-sec">
         <h3>Konta</h3>
         <p>Admin widzi wszystko: Analizę, Kupony, Statystykę i ten panel. Konto PRO widzi Analizę i Kupony w całości (piłka + NBA, 3 dni), bez Statystyki i bez panelu admina. Konto darmowe widzi pełną analizę tylko 2 meczów losowanych co 12 godzin z dzisiejszej analizy piłki (okna 00:00–12:00 i 12:00–24:00 czasu polskiego; w danym oknie te same 2 mecze dla każdego darmowego użytkownika, potem losowana jest kolejna para). Dostęp PRO dajesz i usuwasz jednym kliknięciem przy koncie — zmiana zapisuje się w bazie i działa na urządzeniu tej osoby.</p>
+        <p>Zapomniał ktoś hasła? Kliknij <b>„Resetuj hasło”</b> przy jego koncie — dostaniesz hasło tymczasowe do przekazania tej osobie. Po zalogowaniu nim strona od razu pokaże jej ekran „Ustaw nowe hasło” i nie wpuści dalej, dopóki nie ustawi własnego.</p>
         <button class="logout-btn" id="refresh-accounts" type="button" style="margin-bottom:18px">Odśwież listę</button>
         <p class="auth-msg" id="acc-msg" role="status" hidden></p>
+        <div class="temp-pass" id="temp-pass-box" role="status" hidden>
+          <span class="tp-title">Hasło tymczasowe dla konta „<span id="temp-pass-login">—</span>”</span>
+          <p>Przekaż to hasło tej osobie (np. wiadomością). Zaloguje się nim raz, a strona od razu poprosi ją o ustawienie nowego, własnego hasła. Stare hasło już nie działa.</p>
+          <div class="temp-pass-row">
+            <span class="temp-pass-value" id="temp-pass-value">—</span>
+            <button class="temp-pass-copy" type="button" id="temp-pass-copy">Kopiuj hasło</button>
+            <button class="temp-pass-hide" type="button" id="temp-pass-hide">Ukryj</button>
+          </div>
+          <p>Nie pokazuj tego hasła nikomu innemu — kto je zna, może przejąć konto, zanim właściciel ustawi nowe.</p>
+        </div>
         <ul class="acc-list" id="acc-list"></ul>
       </div>
 
@@ -3735,11 +3825,12 @@
             id: row.id,
             login: normalizeLogin(row.login),
             role: role,
+            mustReset: row.must_reset === true,
             createdAt: row.created_at ? Date.parse(row.created_at) : Date.now()
           };
         }
         function fetchProfileById(id){
-          return profilesFetch("/rest/v1/profiles?select=id,login,role,created_at&id=eq." +
+          return profilesFetch("/rest/v1/profiles?select=id,login,role,created_at,must_reset&id=eq." +
             encodeURIComponent(id)).then(function(rows){
             return rows && rows.length ? normalizeProfile(rows[0]) : null;
           });
@@ -4037,6 +4128,51 @@
           }, 30000);
         }
 
+        // ---------- reset hasła przez admina ----------
+        // Edge Function ustawia hasło tymczasowe i must_reset=true;
+        // zwraca {login, temp_password} do przekazania właścicielowi konta.
+        function friendlyResetError(err){
+          if(err && err.network) return err.message;
+          if(err && (err.status === 401 || err.status === 403)){
+            return "Brak uprawnień do resetu hasła. Wyloguj się i zaloguj ponownie jako admin, potem spróbuj jeszcze raz.";
+          }
+          if(err && err.status === 404){
+            return "Nie ma takiego konta w bazie. Odśwież listę kont i spróbuj jeszcze raz.";
+          }
+          if(err && err.status === 429){
+            return "Za dużo prób w krótkim czasie — odczekaj chwilę i spróbuj jeszcze raz.";
+          }
+          return "Nie udało się zresetować hasła. Sprawdź połączenie i spróbuj jeszcze raz.";
+        }
+        function hideTempPass(){
+          $("temp-pass-box").hidden = true;
+          $("temp-pass-value").textContent = "—";
+          $("temp-pass-login").textContent = "—";
+          $("temp-pass-copy").textContent = "Kopiuj hasło";
+        }
+        function showTempPass(login, tempPassword){
+          $("temp-pass-login").textContent = login;
+          $("temp-pass-value").textContent = tempPassword;
+          $("temp-pass-copy").textContent = "Kopiuj hasło";
+          var box = $("temp-pass-box");
+          box.hidden = false;
+          box.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        function resetAccountPassword(acc){
+          return ensureFreshToken().then(function(){
+            return sbFetch("/functions/v1/reset-password", {
+              method: "POST",
+              token: session.access_token,
+              body: { login: acc.login }
+            });
+          }).then(function(data){
+            if(!data || !data.temp_password){
+              throw new Error("Serwer nie zwrócił hasła tymczasowego");
+            }
+            return data;
+          });
+        }
+
         // ---------- panel admina: lista kont z bazy ----------
         function renderAccounts(){
           var list = $("acc-list");
@@ -4071,7 +4207,15 @@
             }
             li.appendChild(name);
             li.appendChild(pill);
+            if(acc.mustReset){
+              var waitPill = document.createElement("span");
+              waitPill.className = "role-pill reset-wait";
+              waitPill.textContent = "Czeka na nowe hasło";
+              li.appendChild(waitPill);
+            }
             li.appendChild(meta);
+            var actions = document.createElement("span");
+            actions.className = "acc-actions";
             if(acc.role === "pro" || acc.role === "free"){
               var toPro = acc.role === "free";
               var btn = document.createElement("button");
@@ -4097,13 +4241,57 @@
                   showAdminMsg("Nie udało się zapisać zmiany w bazie. Sprawdź połączenie i spróbuj jeszcze raz.", true);
                 });
               });
-              li.appendChild(btn);
+              actions.appendChild(btn);
             }
+            // Reset hasła: pierwsze kliknięcie pyta o potwierdzenie (stare
+            // hasło przestaje działać), drugie wywołuje serwer i pokazuje
+            // hasło tymczasowe do przekazania właścicielowi konta.
+            var resetBtn = document.createElement("button");
+            resetBtn.type = "button";
+            resetBtn.className = "acc-del acc-reset";
+            resetBtn.textContent = "Resetuj hasło";
+            resetBtn.setAttribute("aria-label", "Resetuj hasło konta " + acc.login);
+            var resetConfirmTimer = null;
+            resetBtn.addEventListener("click", function(){
+              if(!current || current.role !== "admin") return;
+              if(resetBtn.dataset.confirm !== "1"){
+                resetBtn.dataset.confirm = "1";
+                resetBtn.classList.add("confirm");
+                resetBtn.textContent = "Na pewno resetować?";
+                resetConfirmTimer = setTimeout(function(){
+                  delete resetBtn.dataset.confirm;
+                  resetBtn.classList.remove("confirm");
+                  resetBtn.textContent = "Resetuj hasło";
+                }, 5000);
+                return;
+              }
+              if(resetConfirmTimer) clearTimeout(resetConfirmTimer);
+              delete resetBtn.dataset.confirm;
+              resetBtn.classList.remove("confirm");
+              resetBtn.disabled = true;
+              resetBtn.textContent = "Resetuję…";
+              hideTempPass();
+              resetAccountPassword(acc).then(function(data){
+                acc.mustReset = true;
+                renderAccounts();
+                showTempPass(data.login || acc.login, data.temp_password);
+                showMsg($("acc-msg"),
+                  "Zresetowano hasło konta „" + (data.login || acc.login) +
+                  "”. Przekaż mu hasło tymczasowe z żółtej ramki powyżej — po zalogowaniu nim ustawi własne, nowe hasło.",
+                  false);
+              }).catch(function(err){
+                resetBtn.disabled = false;
+                resetBtn.textContent = "Resetuj hasło";
+                showMsg($("acc-msg"), friendlyResetError(err), true);
+              });
+            });
+            actions.appendChild(resetBtn);
+            li.appendChild(actions);
             list.appendChild(li);
           });
         }
         function loadAccounts(){
-          return profilesFetch("/rest/v1/profiles?select=id,login,role,created_at&order=created_at.asc")
+          return profilesFetch("/rest/v1/profiles?select=id,login,role,created_at,must_reset&order=created_at.asc")
             .then(function(rows){
               accounts = (rows || []).map(normalizeProfile).filter(Boolean);
               // admin na górze, reszta od najstarszych
@@ -4132,7 +4320,30 @@
           });
         }
 
+        // ---------- ekran „Ustaw nowe hasło” (must_reset) ----------
+        // Po resecie przez admina użytkownik loguje się hasłem tymczasowym
+        // i nie wchodzi dalej, dopóki nie ustawi własnego hasła.
+        var tempPassHint = null; // hasło użyte przy logowaniu (jeśli tymczasowe)
+        function showMustReset(account){
+          current = account;
+          document.body.classList.remove("authed");
+          document.body.classList.add("must-reset");
+          $("reset-login-name").textContent = account.login;
+          $("reset-pass-form").reset();
+          $("reset-pass-error").hidden = true;
+          $("reset-pass-msg").hidden = true;
+          $("reset-screen").hidden = false;
+          $("reset-new-pass").focus();
+        }
+        function hideMustReset(){
+          document.body.classList.remove("must-reset");
+          $("reset-screen").hidden = true;
+          $("reset-pass-form").reset();
+          tempPassHint = null;
+        }
+
         function applyRole(account){
+          hideMustReset();
           current = account;
           var isAdmin = account.role === "admin";
           var isFree = account.role === "free";
@@ -4179,6 +4390,14 @@
             if(!current || !session) return;
             fetchProfileById(current.id).then(function(fresh){
               if(!fresh || !current) return;
+              if(fresh.mustReset){
+                // Admin zresetował hasło w trakcie sesji — blokujemy stronę
+                // do czasu ustawienia nowego hasła (bez kasowania formularza,
+                // jeśli ekran jest już otwarty).
+                if(document.body.classList.contains("must-reset")) current = fresh;
+                else showMustReset(fresh);
+                return;
+              }
               if(fresh.role !== current.role){
                 var onKupony = $("tab-kupony").getAttribute("aria-selected") === "true";
                 applyRole(fresh);
@@ -4205,6 +4424,9 @@
           if(previewTimer){ clearInterval(previewTimer); previewTimer = null; }
           if(roleTimer){ clearInterval(roleTimer); roleTimer = null; }
           clearRestrictions();
+          hideMustReset();
+          hideTempPass();
+          $("reset-success").hidden = true;
           document.body.classList.remove("authed");
           $("widget").classList.add("locked");
           $("tab-admin").hidden = true;
@@ -4242,6 +4464,14 @@
           return ensureProfile(loginHint).then(function(profile){
             if(!profile) throw new Error("Brak profilu konta");
             rememberLogin(profile.login);
+            if(profile.mustReset){
+              // Logowanie hasłem tymczasowym (albo przywrócona sesja po
+              // resecie): najpierw ustawienie nowego hasła, dopiero potem
+              // wejście na stronę. Hasła tymczasowego nie zapisujemy.
+              tempPassHint = pass || null;
+              showMustReset(profile);
+              return profile;
+            }
             if(pass) offerCredentialSave(profile.login, pass);
             applyRole(profile);
             return profile;
@@ -4370,7 +4600,7 @@
             return;
           }
           setBusy(form, true, "Zapisuję…");
-          profilesFetch("/rest/v1/profiles?select=id,login,role,created_at&login=eq." +
+          profilesFetch("/rest/v1/profiles?select=id,login,role,created_at,must_reset&login=eq." +
             encodeURIComponent(login)).then(function(rows){
             var acc = rows && rows.length ? normalizeProfile(rows[0]) : null;
             if(!acc){
@@ -4469,6 +4699,116 @@
 
         $("logout-btn").addEventListener("click", logout);
         $("logout-btn-admin").addEventListener("click", logout);
+        $("reset-logout").addEventListener("click", logout);
+        $("reset-success-close").addEventListener("click", function(){
+          $("reset-success").hidden = true;
+        });
+
+        // Kopiowanie hasła tymczasowego w panelu admina.
+        $("temp-pass-copy").addEventListener("click", function(){
+          var btn = $("temp-pass-copy");
+          var value = $("temp-pass-value").textContent;
+          function done(){
+            btn.textContent = "Skopiowano ✓";
+            setTimeout(function(){ btn.textContent = "Kopiuj hasło"; }, 2500);
+          }
+          if(navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(value).then(done).catch(function(){
+              btn.textContent = "Zaznacz i skopiuj ręcznie";
+            });
+          }else{
+            var range = document.createRange();
+            range.selectNodeContents($("temp-pass-value"));
+            var sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+            try{ document.execCommand("copy"); done(); }
+            catch(e){ btn.textContent = "Zaznacz i skopiuj ręcznie"; }
+          }
+        });
+        $("temp-pass-hide").addEventListener("click", hideTempPass);
+
+        // Ustawienie nowego hasła po resecie: najpierw zmiana hasła
+        // w Supabase Auth, potem zdjęcie flagi must_reset z profilu.
+        $("reset-pass-form").addEventListener("submit", function(e){
+          e.preventDefault();
+          var form = e.target;
+          var errorEl = $("reset-pass-error");
+          var msgEl = $("reset-pass-msg");
+          function fail(text){
+            errorEl.textContent = text;
+            errorEl.hidden = false;
+            msgEl.hidden = true;
+          }
+          if(!current || !session){
+            fail("Sesja wygasła. Wyloguj się i zaloguj jeszcze raz hasłem tymczasowym.");
+            return;
+          }
+          var next = $("reset-new-pass").value;
+          var next2 = $("reset-new-pass2").value;
+          if(next.length < 6){
+            fail("Nowe hasło musi mieć minimum 6 znaków.");
+            $("reset-new-pass").focus();
+            return;
+          }
+          if(next !== next2){
+            fail("Hasła się różnią — wpisz je jeszcze raz.");
+            $("reset-new-pass2").select();
+            return;
+          }
+          if(tempPassHint && next === tempPassHint){
+            fail("To jest hasło tymczasowe od admina — ustaw inne, własne hasło.");
+            $("reset-new-pass").select();
+            return;
+          }
+          errorEl.hidden = true;
+          setBusy(form, true, "Ustawiam hasło…");
+          var account = current;
+          var passwordChanged = false;
+          ensureFreshToken().then(function(){
+            return sbFetch("/auth/v1/user", {
+              method: "PUT",
+              token: session.access_token,
+              body: { password: next }
+            });
+          }).then(function(){
+            passwordChanged = true;
+            return profilesFetch("/rest/v1/profiles?id=eq." +
+              encodeURIComponent(account.id), {
+              method: "PATCH",
+              prefer: "return=representation",
+              body: { must_reset: false }
+            });
+          }).then(function(rows){
+            if(rows && rows.length) account = normalizeProfile(rows[0]);
+            account.mustReset = false;
+            offerCredentialSave(account.login, next);
+            applyRole(account);
+            $("reset-success").hidden = false;
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }).catch(function(err){
+            if(passwordChanged){
+              fail("Hasło zostało zmienione, ale nie udało się potwierdzić tego w bazie. " +
+                "Kliknij jeszcze raz „Ustaw nowe hasło i wejdź” — jeśli problem się powtórzy, " +
+                "wyloguj się i zaloguj nowym hasłem, a admina poproś o ponowny reset.");
+            }else if(err && err.network){
+              fail(err.message);
+            }else if(err && (err.status === 401 || err.status === 403)){
+              fail("Sesja wygasła. Wyloguj się i zaloguj jeszcze raz hasłem tymczasowym.");
+            }else{
+              var raw = String((err && (err.raw || err.message)) || "").toLowerCase();
+              if(raw.indexOf("password") !== -1 &&
+                 (raw.indexOf("at least") !== -1 || raw.indexOf("weak") !== -1 ||
+                  raw.indexOf("short") !== -1)){
+                fail("Nowe hasło musi mieć minimum 6 znaków.");
+              }else if(raw.indexOf("same") !== -1 || raw.indexOf("different") !== -1){
+                fail("Nowe hasło musi różnić się od hasła tymczasowego.");
+              }else{
+                fail("Nie udało się ustawić nowego hasła. Sprawdź połączenie i spróbuj jeszcze raz.");
+              }
+            }
+          }).then(function(){ setBusy(form, false); });
+        });
 
         // ---------- strefa kuponów + ranking (minigierka freebetowa) ----------
         // Każdy zalogowany (free/pro/admin) ma 10 wirtualnych freebetów
