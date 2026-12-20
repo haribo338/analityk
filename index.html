@@ -1705,13 +1705,21 @@
       </div>
       <div class="counters" id="counters"></div>
 
-      <details class="catalog">
-        <summary><span class="cat-title">Per liga i per rynek</span><span class="cat-hint">skuteczność zdarzeń</span></summary>
+      <details class="catalog" open>
+        <summary><span class="cat-title">Główne typy — skuteczność per liga</span><span class="cat-hint">typy meczów · piłka + NBA</span></summary>
         <div class="cat-body">
-        <p class="cat-note">Rozbicie poniżej liczone ze zdarzeń kuponów w historii (każde zdarzenie osobno, więc Havertz występuje w dwóch kuponach). Stan 20.12 ok. 23:40: wszystkie kupony piłki 20.12 nietrafione — bezpieczny 2,63 (2/3), valuebet 7,68 (2/3), ryzykowny 16,79 (3/4, Lens −3,5 nietrafione przy 0:2 FT); razem z kuponem NBA 14.12 daje to 0/4 kuponów i 10/14 zdarzeń (ok. 71%). Osobno bilans typów głównych 20.12: 21 trafionych / 4 nietrafione — Premier League 4/4, La Liga 5/5, Serie A 4/5, Coupe de France 8/11 (Deportivo–Real 0:3 FT, Real −1,5 trafione; Atalanta–Napoli 2:2 FT, BTTS trafione; Reipertswiller–Lens 0:2 FT, over 2,5 nietrafione). Kupony NBA noc 20/21 i pozostałe 21–22.12 oczekujące, niewliczone jako rozstrzygnięte.</p>
+        <p class="cat-note">Liczy <b>główny typ każdego meczu</b> ze wszystkich dni na stronie (piłka i NBA) — jeden mecz to jeden typ, a wynik trafiony/nietrafiony dopisuje się do meczu po jego zakończeniu, więc ta sekcja aktualizuje się sama wraz z danymi meczów. To co innego niż zdarzenia kuponów poniżej: kupon może nie zawierać żadnego meczu z danej ligi, a główne typy tej ligi i tak tu rosną. <span id="main-pick-total"></span></p>
+        <div id="main-pick-breakdown"></div>
+        </div>
+      </details>
+
+      <details class="catalog">
+        <summary><span class="cat-title">Zdarzenia kuponów — per liga i per rynek</span><span class="cat-hint">skuteczność zdarzeń kuponów</span></summary>
+        <div class="cat-body">
+        <p class="cat-note">Rozbicie poniżej liczone <b>tylko ze zdarzeń kuponów</b> w historii (każde zdarzenie osobno, więc Havertz występuje w dwóch kuponach) — liga bez zdarzenia w żadnym kuponie tu nie rośnie, nawet jeśli jej główne typy siadają; te widać w sekcji wyżej. Stan 20.12 ok. 23:40: wszystkie kupony piłki 20.12 nietrafione — bezpieczny 2,63 (2/3), valuebet 7,68 (2/3), ryzykowny 16,79 (3/4, Lens −3,5 nietrafione przy 0:2 FT); razem z kuponem NBA 14.12 daje to 0/4 kuponów i 10/14 zdarzeń (ok. 71%). Kupony NBA noc 20/21 i pozostałe 21–22.12 oczekujące, niewliczone jako rozstrzygnięte.</p>
       <div class="breakgrid">
-        <div class="breakcard"><h3>Per liga / rozgrywki</h3><div id="break-league"></div></div>
-        <div class="breakcard"><h3>Per typ rynku</h3><div id="break-market"></div></div>
+        <div class="breakcard"><h3>Zdarzenia kuponów — per liga / rozgrywki</h3><div id="break-league"></div></div>
+        <div class="breakcard"><h3>Zdarzenia kuponów — per typ rynku</h3><div id="break-market"></div></div>
       </div>
         </div>
       </details>
@@ -3592,6 +3600,55 @@
             "<li>Oklahoma City po kursie 1,41 to pass — value dopiero od ok. 1,70.</li>"
         })
       };
+
+      // ---------- Statystyka: główne typy per liga ----------
+      // Liczy główny typ każdego meczu (pole result: "hit"/"miss"/null)
+      // ze wszystkich dni piłki (DAYS) i NBA (NBA_DAYS), więc sekcja
+      // aktualizuje się sama, gdy godzinna aktualizacja dopisze wynik
+      // meczu albo doda nowy dzień/ligę. Osobno od zdarzeń kuponów:
+      // liga bez zdarzenia w kuponie (np. La Liga 20.12) i tak tu rośnie.
+      (function renderMainPickBreakdown(){
+        var box = document.getElementById("main-pick-breakdown");
+        if(!box) return;
+        var FALLBACK_NAMES = {pl:"Premier League", ll:"La Liga", sa:"Serie A",
+          l1:"Ligue 1", cdf:"Coupe de France", sc:"Supercoppa Italiana", nba:"NBA"};
+        var ORDER = ["pl","ll","sa","l1","cdf","sc","nba"];
+        var names = {}, groups = {}, seen = [];
+        function addDay(day){
+          (day.leagues || []).forEach(function(l){ if(l && l.id) names[l.id] = l.name; });
+          (day.matches || []).forEach(function(m){
+            var id = m.lg || "inne";
+            if(!groups[id]){ groups[id] = {hit:0, miss:0, pend:0}; seen.push(id); }
+            if(m.result === "hit") groups[id].hit++;
+            else if(m.result === "miss") groups[id].miss++;
+            else groups[id].pend++;
+          });
+        }
+        Object.keys(DAYS).forEach(function(k){ addDay(DAYS[k]); });
+        Object.keys(NBA_DAYS).forEach(function(k){ addDay(NBA_DAYS[k]); });
+        var ids = ORDER.filter(function(id){ return groups[id]; })
+          .concat(seen.filter(function(id){ return ORDER.indexOf(id) === -1; }));
+        var tHit = 0, tMiss = 0, tPend = 0;
+        box.innerHTML = ids.map(function(id){
+          var d = groups[id], settled = d.hit + d.miss;
+          tHit += d.hit; tMiss += d.miss; tPend += d.pend;
+          var name = names[id] || FALLBACK_NAMES[id] || id;
+          var pct = settled ? Math.round(100 * d.hit / settled) : 0;
+          var main = settled ? d.hit + "/" + settled + " · " + pct + "%" : "brak rozstrzygniętych";
+          return '<div class="brow"><div class="btop"><span>'+esc(name)+'</span><span class="mono">'+main+'</span></div>'+
+            '<div class="bsub">'+d.hit+' trafionych · '+d.miss+' nietrafionych · '+d.pend+' oczekujących</div>'+
+            (settled ? '<div class="bar" role="img" aria-label="Skuteczność głównych typów '+esc(name)+': '+pct+'%"><i style="width:'+pct+'%"></i></div>' : "")+
+            '</div>';
+        }).join("");
+        var total = document.getElementById("main-pick-total");
+        if(total){
+          var tSettled = tHit + tMiss;
+          total.innerHTML = tSettled
+            ? "<b>Razem: " + tHit + "/" + tSettled + " · " + Math.round(100 * tHit / tSettled) + "%</b> (" +
+              tHit + " trafionych · " + tMiss + " nietrafionych · " + tPend + " oczekujących)."
+            : "";
+        }
+      })();
 
       var currentDay = "20";
       var currentSport = "pilka";
