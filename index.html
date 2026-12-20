@@ -1546,17 +1546,17 @@
       <h2 class="sec" id="kupony-title">Kupony na dziś</h2>
       <p class="secsub" id="kupony-sub">20.12.2026 · kursy orientacyjne — sprawdź u bukmachera przed grą. Zdarzenia i radar w szczegółach kuponu.</p>
       <details class="catalog" aria-label="Status meczów na dziś">
-        <summary><span class="cat-title"><span class="livedot" aria-hidden="true"></span>Na żywo — status kuponów</span><span class="cat-hint" id="live-hint">8 meczów · oczekujące</span></summary>
+        <summary><span class="cat-title"><span class="livedot" aria-hidden="true"></span>Na żywo — status kuponów</span><span class="cat-hint" id="live-hint">8 meczów · 2 kupony padły, ryzykowny żyje</span></summary>
         <div class="cat-body">
-        <p class="cat-note" id="live-note">Wszystkie zdarzenia z dzisiejszych kuponów są <b>oczekujące</b> (mecze jeszcze się nie rozpoczęły). Po starcie meczów tu pojawią się wyniki na żywo, a po rozliczeniu kuponu — wynik końcowy.</p>
+        <p class="cat-note" id="live-note">Stan na ok. 17:40: kupon bezpieczny padł na Torino (1:0, over 1,5 nietrafione), valuebet padł na Paris FC (2:3, under 3,5 nietrafione). Kupon ryzykowny nadal żyje — Varela już strzelił gola, a Arsenal–Man Utd (Havertz w wyjściowej XI) i Riviera–Monaco trwają na żywo. Kursy orientacyjne, bez gwarancji wyniku.</p>
         <div class="liverows" id="live-rows">
-          <div class="liverow"><time>14:45</time><span>Valenciennes – Lille</span><span class="st">Oczekuje</span></div>
-          <div class="liverow"><time>14:45</time><span>Paris FC – Sochaux</span><span class="st">Oczekuje</span></div>
-          <div class="liverow"><time>15:00</time><span>Brighton – Ipswich</span><span class="st">Oczekuje</span></div>
-          <div class="liverow"><time>15:00</time><span>Torino – Cagliari</span><span class="st">Oczekuje</span></div>
-          <div class="liverow"><time>15:00</time><span>Venezia – Monza</span><span class="st">Oczekuje</span></div>
-          <div class="liverow"><time>17:30</time><span>Arsenal – Man United</span><span class="st">Oczekuje</span></div>
-          <div class="liverow"><time>17:30</time><span>Riviera – Monaco</span><span class="st">Oczekuje</span></div>
+          <div class="liverow"><time>14:45</time><span>Valenciennes – Lille 1:3 · BTTS</span><span class="st">Trafione</span></div>
+          <div class="liverow"><time>14:45</time><span>Paris FC – Sochaux 2:3 · under 3,5</span><span class="st">Nietrafione</span></div>
+          <div class="liverow"><time>15:00</time><span>Brighton – Ipswich 4:0</span><span class="st">Trafione</span></div>
+          <div class="liverow"><time>15:00</time><span>Torino – Cagliari 1:0 · over 1,5</span><span class="st">Nietrafione</span></div>
+          <div class="liverow"><time>15:00</time><span>Venezia – Monza 1:2 · gol Vareli</span><span class="st">Trafione</span></div>
+          <div class="liverow"><time>17:30</time><span>Arsenal – Man United · Havertz w XI</span><span class="st">Na żywo</span></div>
+          <div class="liverow"><time>17:30</time><span>Riviera – Monaco</span><span class="st">Na żywo</span></div>
           <div class="liverow"><time>21:00</time><span>Reipertswiller – Lens</span><span class="st">Oczekuje</span></div>
         </div>
         <div class="alerts" aria-label="Alerty">
@@ -1854,17 +1854,17 @@
         {
           cls:"safe", name:"Bezpieczny", odds:2.63, chance:"ok. 36%",
           legs:[
-            {league:"Premier League", market:"Wynik meczu", what:"Brighton wygra z Ipswich", when:"15:00 · Premier League", odds:"1,35", prob:"72%"},
+            {league:"Premier League", market:"Wynik meczu", what:"Brighton wygra z Ipswich", when:"wynik 4:0 · Premier League", odds:"1,35", prob:"72%", status:"hit"},
             {league:"Premier League", market:"Wynik meczu", what:"Arsenal wygra z Man United", when:"17:30 · Premier League", odds:"1,41", prob:"70%"},
-            {league:"Serie A", market:"Gole (over/under)", what:"Torino–Cagliari: over 1,5 gola", when:"15:00 · Serie A", odds:"1,38", prob:"71%"}
+            {league:"Serie A", market:"Gole (over/under)", what:"Torino–Cagliari: over 1,5 gola", when:"wynik 1:0 · Serie A", odds:"1,38", prob:"71%", status:"miss"}
           ],
           risk:"<b>Główne ryzyko:</b> Brighton bez kilku ofensywnych graczy, Arsenal bez Saki, a Torino bez wygranej od 6–7 meczów i Cagliari gra nisko — wynik 0:0 albo 1:0 zabija over 1,5. Kurs implikuje 38%, więc to kupon „na trafienie”, nie value."
         },
         {
           cls:"value", name:"Valuebet", odds:7.68, chance:"ok. 16%",
           legs:[
-            {league:"Coupe de France", market:"BTTS", what:"Valenciennes–Lille: BTTS tak", when:"14:45 · Coupe de France", odds:"2,00", prob:"55% · edge +5 pkt"},
-            {what:"Paris FC–Sochaux: under 3,5", when:"14:45 · Coupe de France", odds:"1,67", prob:"62% · edge +2 pkt"},
+            {league:"Coupe de France", market:"BTTS", what:"Valenciennes–Lille: BTTS tak", when:"wynik 1:3 · Coupe de France", odds:"2,00", prob:"55% · edge +5 pkt", status:"hit"},
+            {what:"Paris FC–Sochaux: under 3,5", when:"wynik 2:3 · Coupe de France", odds:"1,67", prob:"62% · edge +2 pkt", status:"miss"},
             {league:"Premier League", market:"Zawodnicze", what:"Kai Havertz strzeli gola (Arsenal–Man Utd)", when:"17:30 · Premier League", odds:"2,30*", prob:"47% · edge +3,5 pkt", books:[{name:"jeden buk wg TNT",odds:2.05},{name:"inne źródło",odds:2.30}]}
           ],
           risk:"<b>Uwaga na Havertza:</b> u jednego buka kurs to 2,05 — value jest tylko przy ok. 2,20+. Przy 2,05 cały kupon spada do 6,85 i przewaga prawie znika. <b>Ryzyko:</b> Lille może wygrać do zera, Paris FC może rozstrzelać Sochaux 4:0."
@@ -1872,7 +1872,7 @@
         {
           cls:"risky", name:"Ryzykowny", odds:16.79, chance:"ok. 5,4%",
           legs:[
-            {league:"Serie A", market:"Zawodnicze", what:"Gustavo Varela strzeli gola (Venezia–Monza)", when:"15:00 · Serie A", odds:"2,38", prob:"41%"},
+            {league:"Serie A", market:"Zawodnicze", what:"Gustavo Varela strzeli gola (Venezia–Monza)", when:"gol · wynik 1:2 · Serie A", odds:"2,38", prob:"41%", status:"hit"},
             {league:"Premier League", market:"Zawodnicze", what:"Kai Havertz strzeli gola (Arsenal–Man Utd)", when:"17:30 · Premier League", odds:"2,30*", prob:"47%", books:[{name:"jeden buk wg TNT",odds:2.05},{name:"inne źródło",odds:2.30}]},
             {league:"Coupe de France", market:"Handicap", what:"Monaco handicap −3,5 z Rivierą", when:"17:30 · Coupe de France", odds:"1,64", prob:"56%"},
             {league:"Coupe de France", market:"Handicap", what:"Lens handicap −3,5 z Reipertswiller", when:"21:00 · Coupe de France", odds:"1,87", prob:"50%"}
@@ -2071,17 +2071,17 @@
       // (piłka i NBA, wszystkie dni); kupony graczy rozliczają się z niego same.
       var MATCHES = [
         // ---------- Premier League ----------
-        {result:null,lg:"pl",t:"15:00",home:"Brighton",away:"Ipswich",score:"2:0",tip:"Brighton wygra",odds:"1,35",prob:72,probTxt:"72%",
+        {result:"hit",lg:"pl",t:"15:00",home:"Brighton",away:"Ipswich",score:"2:0",tip:"Brighton wygra",odds:"1,35",prob:72,probTxt:"72%",
          goals:"Over 2,5 ok. 59% · BTTS ok. 50%",
          p:["Kostoulas","Kostoulas","Lukić","Lukić","Gómez","9–10, więcej Brighton","3–4","Walton 4–6, Verbruggen 1–3"],
          ctx:"Brighton 4., 27 pkt, bramki 28:11, 4 wygrane w 5 domowych; Ipswich 18., 12 pkt, 18:31, 9 meczów bez wygranej. <b>Absencje:</b> Brighton bez Mitomy, Dunka, Fergusona, Yalcouyé, Yohanny i Tzimasa; Struijk/Wieffer wątpliwi. Ipswich bez Palaciosa i Furlonga.",
          src:[["Sports Mole","https://www.sportsmole.co.uk/football/brighton-and-hove-albion/injury-news/team-news/brighton-vs-ipswich-injury-suspension-list-predicted-xis_611500.html"],["TipsKick","https://tipskick.com/premier-league/brighton-vs-ipswich-2026-12-20/"]]},
-        {result:null,lg:"pl",t:"15:00",home:"Nottm Forest",away:"Everton",score:"1:1",scoreAlt:"alt. 1:0",tip:"Under 3,5 gola",odds:"1,28",prob:76,probTxt:"76%",
+        {result:"hit",lg:"pl",t:"15:00",home:"Nottm Forest",away:"Everton",score:"1:1",scoreAlt:"alt. 1:0",tip:"Under 3,5 gola",odds:"1,28",prob:76,probTxt:"76%",
          goals:"Under 2,5 ok. 55% · BTTS ok. 52%",
          p:["Barry","Barry","Delap","Yates","Gibbs-White","ok. 9, lekko Everton","ok. 4","Pickford 3–5, Sels 2–4"],
          ctx:"Forest 15 pkt, 15:20; Everton 18 pkt, 17:21. Barry ma 7 goli ligowych, Delap najczęściej karany. <b>Absencje:</b> Forest bez Murillo (zawieszony), Wooda, McAtee, Domíngueza i Savony; Igor Jesus wraca. Everton bez Nørgaarda, Hackney wątpliwy.",
          src:[["EPLNews","https://eplnews.com/fixtures/nottingham-forest-vs-everton/"],["OddVora","https://www.oddvora.com/match/1557525-nottingham-forest-vs-everton"]]},
-        {result:null,lg:"pl",t:"15:00",home:"Sunderland",away:"Crystal Palace",score:"1:1",tip:"BTTS tak",odds:"1,75",prob:55,probTxt:"55%",
+        {result:"hit",lg:"pl",t:"15:00",home:"Sunderland",away:"Crystal Palace",score:"1:1",tip:"BTTS tak",odds:"1,75",prob:55,probTxt:"55%",
          goals:"Over 2,5 ok. 48%",
          p:["Mateta","Mateta","Wharton","Wharton","Pino","ok. 9, lekko Sunderland","ok. 4","Henderson 3–5, Roefs 3–4"],
          ctx:"Sunderland 17., 13 pkt, najsłabszy atak ligi (12 goli). Palace ostatnie, 11 pkt, najgorsza obrona (36 straconych), ale w środę wygrało 1:0 w Carabao Cup. Mateta: 5 goli w 3 meczach. <b>Absencje:</b> Sunderland bez Xhaki, Talbiego, Mundle'a, Isidora i Browne'a; Le Fée, Sadiki, Rigg, Ballard i Alderete wątpliwi. Palace bez Sarra, Timbera, Ahanora i Riada; Mitchell prawdopodobnie out.",
@@ -2093,7 +2093,7 @@
          src:[["TNT Sports","https://www.tntsports.co.uk/betting/tips/arsenal-vs-manchester-united-prediction-tips-and-odds-20-12-2026/"],["Arsenal.com","https://www.arsenal.com/news/preview-arsenal-v-manchester-united-ag0cd6c4vAeK"]]},
 
         // ---------- La Liga ----------
-        {result:null,lg:"ll",t:"14:00",home:"Rayo Vallecano",away:"Málaga",score:"2:1",tip:"Rayo wygra",odds:"1,58",prob:60,probTxt:"60%",
+        {result:"hit",lg:"ll",t:"14:00",home:"Rayo Vallecano",away:"Málaga",score:"2:1",tip:"Rayo wygra",odds:"1,58",prob:60,probTxt:"60%",
          goals:"Over 2,5 ok. 56% · BTTS ok. 57%",
          p:["Camello","Camello","Ciss","Ciss","Álvaro García","9–11, lekko Rayo","4–6","Herrero 4–6, Audero 3–4"],
          ctx:"Rayo 18 pkt, 18:30; Málaga ostatnia, 5 pkt, 0 wygranych, 13:40 — Niño strzelił 7 z jej 13 goli. <b>Absencje:</b> Rayo bez Batalli, Pedro Díaz zawieszony, status Lejeune niepewny. Málaga bez Pugi (zawieszony) i kilku kontuzjowanych.",
@@ -2120,17 +2120,17 @@
          src:[["Sports Mole","https://www.sportsmole.co.uk/football/real-madrid/injury-news/team-news/deportivo-vs-real-madrid-injury-suspension-list-predicted-xis_611470.html"],["Legalbet","https://legalbet.com/game-center/deportivo-real-madrid-20-12-2026/broadcast/"]]},
 
         // ---------- Serie A ----------
-        {result:null,lg:"sa",t:"12:30",home:"Fiorentina",away:"Bologna",score:"1:1",tip:"BTTS tak",odds:"ok. 1,75",prob:56,probTxt:"55–57%",
+        {result:"hit",lg:"sa",t:"12:30",home:"Fiorentina",away:"Bologna",score:"1:1",tip:"BTTS tak",odds:"ok. 1,75",prob:56,probTxt:"55–57%",
          goals:"Over 2,5 ok. 50–53%",
          p:["Pellegrino","Pellegrino","Ndour","Ndour","Mastantuono","9–11, lekko Bologna","3–5","De Gea 3–5, Skorupski 3–4"],
          ctx:"Fiorentina 12 pkt, 20:31, over 2,5 w 80% meczów; Bologna 22 pkt, 19:17. <b>Absencje:</b> Bologna bez Fergusona, Orsoliniego, Dovbyka, Bernardeschiego i Holma; Pobega zawieszony.",
          src:[["SoccerTips","https://soccertips.ai/match/fiorentina-vs-bologna/"],["TipsKick","https://tipskick.com/serie-a/fiorentina-vs-bologna-2026-12-20/"]]},
-        {result:null,lg:"sa",t:"15:00",home:"Torino",away:"Cagliari",score:"1:1",scoreAlt:"alt. 2:1",tip:"Over 1,5 gola",odds:"1,33–1,38",prob:72,probTxt:"70–73%",
+        {result:"miss",lg:"sa",t:"15:00",home:"Torino",away:"Cagliari",score:"1:1",scoreAlt:"alt. 2:1",tip:"Over 1,5 gola",odds:"1,33–1,38",prob:72,probTxt:"70–73%",
          goals:"BTTS ok. 52% · Over 2,5 ok. 50%",
          p:["Simeone","Adams","Mandragora","Mandragora","Maldini","9–11, więcej Torino","3–4","Caprile 3–5, Perri 2–4"],
          ctx:"Torino bez wygranej od 6–7 meczów; Cagliari słaby atak (11 goli). <b>Absencje:</b> Torino bez Comuzzo (zawieszony). Cagliari bez Mendy'ego (zawieszony), Mina i Felici out.",
          src:[["SoccerTips","https://soccertips.ai/match/torino-vs-cagliari/"],["FootballPredictions","https://footballpredictions.com/footballpredictions/serieapredictions/torino-vs-cagliari-prediction-20-12-2026/"]]},
-        {result:null,lg:"sa",t:"15:00",home:"Venezia",away:"Monza",score:"1:1",tip:"BTTS tak",odds:"1,70",prob:57,probTxt:"56–57%",
+        {result:"hit",lg:"sa",t:"15:00",home:"Venezia",away:"Monza",score:"1:1",tip:"BTTS tak",odds:"1,70",prob:57,probTxt:"56–57%",
          goals:"Over 2,5 ok. 51–53% · Varela gol @2,38 (ok. 41%)",
          p:["Varela","Varela","Kike Pérez","Kike Pérez","Varela","8–10, lekko Venezia","3–5","Stanković 3–5, Thiam 2–4"],
          ctx:"Venezia najsłabszy atak ligi (10 goli), niepokonana od 3 meczów; Monza otwarta (24:30), Varela ma już 12 goli.",
@@ -2147,27 +2147,27 @@
          src:[["SoccerTips","https://soccertips.ai/match/atalanta-vs-napoli/"],["WmR","https://wmrtips.com/en/blog/atalanta-napoli-tipp-2026-12-20/"]]},
 
         // ---------- Coupe de France ----------
-        {result:null,lg:"cdf",t:"14:45",home:"Castanet (N2)",away:"Marseille (L1)",score:"0:3",tip:"Over 2,5 gola",odds:"1,24",prob:75,probTxt:"75%",
+        {result:"hit",lg:"cdf",t:"14:45",home:"Castanet (N2)",away:"Marseille (L1)",score:"0:3",tip:"Over 2,5 gola",odds:"1,24",prob:75,probTxt:"75%",
          goals:"Typ „2 + under 3,5” odrzucony przez weryfikatora (realnie 35–48%)",
          p:["Maupay (Gouiri odpoczywa)","Paixão","obrońca Castanet","pomocnik Castanet","Paixão","ok. 7–9, więcej Marseille","2–4","Tournié 5–7, De Lange 1–2"],
          ctx:"<b>Korekta weryfikatora:</b> Gouiri ma odpocząć, od początku prawdopodobnie Maupay (0 goli w sezonie) — dlatego over 2,5 to 75%, nie 78%. Główne ryzyko pucharu: rotacja przed przerwą świąteczną.",
          src:[["Verdict","https://verdict.football/predictions/france/coupe-de-france/castanet-15115-vs-marseille-2026-12-20/"],["SportFusion","https://www.sportfusion.com/news/85603227/castanet-om-genesio-prevoit-un-changement-en-attaque"]]},
-        {result:null,lg:"cdf",t:"14:45",home:"Sablé (N2)",away:"Rennes (L1)",score:"1:3",tip:"Rennes wygra + over 1,5",odds:"niezw. (fair ok. 1,32)",prob:76,probTxt:"76%",
+        {result:"hit",lg:"cdf",t:"14:45",home:"Sablé (N2)",away:"Rennes (L1)",score:"1:3",tip:"Rennes wygra + over 1,5",odds:"niezw. (fair ok. 1,32)",prob:76,probTxt:"76%",
          goals:"Rennes najbardziej overowa drużyna L1 (32:30)",
          p:["Lepaul","Lepaul","obrońca Sablé","Rongier","Dia","8–10, więcej Rennes","ok. 3","Sow 4–6, Belazzoug 2–3"],
          ctx:"Lepaul lider strzelców Rennes; w przewidywanym składzie Frankowski i Szymański. <b>Absencje:</b> Rennes bez Samby i Merlina, Thomasson zawieszony.",
          src:[["Sports Mole","https://www.sportsmole.co.uk/football/coupe-de-france/sable-vs-rennes_game_271356.html"],["Betzoid","https://betzoid.com/en/sable-rennes-19-12-2026/"]]},
-        {result:null,lg:"cdf",t:"14:45",home:"Lyon (L1)",away:"Nancy (L2)",score:"2:1",tip:"Over 1,5 gola",odds:"1,22",prob:76,probTxt:"76%",
+        {result:"hit",lg:"cdf",t:"14:45",home:"Lyon (L1)",away:"Nancy (L2)",score:"2:1",tip:"Over 1,5 gola",odds:"1,22",prob:76,probTxt:"76%",
          goals:"Najtrudniejszy mecz faworyta L1 dziś",
          p:["Tolisso","Tolisso","Tessmann","Bouabdelli","Nakamura","ok. 10, więcej Lyon","3–4","Basilio 3–5, Greif 2–3"],
          ctx:"<b>Korekta weryfikatora:</b> Nuamah i Niakhaté definitywnie poza kadrą — Lyon bez 10 graczy (m.in. Openda, Morton, Šulc, Mata, Descamps). Nancy niepokonane od 11 meczów.",
          src:[["EchoTerritoire","https://echoterritoire.com/fr/article/football-coupe-de-france-ol-nancy-nuamah-et-niakhate-s-ajoutent-a-la-liste-des-a-wfvtfy"],["OddVora","https://www.oddvora.com/match/1653659-lyon-vs-nancy"]]},
-        {result:null,lg:"cdf",t:"14:45",home:"Valenciennes (L3)",away:"Lille (L1)",score:"1:2",tip:"BTTS tak (value)",odds:"2,00",prob:55,probTxt:"55%",
+        {result:"hit",lg:"cdf",t:"14:45",home:"Valenciennes (L3)",away:"Lille (L1)",score:"1:2",tip:"BTTS tak (value)",odds:"2,00",prob:55,probTxt:"55%",
          goals:"Over 2,5 @1,56 ma wyższe prawd. (56–59%), ale ujemną wartość",
          p:["Ueda / Giroud","Ueda","Passi","Marcel","Diaoune","8–10, więcej Lille","3–4","Louchet 4–6, Özer 2–3"],
          ctx:"Giroud i Ueda obaj dostępni. <b>Absencje:</b> Lille bez Igamane, Nianzou i Tiago Santosa, Mukau zawieszony.",
          src:[["OddVora","https://www.oddvora.com/match/1653679-valenciennes-vs-lille"],["TopMercato","https://www.topmercato.com/2163504-valenciennes-lille-sur-quelle-chaine-regarder-ce-match-de-coupe-de-france/"]]},
-        {result:null,lg:"cdf",t:"14:45",home:"Paris FC (L1)",away:"Sochaux (L2)",score:"2:0",tip:"Under 3,5 gola",odds:"1,67",prob:62,probTxt:"62%",
+        {result:"miss",lg:"cdf",t:"14:45",home:"Paris FC (L1)",away:"Sochaux (L2)",score:"2:0",tip:"Under 3,5 gola",odds:"1,67",prob:62,probTxt:"62%",
          goals:"Combo „1 + under 3,5” bliższe 50% niż 60% — typem samo under",
          p:["Sinayoko","Sinayoko","Vitelli","Diawara","Kebbal","ok. 9–10, więcej Paris FC","ok. 3","Jeannin 4–5, Trapp 1–3"],
          ctx:"Paris FC 3. w Ligue 1, Sinayoko 9 goli; Sochaux ze słabym atakiem.",
@@ -2708,28 +2708,28 @@
           ]
         },
         {
-          date:"20.12.2026", name:"Kupon bezpieczny", odds:"2,63", status:"pending",
-          note:"Oczekujący — rozliczenie po dzisiejszych meczach.",
+          date:"20.12.2026", name:"Kupon bezpieczny", odds:"2,63", status:"miss",
+          note:"Nietrafiony — kupon padł na Torino: over 1,5 nie wszedł (wynik 1:0). Brighton trafione (4:0), Arsenal jeszcze w grze, ale kuponu to już nie ratuje.",
           legs:[
-            {league:"Premier League", market:"Wynik meczu", what:"Brighton wygra z Ipswich", detail:"15:00 · kurs 1,35", hit:null},
+            {league:"Premier League", market:"Wynik meczu", what:"Brighton wygra z Ipswich", detail:"wynik 4:0", hit:true},
             {league:"Premier League", market:"Wynik meczu", what:"Arsenal wygra z Man United", detail:"17:30 · kurs 1,41", hit:null},
-            {league:"Serie A", market:"Gole (over/under)", what:"Torino–Cagliari: over 1,5 gola", detail:"15:00 · kurs 1,38", hit:null}
+            {league:"Serie A", market:"Gole (over/under)", what:"Torino–Cagliari: over 1,5 gola", detail:"wynik 1:0", hit:false}
           ]
         },
         {
-          date:"20.12.2026", name:"Kupon valuebet", odds:"7,68", status:"pending",
-          note:"Oczekujący — rozliczenie po dzisiejszych meczach.",
+          date:"20.12.2026", name:"Kupon valuebet", odds:"7,68", status:"miss",
+          note:"Nietrafiony — kupon padł na Paris FC: under 3,5 nie wszedł (wynik 2:3). BTTS w Valenciennes trafione (1:3), Havertz jeszcze w grze, ale kuponu to już nie ratuje.",
           legs:[
-            {league:"Coupe de France", market:"BTTS", what:"Valenciennes–Lille: BTTS tak", detail:"14:45 · kurs 2,00", hit:null},
-            {league:"Coupe de France", market:"Gole (over/under)", what:"Paris FC–Sochaux: under 3,5 gola", detail:"14:45 · kurs 1,67", hit:null},
+            {league:"Coupe de France", market:"BTTS", what:"Valenciennes–Lille: BTTS tak", detail:"wynik 1:3", hit:true},
+            {league:"Coupe de France", market:"Gole (over/under)", what:"Paris FC–Sochaux: under 3,5 gola", detail:"wynik 2:3", hit:false},
             {league:"Premier League", market:"Zawodnicze", what:"Kai Havertz strzeli gola (Arsenal–Man Utd)", detail:"17:30 · kurs 2,30*", hit:null}
           ]
         },
         {
           date:"20.12.2026", name:"Kupon ryzykowny", odds:"16,79", status:"pending",
-          note:"Oczekujący — rozliczenie po dzisiejszych meczach.",
+          note:"Oczekujący — Varela już trafiony (gol w meczu Venezia–Monza 1:2), kupon nadal żyje. Reszta zdarzeń w grze wieczorem.",
           legs:[
-            {league:"Serie A", market:"Zawodnicze", what:"Gustavo Varela strzeli gola (Venezia–Monza)", detail:"15:00 · kurs 2,38", hit:null},
+            {league:"Serie A", market:"Zawodnicze", what:"Gustavo Varela strzeli gola (Venezia–Monza)", detail:"gol · wynik 1:2", hit:true},
             {league:"Premier League", market:"Zawodnicze", what:"Kai Havertz strzeli gola (Arsenal–Man Utd)", detail:"17:30 · kurs 2,30*", hit:null},
             {league:"Coupe de France", market:"Handicap", what:"Monaco handicap −3,5 z Rivierą", detail:"17:30 · kurs 1,64", hit:null},
             {league:"Coupe de France", market:"Handicap", what:"Lens handicap −3,5 z Reipertswiller", detail:"21:00 · kurs 1,87", hit:null}
@@ -2744,18 +2744,18 @@
           ]
         },
         {
-          date:"21.12.2026", name:"Kupon valuebet", odds:"7,37", status:"pending",
+          date:"21.12.2026", name:"Kupon valuebet", odds:"7,27", status:"pending",
           note:"Oczekujący — rozliczenie po meczach 21.12.",
           legs:[
-            {league:"Premier League", market:"Wynik meczu", what:"Aston Villa wygra z Chelsea", detail:"21:00 · kurs 3,65", hit:null},
+            {league:"Premier League", market:"Wynik meczu", what:"Aston Villa wygra z Chelsea", detail:"21:00 · kurs maks. 3,60", hit:null},
             {league:"La Liga", market:"Wynik meczu", what:"Athletic Club wygra z Betisem", detail:"21:00 · kurs 2,02", hit:null}
           ]
         },
         {
-          date:"21.12.2026", name:"Kupon ryzykowny", odds:"13,87", status:"pending",
+          date:"21.12.2026", name:"Kupon ryzykowny", odds:"13,68", status:"pending",
           note:"Oczekujący — rozliczenie po meczach 21.12.",
           legs:[
-            {league:"Premier League", market:"Wynik meczu", what:"Aston Villa wygra z Chelsea", detail:"21:00 · kurs 3,65", hit:null},
+            {league:"Premier League", market:"Wynik meczu", what:"Aston Villa wygra z Chelsea", detail:"21:00 · kurs maks. 3,60", hit:null},
             {league:"La Liga", market:"Wynik meczu", what:"Real Betis wygra z Athleticiem", detail:"21:00 · kurs ok. 3,80", hit:null}
           ]
         },
@@ -2904,8 +2904,8 @@
           '<span class="sub">skuteczność zdarzeń: <b style="display:inline;font-size:.95rem">'+lPct+'%</b></span></div>'+
         '<div class="counter"><small>Kupony oczekujące</small><b>'+cPend+'</b>'+
           '<span class="sub">piłka i NBA · 20–22.12, po 3 kupony na dzień i dyscyplinę</span></div>'+
-        '<div class="counter"><small>Ostatnie rozliczenie</small><b style="font-size:1.35rem;padding-top:6px">14.12.2026</b>'+
-          '<span class="sub">kupon NBA @2,68 — 3/4 zdarzeń, kupon nietrafiony</span></div>';
+        '<div class="counter"><small>Ostatnie rozliczenie</small><b style="font-size:1.35rem;padding-top:6px">20.12.2026</b>'+
+          '<span class="sub">bezpieczny @2,63 i valuebet @7,68 nietrafione, ryzykowny @16,79 nadal żyje</span></div>';
 
       document.getElementById("history").innerHTML = HISTORY.map(function(h){
         var legs = h.legs.map(function(l){
@@ -3011,17 +3011,17 @@
           risk:"<b>Główne ryzyko:</b> oba mecze mogą skończyć się 1:1 — to modalny wynik w obu analizach. Jutro grają tylko te 2 mecze w zakresie, więc kupony składają się wyłącznie z nich."
         },
         {
-          cls:"value", name:"Valuebet", odds:7.37, chance:"ok. 15%",
+          cls:"value", name:"Valuebet", odds:7.27, chance:"ok. 15%",
           legs:[
-            {league:"Premier League", market:"Wynik meczu", what:"Aston Villa wygra z Chelsea", when:"21:00 · Premier League", odds:"3,65", prob:"30% · edge +2,6 pkt"},
+            {league:"Premier League", market:"Wynik meczu", what:"Aston Villa wygra z Chelsea", when:"21:00 · Premier League", odds:"3,60", prob:"30% · edge +2,2 pkt"},
             {league:"La Liga", market:"Wynik meczu", what:"Athletic Club wygra z Betisem", when:"21:00 · La Liga", odds:"2,02", prob:"ok. 50% · edge ok. +0,5 pkt"}
           ],
-          risk:"<b>Uwaga na kurs Villi:</b> 3,65 to kurs z The Odds API (Unibet); rynek typowo 3,40–3,60 — potwierdź przed grą, przy 3,50 przewaga maleje, ale nadal jest dodatnia. <b>Ryzyko:</b> Villa często remisuje (7 remisów), Athletic ma 6 remisów w 16 meczach i krótszy odpoczynek niż Betis."
+          risk:"<b>Uwaga na kurs Villi:</b> maks. 3,60 z rynku (wcześniejsze 3,65 z The Odds API/Unibet niepotwierdzone); rynek typowo 3,40–3,60 — potwierdź przed grą, przy 3,50 przewaga maleje, ale nadal jest dodatnia. <b>Ryzyko:</b> Villa często remisuje (7 remisów), Athletic ma 6 remisów w 16 meczach i krótszy odpoczynek niż Betis."
         },
         {
-          cls:"risky", name:"Ryzykowny", odds:13.87, chance:"ok. 8%",
+          cls:"risky", name:"Ryzykowny", odds:13.68, chance:"ok. 8%",
           legs:[
-            {league:"Premier League", market:"Wynik meczu", what:"Aston Villa wygra z Chelsea", when:"21:00 · Premier League", odds:"3,65", prob:"30%"},
+            {league:"Premier League", market:"Wynik meczu", what:"Aston Villa wygra z Chelsea", when:"21:00 · Premier League", odds:"3,60", prob:"30%"},
             {league:"La Liga", market:"Wynik meczu", what:"Real Betis wygra z Athleticiem", when:"21:00 · La Liga", odds:"ok. 3,80", prob:"26%"}
           ],
           risk:"<b>Główne ryzyko:</b> dwa zwycięstwa gości tego samego wieczoru. Betis bez Antony'ego, Lo Celso i Ceballosa, a Athletic dopuszcza znacznie mniej xGA niż rywale. Kurs Betisu to kurs rynkowy po korekcie weryfikatora (API pokazywało zawyżone 4,10)."
@@ -3062,13 +3062,13 @@
         { id:"ll", name:"La Liga", sub:"Hiszpania · 1 mecz" }
       ];
       var MATCHES_21 = [
-        {result:null,lg:"pl",t:"21:00",home:"Chelsea",away:"Aston Villa",score:"1:1",scoreAlt:"scenariusz 2:2",tip:"Aston Villa wygra",odds:"3,65",prob:30,probTxt:"30%",
+        {result:null,lg:"pl",t:"21:00",home:"Chelsea",away:"Aston Villa",score:"1:1",scoreAlt:"scenariusz 2:2",tip:"Aston Villa wygra",odds:"3,60",prob:30,probTxt:"30%",
          goals:"Chelsea 44% / remis 26% / Villa 30% · Over 2,5 ok. 64% @1,51 · BTTS ok. 62% · remis @4,03 (26%)",
          p:["Jackson (42%)","Jackson (68% celny)","Kamara (34%)","Kamara (2+ faule 55%)","Rogers (2+ sfaulowany 50%)","ok. 10–11, więcej Chelsea","ok. 5 żółtych","Suzuki 3–4, Martínez ok. 3"],
          ref:"John Brooks · ok. 5,3–5,7 żółtych/mecz",
          weather:"ok. 8°C, deszcz wcześniej wieczorem, mokra murawa",
          fatigue:"Chelsea 9 dni odpoczynku, Villa 8 — bez znaczenia",
-         ctx:"Chelsea 9., 23 pkt (30:27); Villa 11., 22 pkt (27:23), 11 meczów bez porażki w lidze. xG obu drużyn wskazuje mecz otwarty. <b>Absencje:</b> Chelsea bez Jamesa, Hato, Anselmino i Emeghy; João Pedro wątpliwy (maks. ławka). Villa bez Onany, Lindelöfa i Goretzki; Garnacho nie może grać przeciw Chelsea (wypożyczenie). <b>Przewidywane składy:</b> Chelsea z Welbeckiem na „9” (bez gola ligowego w 13 meczach), Villa z Jacksonem (9 goli). Kurs 3,65 z The Odds API (Unibet) — rynek typowo 3,40–3,60, potwierdzić przed grą.",
+         ctx:"Chelsea 9., 23 pkt (30:27); Villa 11., 22 pkt (27:23), 11 meczów bez porażki w lidze. xG obu drużyn wskazuje mecz otwarty. <b>Absencje:</b> Chelsea bez Jamesa, Hato, Anselmino i Emeghy; João Pedro wątpliwy (maks. ławka). Villa bez Onany, Lindelöfa i Goretzki; Garnacho nie może grać przeciw Chelsea (wypożyczenie). <b>Przewidywane składy:</b> Chelsea z Welbeckiem na „9” (bez gola ligowego w 13 meczach), Villa z Jacksonem (9 goli). Kurs maks. 3,60 z rynku (wcześniejsze 3,65 z The Odds API/Unibet niepotwierdzone) — rynek typowo 3,40–3,60, potwierdzić przed grą.",
          src:[]},
         {result:null,lg:"ll",t:"21:00",home:"Athletic Club",away:"Real Betis",score:"1:1",scoreAlt:"alt. 2:1",tip:"Athletic Club wygra",odds:"2,02",prob:50,probTxt:"ok. 50%",
          goals:"Athletic ok. 50% / remis 24% / Betis 26% · Over 2,5 ok. 57–58% @1,77 · BTTS ok. 58%",
@@ -3225,8 +3225,8 @@
            "Domantas Sabonis: DD ok. 65%, TD ok. 8%",
            "Bam Adebayo: DD ok. 45%, TD ok. 2%",
            "Darius Acuff Jr.: DD (pkt+as) ok. 40%, TD ok. 5% · Zach LaVine: DD ok. 8%, TD poniżej 1%"]),
-        NM("01:10","Atlanta Hawks","Oklahoma City Thunder","110:113","Oklahoma City Thunder wygrają","1,81",59,"Suma punktów ok. 223 · linia 225,0, lekki under",
-          "Atlanta 17-10, ale gra back-to-back po sobotniej wygranej z Orlando. Oklahoma 14-13, po dniu wolnym. Obie drużyny mocno osłabione — wysoka wariancja.",
+        NM("01:10","Atlanta Hawks","Oklahoma City Thunder","110:113","Oklahoma City Thunder wygrają","ok. 1,90",52,"Suma punktów ok. 223 · linia 225,0, lekki under",
+          "Atlanta 17-10, ale gra back-to-back po sobotniej wygranej z Orlando. Oklahoma 14-13, po dniu wolnym. Obie drużyny mocno osłabione — wysoka wariancja. Przy rynku ok. 1,90 to <b>Słaby kurs</b>: nasza szansa ok. 52% nie daje przewagi nad kursem.",
           "<b>Oklahoma out:</b> Holmgren, Jalen Williams, Caruso, Wallace, Ajay Mitchell, Sorber; <b>questionable:</b> Jaylin Williams. <b>Atlanta out:</b> Jalen Johnson, McCollum, Aaron Wiggins, Gueye, Newell, Veesaar.",
           "<b>Przewidywane składy:</b> Atlanta: Flemings, Alexander-Walker, Daniels, Ejiofor, Okongwu. Oklahoma: Gilgeous-Alexander, McCain, Kenrich Williams, Mara, Hartenstein.",
           ["<b>Shai Gilgeous-Alexander</b> — śr. 29,2–31,3 pkt, 4,3 zb, 5,3–6,2 as · typ: pkt over 29,5, zb under 4,5, as over 5,5",
