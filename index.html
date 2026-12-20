@@ -1077,7 +1077,7 @@
         text-transform:uppercase;color:#0a1405;background:var(--lime);border-radius:999px;padding:3px 9px;margin-top:5px}
       body.role-free .day-details{display:none}
       /* konto darmowe: pełne dane (typ, kurs, Value/Słaby kurs, szczegóły)
-         tylko z 2 meczów podglądu — pozostałe mecze ukrywa .pro-locked-match */
+         tylko z 2 meczów wylosowanych na bieżące okno 12h — pozostałe mecze ukrywa .pro-locked-match */
       .filters[hidden]{display:none}
       .sportbtn:disabled,.daybtn:disabled{opacity:.38;cursor:not-allowed}
       .lock-pro{position:relative}
@@ -1163,7 +1163,7 @@
         <button class="ghost-btn" type="button" id="show-register">Załóż konto</button>
         <p class="auth-error" id="login-error" role="alert" hidden></p>
         <p class="login-foot remember-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Konto działa na każdej przeglądarce i telefonie — ten sam login i hasło wszędzie. Na tym urządzeniu strona zapamięta logowanie, więc następnym razem wejdziesz od razu, dopóki sam się nie wylogujesz.</span></p>
-        <p class="login-foot">Nie masz konta? Załóż je sam na swoim urządzeniu — nowe konto dostaje darmowy podgląd 2 wybranych meczów na 12 godzin, z pełnymi danymi tylko z tych 2 meczów. Pełny dostęp PRO daje admin po Twoim loginie, z dowolnego miejsca.</p>
+        <p class="login-foot">Nie masz konta? Załóż je sam na swoim urządzeniu — konto darmowe widzi pełną analizę tylko 2 meczów losowanych co 12 godzin z dzisiejszej analizy piłki (losowania o 00:00 i 12:00 czasu polskiego) — w danym oknie te same 2 mecze dla każdego darmowego użytkownika, a po 12 godzinach losowana jest kolejna para i poprzednia znika. Pełny dostęp PRO daje admin po Twoim loginie, z dowolnego miejsca.</p>
       </form>
 
       <form id="register-form" method="post" autocomplete="on" hidden>
@@ -1173,7 +1173,7 @@
           <p class="brand-by">by haribo</p>
         </div>
         <h1 class="register-title">Załóż konto</h1>
-        <p class="login-sub">Wybierz własny login i hasło. Od razu zobaczysz 2 wybrane mecze z dzisiejszej analizy z pełnymi danymi — typem, kursem i szczegółami, ale tylko z tych 2 meczów — przez 12 godzin od założenia konta. Potem potrzebny jest dostęp PRO od admina.</p>
+        <p class="login-sub">Wybierz własny login i hasło. Od razu zobaczysz pełną analizę 2 meczów wylosowanych na bieżące 12 godzin z dzisiejszej analizy piłki — typ, kurs i szczegóły, ale tylko z tych 2 meczów. Te same 2 mecze widzi każdy darmowy użytkownik; o 00:00 i 12:00 czasu polskiego losowana jest kolejna para, a poprzednia znika. Kupony, cała analiza i NBA są w dostępie PRO od admina.</p>
         <div class="auth-field">
           <label for="reg-login">Twój login (nick)</label>
           <input id="reg-login" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40" aria-describedby="reg-login-hint" required>
@@ -1193,7 +1193,7 @@
             <button class="pw-toggle" type="button" data-pw-toggle="reg-pass2" aria-label="Pokaż hasło">Pokaż</button>
           </div>
         </div>
-        <button class="auth-btn" type="submit">Załóż konto i zobacz podgląd</button>
+        <button class="auth-btn" type="submit">Załóż konto i zobacz 2 mecze</button>
         <button class="ghost-btn" type="button" id="show-login">Mam już konto — zaloguj się</button>
         <p class="auth-error" id="register-error" role="alert" hidden></p>
         <p class="login-foot">Konto zakładasz na swoim urządzeniu i działa ono wszędzie — na każdej przeglądarce i telefonie. Strona zapamięta logowanie tutaj, a login podaj adminowi, jeśli chcesz dostęp PRO — nada Ci go zdalnie, bez logowania na jego urządzeniu.</p>
@@ -1256,7 +1256,7 @@
       <div class="pro-lock" id="kupony-lock">
         <p class="pl-kicker">Dostęp PRO</p>
         <h2>Kupony są tylko w PRO</h2>
-        <p>Na koncie darmowym widzisz tylko podgląd 2 wybranych meczów przez 12 godzin od założenia konta. Kupony, cała analiza piłki i NBA na 3 dni są w dostępie PRO.</p>
+        <p>Na koncie darmowym widzisz pełną analizę tylko 2 meczów wylosowanych na bieżące 12 godzin z dzisiejszej analizy piłki — te same dla każdego darmowego użytkownika, a co 12 godzin (o 00:00 i 12:00 czasu polskiego) losowana jest kolejna para. Kupony, cała analiza piłki i NBA na 3 dni są w dostępie PRO.</p>
         <p>Podaj adminowi swój login: <b id="pro-lock-login">—</b> — admin wpisze go w panelu i jednym kliknięciem da Ci dostęp PRO.</p>
       </div>
       <h2 class="sec" id="kupony-title">Kupony na dziś</h2>
@@ -1429,7 +1429,7 @@
 
       <div class="admin-sec">
         <h3>Konta</h3>
-        <p>Admin widzi wszystko: Analizę, Kupony, Statystykę i ten panel. Konto PRO widzi Analizę i Kupony w całości (piłka + NBA, 3 dni), bez Statystyki i bez panelu admina. Konto darmowe widzi tylko podgląd 2 wybranych meczów przez 12 godzin od założenia konta. Dostęp PRO dajesz i usuwasz jednym kliknięciem przy koncie — zmiana zapisuje się w bazie i działa na urządzeniu tej osoby.</p>
+        <p>Admin widzi wszystko: Analizę, Kupony, Statystykę i ten panel. Konto PRO widzi Analizę i Kupony w całości (piłka + NBA, 3 dni), bez Statystyki i bez panelu admina. Konto darmowe widzi pełną analizę tylko 2 meczów losowanych co 12 godzin z dzisiejszej analizy piłki (okna 00:00–12:00 i 12:00–24:00 czasu polskiego; w danym oknie te same 2 mecze dla każdego darmowego użytkownika, potem losowana jest kolejna para). Dostęp PRO dajesz i usuwasz jednym kliknięciem przy koncie — zmiana zapisuje się w bazie i działa na urządzeniu tej osoby.</p>
         <button class="logout-btn" id="refresh-accounts" type="button" style="margin-bottom:18px">Odśwież listę</button>
         <p class="auth-msg" id="acc-msg" role="status" hidden></p>
         <ul class="acc-list" id="acc-list"></ul>
@@ -3267,13 +3267,13 @@
       // Każda osoba zakłada konto na swojej przeglądarce/telefonie, a admin
       // z dowolnego miejsca nadaje i usuwa dostęp PRO po loginie.
       // Role: admin (wszystko + Statystyka + panel), pro (Analiza + Kupony
-      // w całości), free (podgląd 2 wybranych meczów, 12h od założenia konta).
+      // w całości), free (pełna analiza tylko 2 meczów losowanych co 12h
+      // z dzisiejszej piłki — te same dla każdego darmowego użytkownika).
       (function(){
         var SB_URL = "https://cytqrxutddirjklshyki.supabase.co";
         var SB_KEY = "sb_publishable_XkLuX88bMdl5h_Sc7-Se7Q_0JXiCEtx";
         var SES_KEY = "analityk.supabase.session";
         var LAST_LOGIN_KEY = "analityk.lastLogin";
-        var PREVIEW_MS = 12 * 60 * 60 * 1000;
         var session = null;      // {access_token, refresh_token, expires_at, user}
         var current = null;      // profil {id, login, role, createdAt}
         var accounts = [];       // lista profili (tylko panel admina)
@@ -3551,12 +3551,128 @@
           showMsg($("acc-msg"), text, isError);
         }
 
-        // ---------- darmowy podgląd: 2 mecze, 12h od założenia konta ----------
-        function previewEnd(account){ return (account.createdAt || 0) + PREVIEW_MS; }
-        function previewActive(account){ return Date.now() < previewEnd(account); }
+        // ---------- konto darmowe: 2 mecze losowane co 12 godzin ----------
+        // Okna 00:00–12:00 i 12:00–24:00 czasu polskiego (Europe/Warsaw),
+        // niezależnie od strefy czasowej przeglądarki. Losowanie jest
+        // deterministyczne: seed to start okna, więc w danym oknie każdy
+        // darmowy użytkownik na każdej przeglądarce widzi te same 2 mecze
+        // z dzisiejszej analizy piłki, bez serwera. Po upływie okna seed
+        // się zmienia i losowana jest kolejna para.
+        var WARSAW_TZ = "Europe/Warsaw";
+        var warsawFmt = null;
+        try{
+          warsawFmt = new Intl.DateTimeFormat("en-GB", {
+            timeZone: WARSAW_TZ, hourCycle: "h23",
+            year: "numeric", month: "2-digit", day: "2-digit",
+            hour: "2-digit", minute: "2-digit", second: "2-digit"
+          });
+        }catch(e){ warsawFmt = null; }
+        function warsawParts(ts){
+          if(warsawFmt){
+            var parts = {};
+            warsawFmt.formatToParts(new Date(ts)).forEach(function(part){
+              if(part.type !== "literal") parts[part.type] = parseInt(part.value, 10);
+            });
+            if(parts.hour === 24) parts.hour = 0;
+            return parts;
+          }
+          var d = new Date(ts);
+          return { year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(),
+                   hour: d.getHours(), minute: d.getMinutes(), second: d.getSeconds() };
+        }
+        // Godzina ścienna w Warszawie -> znacznik czasu (uwzględnia DST).
+        function warsawWallToTs(year, month, day, hour){
+          var guess = Date.UTC(year, month - 1, day, hour, 0, 0);
+          for(var i = 0; i < 3; i++){
+            var p = warsawParts(guess);
+            var wallAsUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+            var diff = Date.UTC(year, month - 1, day, hour, 0, 0) - wallAsUtc;
+            if(!diff) break;
+            guess += diff;
+          }
+          return guess;
+        }
+        function pad2(n){ return (n < 10 ? "0" : "") + n; }
+        // Bieżące okno 12h: { key (seed), start, end } — end to kolejne
+        // losowanie (najbliższa 00:00 albo 12:00 czasu polskiego).
+        function freeWindow(now){
+          now = now || Date.now();
+          var p = warsawParts(now);
+          var startHour = p.hour < 12 ? 0 : 12;
+          var key = "analityk-free-" + p.year + "-" + pad2(p.month) + "-" +
+            pad2(p.day) + "-" + pad2(startHour);
+          var start = warsawWallToTs(p.year, p.month, p.day, startHour);
+          var end = startHour === 0
+            ? warsawWallToTs(p.year, p.month, p.day, 12)
+            : warsawWallToTs(p.year, p.month, p.day + 1, 0);
+          var dayIndex = Math.floor(Date.UTC(p.year, p.month - 1, p.day) / 86400000);
+          return { key: key, start: start, end: end,
+                   index: dayIndex * 2 + (startHour === 12 ? 1 : 0) };
+        }
+        // Stabilny hash tekstu (FNV-1a + finalizator) — ten sam wynik
+        // na każdej przeglądarce dla tego samego seeda i meczu.
+        function drawHash(str){
+          var h = 0x811c9dc5;
+          for(var i = 0; i < str.length; i++){
+            h ^= str.charCodeAt(i);
+            h = Math.imul(h, 0x01000193);
+          }
+          h ^= h >>> 16; h = Math.imul(h, 0x7feb352d);
+          h ^= h >>> 15; h = Math.imul(h, 0x846ca68b);
+          h ^= h >>> 16;
+          return h >>> 0;
+        }
+        // 2 mecze na bieżące okno: porządkujemy dzisiejsze mecze piłki
+        // hashem (seed okna + drużyny i godzina meczu) i bierzemy 2
+        // pierwsze — deterministycznie, więc wszędzie ta sama para.
+        // Poprzednia para jest wykluczona: po 12 godzinach stare mecze
+        // znikają i nie mogą wylosować się od razu jeszcze raz. Żeby
+        // wykluczenie działało w każdym kolejnym oknie (a nie tylko
+        // raz), pary liczymy kolejno od stałego okna początkowego —
+        // każda następna para omija tę bezpośrednio poprzednią.
+        // Ta sama pula meczów daje więc zawsze ten sam ciąg par.
+        var DRAW_EPOCH_INDEX =
+          Math.floor(Date.UTC(2026, 0, 1) / 86400000) * 2;
+        function drawnMatchIndexes(cards, win){
+          var ids = cards.map(function(card){
+            var teams = card.querySelector(".teams");
+            var time = card.querySelector(".time");
+            return (teams ? teams.textContent : "") + "|" +
+                   (time ? time.textContent : "");
+          });
+          var picked = {};
+          if(ids.length <= 2){
+            ids.forEach(function(_, i){ picked[i] = true; });
+            return picked;
+          }
+          var startIndex = Math.min(DRAW_EPOCH_INDEX, win.index);
+          var prevPicked = {};
+          for(var k = startIndex; k <= win.index; k++){
+            var scored = ids.map(function(id, i){
+              return { i: i, h: drawHash("analityk-free-window-" + k + "|" + id) };
+            });
+            scored.sort(function(a, b){ return (a.h - b.h) || (a.i - b.i); });
+            picked = {};
+            for(var j = 0; j < scored.length && Object.keys(picked).length < 2; j++){
+              // przy co najmniej 4 meczach poprzednia para jest wykluczona
+              if(ids.length >= 4 && prevPicked[scored[j].i]) continue;
+              picked[scored[j].i] = true;
+            }
+            prevPicked = picked;
+          }
+          return picked;
+        }
         function fmtWhen(ts){
           return new Date(ts).toLocaleString("pl-PL",
             { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
+        }
+        function fmtWhenWarsaw(ts){
+          try{
+            return new Date(ts).toLocaleString("pl-PL", {
+              timeZone: WARSAW_TZ,
+              day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit"
+            });
+          }catch(e){ return fmtWhen(ts); }
         }
         function fmtLeft(ms){
           var mins = Math.max(1, Math.ceil(ms / 60000));
@@ -3564,18 +3680,14 @@
           if(h > 0) return h + " godz." + (m ? " " + m + " min" : "");
           return m + " min";
         }
-        function freeBannerHTML(account){
-          if(previewActive(account)){
-            return '<span class="fb-title">Konto darmowe — podgląd 2 wybranych meczów</span>' +
-              'Widzisz pełne dane 2 wybranych meczów z dzisiejszej analizy piłki — typ, kurs i szczegóły, ale tylko z tych 2 meczów. Podgląd działa jeszcze <b>' +
-              fmtLeft(previewEnd(account) - Date.now()) + '</b> (do ' + fmtWhen(previewEnd(account)) +
-              '), potem zniknie. Kupony, cała analiza, NBA i kolejne dni są w dostępie PRO — podaj adminowi swój login: <b>' +
-              escText(account.login) + '</b>, a da Ci PRO jednym kliknięciem.';
-          }
-          return '<span class="fb-title">Podgląd darmowy się skończył</span>' +
-            'Minęło 12 godzin od założenia konta, więc podgląd 2 meczów zniknął. Żeby zobaczyć analizy i kupony, ' +
-            'potrzebujesz dostępu PRO — podaj adminowi swój login: <b>' + escText(account.login) +
-            '</b>, a da Ci PRO jednym kliknięciem.';
+        function freeBannerHTML(account, win){
+          win = win || freeWindow();
+          return '<span class="fb-title">Konto darmowe — 2 wylosowane mecze na 12 godzin</span>' +
+            'Widzisz pełną analizę tylko 2 meczów wylosowanych na bieżące 12 godzin z dzisiejszej analizy piłki — typ, kurs i szczegóły, ale tylko z tych 2 meczów. ' +
+            'Te same 2 mecze widzi każdy darmowy użytkownik. Kolejne losowanie za <b>' +
+            fmtLeft(win.end - Date.now()) + '</b> (o ' + fmtWhenWarsaw(win.end) +
+            ' czasu polskiego) — wtedy pojawi się kolejna para meczów, a obecna zniknie. Kupony, cała analiza, NBA i kolejne dni są w dostępie PRO — podaj adminowi swój login: <b>' +
+            escText(account.login) + '</b>, a da Ci PRO jednym kliknięciem.';
         }
         function clearRestrictions(){
           document.body.classList.remove("role-free", "role-pro", "role-admin");
@@ -3620,23 +3732,23 @@
           if(filters) filters.hidden = true;
           $("panel-kupony").classList.add("locked-panel");
           $("pro-lock-login").textContent = account.login;
-          var active = previewActive(account);
+          var win = freeWindow();
           var banner = $("free-banner");
-          banner.className = "free-banner" + (active ? "" : " expired");
-          banner.innerHTML = freeBannerHTML(account);
+          banner.className = "free-banner";
+          banner.innerHTML = freeBannerHTML(account, win);
           banner.hidden = false;
-          banner.setAttribute("data-state", active ? "active" : "expired");
-          $("day-sub").textContent = active
-            ? "Podgląd darmowy · 2 wybrane mecze z pełnymi danymi"
-            : "Konto darmowe · podgląd 12h się skończył — potrzebny dostęp PRO";
-          $("analiza-sub").textContent = active
-            ? "Podgląd darmowy: 2 wybrane mecze na dziś z typem, kursem i szczegółami. Pozostałe mecze są w PRO."
-            : "Podgląd darmowy się skończył. Analiza jest dostępna w PRO.";
+          banner.setAttribute("data-window", win.key);
+          $("day-sub").textContent =
+            "Konto darmowe · 2 wylosowane mecze na bieżące 12 godzin";
+          $("analiza-sub").textContent =
+            "Konto darmowe: pełna analiza tylko 2 meczów wylosowanych na bieżące 12 godzin z dzisiejszej piłki (te same dla każdego darmowego konta). Pozostałe mecze, kupony i NBA są w PRO.";
           var cards = Array.prototype.slice.call(document.querySelectorAll("#leagues .match"));
+          var drawn = drawnMatchIndexes(cards, win);
           cards.forEach(function(card, i){
-            if(active && i < 2){
-              // darmowy widzi pełne dane tylko tych 2 meczów: typ, kurs,
-              // etykietę Value/Słaby kurs i rozwijane szczegóły — jak w PRO
+            if(drawn[i]){
+              // darmowy widzi pełne dane tylko tych 2 wylosowanych meczów:
+              // typ, kurs, etykietę Value/Słaby kurs i rozwijane szczegóły
+              // — jak w PRO
               card.removeAttribute("open");
             }else{
               card.classList.add("pro-locked-match");
@@ -3647,23 +3759,18 @@
               sec.classList.add("pro-locked-sec");
             }
           });
-          if(!active){
-            $("leagues").hidden = true;
-            var legend = document.querySelector(".chip-legend");
-            if(legend) legend.hidden = true;
-            $("empty").className = "empty";
-          }
           if(previewTimer) clearInterval(previewTimer);
           previewTimer = setInterval(function(){
             if(!current || current.role !== "free"){ clearInterval(previewTimer); return; }
             var bannerEl = $("free-banner");
-            var wasActive = bannerEl.getAttribute("data-state") === "active";
-            if(wasActive && !previewActive(current)){
+            var nowWin = freeWindow();
+            if(bannerEl.getAttribute("data-window") !== nowWin.key){
+              // minęło okno 12h — losujemy kolejną parę meczów
               var onKupony = $("tab-kupony").getAttribute("aria-selected") === "true";
-              applyRole(current);
+              applyFreeRestrictions(current);
               if(onKupony) selectTab("kupony");
-            }else if(wasActive){
-              bannerEl.innerHTML = freeBannerHTML(current);
+            }else{
+              bannerEl.innerHTML = freeBannerHTML(current, nowWin);
             }
           }, 30000);
         }
@@ -3694,11 +3801,11 @@
               meta.textContent = "pełny dostęp · " + created;
             }else if(acc.role === "pro"){
               meta.textContent = "Analiza + Kupony w całości · bez Statystyki · " + created;
-            }else if(previewActive(acc)){
-              meta.textContent = "podgląd 2 meczów do " + fmtWhen(previewEnd(acc)) +
-                " (jeszcze " + fmtLeft(previewEnd(acc) - Date.now()) + ") · " + created;
             }else{
-              meta.textContent = "podgląd 12h wygasł · bez dostępu PRO · " + created;
+              var win = freeWindow();
+              meta.textContent = "2 wylosowane mecze na bieżące 12h · kolejne losowanie o " +
+                fmtWhenWarsaw(win.end) + " (za " + fmtLeft(win.end - Date.now()) +
+                ") · " + created;
             }
             li.appendChild(name);
             li.appendChild(pill);
@@ -3720,10 +3827,8 @@
                     ? "Dano dostęp PRO kontu „" + updated.login +
                       "” — na jego urządzeniu odblokuje się samo, bez ponownego logowania."
                     : "Usunięto dostęp PRO kontu „" + updated.login +
-                      "” — wróciło do konta darmowego" +
-                      (previewActive(updated)
-                        ? " (podgląd 2 meczów do " + fmtWhen(previewEnd(updated)) + ")."
-                        : " i nie widzi już analiz ani kuponów."), false);
+                      "” — wróciło do konta darmowego (2 wylosowane mecze na bieżące 12 godzin; kolejne losowanie o " +
+                      fmtWhenWarsaw(freeWindow().end) + " czasu polskiego).", false);
                 }).catch(function(){
                   btn.disabled = false;
                   btn.textContent = toPro ? "Daj PRO" : "Usuń dostęp";
