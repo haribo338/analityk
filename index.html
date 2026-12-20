@@ -1548,15 +1548,15 @@
       <details class="catalog" aria-label="Status meczów na dziś">
         <summary><span class="cat-title"><span class="livedot" aria-hidden="true"></span>Na żywo — status kuponów</span><span class="cat-hint" id="live-hint">8 meczów · 2 kupony padły, ryzykowny żyje</span></summary>
         <div class="cat-body">
-        <p class="cat-note" id="live-note">Stan na ok. 17:40: kupon bezpieczny padł na Torino (1:0, over 1,5 nietrafione), valuebet padł na Paris FC (2:3, under 3,5 nietrafione). Kupon ryzykowny nadal żyje — Varela już strzelił gola, a Arsenal–Man Utd (Havertz w wyjściowej XI) i Riviera–Monaco trwają na żywo. Kursy orientacyjne, bez gwarancji wyniku.</p>
+        <p class="cat-note" id="live-note">Stan na ok. 18:36: kupon bezpieczny 2,63 padł na Torino (1:0, over 1,5 nietrafione), valuebet 7,68 padł na Paris FC (2:3, under 3,5 nietrafione). Kupon ryzykowny 16,79 nadal żyje — gol Vareli trafiony, Monaco prowadzi z Rivierą 0:5 do przerwy (handicap −3,5 praktycznie pokryty, rozliczenie po FT), Havertz gra od startu w Arsenalu–Man Utd (2:1 do przerwy: Tzolis 7', Hincapié 32', Fernandes z karnego 45+4'), ale bez gola — jego leg jest otwarty; Lens −3,5 o 21:00. Celta Vigo–Atlético Madryt zakończone 0:2 — typ Atlético DNB trafiony; bilans zakończonych typów głównych dziś: 11 trafionych / 2 nietrafione. Kursy orientacyjne, bez gwarancji wyniku.</p>
         <div class="liverows" id="live-rows">
           <div class="liverow"><time>14:45</time><span>Valenciennes – Lille 1:3 · BTTS</span><span class="st">Trafione</span></div>
           <div class="liverow"><time>14:45</time><span>Paris FC – Sochaux 2:3 · under 3,5</span><span class="st">Nietrafione</span></div>
           <div class="liverow"><time>15:00</time><span>Brighton – Ipswich 4:0</span><span class="st">Trafione</span></div>
           <div class="liverow"><time>15:00</time><span>Torino – Cagliari 1:0 · over 1,5</span><span class="st">Nietrafione</span></div>
           <div class="liverow"><time>15:00</time><span>Venezia – Monza 1:2 · gol Vareli</span><span class="st">Trafione</span></div>
-          <div class="liverow"><time>17:30</time><span>Arsenal – Man United · Havertz w XI</span><span class="st">Na żywo</span></div>
-          <div class="liverow"><time>17:30</time><span>Riviera – Monaco</span><span class="st">Na żywo</span></div>
+          <div class="liverow"><time>17:30</time><span>Arsenal – Man United 2:1 do przerwy · Havertz bez gola</span><span class="st">Na żywo</span></div>
+          <div class="liverow"><time>17:30</time><span>Riviera – Monaco 0:5 do przerwy · −3,5 praktycznie pokryte</span><span class="st">Na żywo</span></div>
           <div class="liverow"><time>21:00</time><span>Reipertswiller – Lens</span><span class="st">Oczekuje</span></div>
         </div>
         <div class="alerts" aria-label="Alerty">
@@ -1855,7 +1855,7 @@
           cls:"safe", name:"Bezpieczny", odds:2.63, chance:"ok. 36%",
           legs:[
             {league:"Premier League", market:"Wynik meczu", what:"Brighton wygra z Ipswich", when:"wynik 4:0 · Premier League", odds:"1,35", prob:"72%", status:"hit"},
-            {league:"Premier League", market:"Wynik meczu", what:"Arsenal wygra z Man United", when:"17:30 · Premier League", odds:"1,41", prob:"70%"},
+            {league:"Premier League", market:"Wynik meczu", what:"Arsenal wygra z Man United", when:"na żywo 2:1 do przerwy · Premier League", odds:"1,41", prob:"70%"},
             {league:"Serie A", market:"Gole (over/under)", what:"Torino–Cagliari: over 1,5 gola", when:"wynik 1:0 · Serie A", odds:"1,38", prob:"71%", status:"miss"}
           ],
           risk:"<b>Główne ryzyko:</b> Brighton bez kilku ofensywnych graczy, Arsenal bez Saki, a Torino bez wygranej od 6–7 meczów i Cagliari gra nisko — wynik 0:0 albo 1:0 zabija over 1,5. Kurs implikuje 38%, więc to kupon „na trafienie”, nie value."
@@ -1865,7 +1865,7 @@
           legs:[
             {league:"Coupe de France", market:"BTTS", what:"Valenciennes–Lille: BTTS tak", when:"wynik 1:3 · Coupe de France", odds:"2,00", prob:"55% · edge +5 pkt", status:"hit"},
             {what:"Paris FC–Sochaux: under 3,5", when:"wynik 2:3 · Coupe de France", odds:"1,67", prob:"62% · edge +2 pkt", status:"miss"},
-            {league:"Premier League", market:"Zawodnicze", what:"Kai Havertz strzeli gola (Arsenal–Man Utd)", when:"17:30 · Premier League", odds:"2,30*", prob:"47% · edge +3,5 pkt", books:[{name:"jeden buk wg TNT",odds:2.05},{name:"inne źródło",odds:2.30}]}
+            {league:"Premier League", market:"Zawodnicze", what:"Kai Havertz strzeli gola (Arsenal–Man Utd)", when:"na żywo 2:1 do przerwy, Havertz bez gola · Premier League", odds:"2,30*", prob:"47% · edge +3,5 pkt", books:[{name:"jeden buk wg TNT",odds:2.05},{name:"inne źródło",odds:2.30}]}
           ],
           risk:"<b>Uwaga na Havertza:</b> u jednego buka kurs to 2,05 — value jest tylko przy ok. 2,20+. Przy 2,05 cały kupon spada do 6,85 i przewaga prawie znika. <b>Ryzyko:</b> Lille może wygrać do zera, Paris FC może rozstrzelać Sochaux 4:0."
         },
@@ -1873,8 +1873,8 @@
           cls:"risky", name:"Ryzykowny", odds:16.79, chance:"ok. 5,4%",
           legs:[
             {league:"Serie A", market:"Zawodnicze", what:"Gustavo Varela strzeli gola (Venezia–Monza)", when:"gol · wynik 1:2 · Serie A", odds:"2,38", prob:"41%", status:"hit"},
-            {league:"Premier League", market:"Zawodnicze", what:"Kai Havertz strzeli gola (Arsenal–Man Utd)", when:"17:30 · Premier League", odds:"2,30*", prob:"47%", books:[{name:"jeden buk wg TNT",odds:2.05},{name:"inne źródło",odds:2.30}]},
-            {league:"Coupe de France", market:"Handicap", what:"Monaco handicap −3,5 z Rivierą", when:"17:30 · Coupe de France", odds:"1,64", prob:"56%"},
+            {league:"Premier League", market:"Zawodnicze", what:"Kai Havertz strzeli gola (Arsenal–Man Utd)", when:"na żywo 2:1 do przerwy, Havertz bez gola · Premier League", odds:"2,30*", prob:"47%", books:[{name:"jeden buk wg TNT",odds:2.05},{name:"inne źródło",odds:2.30}]},
+            {league:"Coupe de France", market:"Handicap", what:"Monaco handicap −3,5 z Rivierą", when:"na żywo 0:5 do przerwy · Coupe de France", odds:"1,64", prob:"56%"},
             {league:"Coupe de France", market:"Handicap", what:"Lens handicap −3,5 z Reipertswiller", when:"21:00 · Coupe de France", odds:"1,87", prob:"50%"}
           ],
           risk:"<b>Główne ryzyko:</b> typy zawodnicze zależą od wyjściowych jedenastek, a handicapy −3,5 w pucharze wymagają demolki mimo rotacji Monaco i Lens. Przy Havertzu @2,05 kurs łączny spada do ok. 14,96."
@@ -1998,7 +1998,7 @@
         {check:"14:00", kick:"15:00", match:"Venezia – Monza", tip:"Varela strzeli gola", change:"kluczowe: czy Varela w XI"},
         {check:"16:30", kick:"17:30", match:"Arsenal – Man United", tip:"Arsenal wygra + Havertz gol", change:"kluczowe: czy Havertz w XI jako „9”"},
         {check:"16:30", kick:"17:30", match:"Riviera – Monaco", tip:"Monaco −3,5", change:"ryzyko rotacji Monaco"},
-        {check:"20:00", kick:"21:00", match:"Reipertswiller – Lens", tip:"Lens −3,5", change:"ryzyko rotacji Lens"}
+        {check:"20:00", kick:"21:00", match:"Reipertswiller – Lens", tip:"Lens −3,5", change:"Hazard wraca do kadry; Thauvin zawieszony, Édouard i Nawrocki out; ryzyko rotacji Lens"}
       ];
       function renderAlarm(list){
         document.getElementById("alarm-rows").innerHTML = list.map(function(a){
@@ -2089,7 +2089,7 @@
         {result:null,lg:"pl",t:"17:30",home:"Arsenal",away:"Man United",score:"2:1",tip:"Arsenal wygra",odds:"1,41",prob:70,probTxt:"70%",
          goals:"Over 2,5 ok. 63% @1,44 · BTTS ok. 55% · Havertz gol @2,05–2,30",
          p:["Havertz","Havertz","Mainoo","Rice","Ødegaard","ok. 10, więcej Arsenal","3–4","Lammens 4–6, Raya 2–3"],
-         ctx:"Arsenal lider, 34 pkt, 25:12, u siebie 6W-1D. United 19., 11 pkt, 19:32, bez wyjazdowej wygranej i bez czystego konta w lidze. <b>Absencje:</b> Arsenal bez Saki, Zubimendi wątpliwy. United bez Šeški, Yoro, Baleby i Ugarte; Cunha, de Ligt i Martínez do oceny.",
+         ctx:"<b>Na żywo (ok. 18:36): 2:1 do przerwy</b> — Tzolis 7', Hincapié 32', Fernandes z karnego 45+4'. Havertz gra od startu, bez gola — leg „Havertz strzeli gola” nadal otwarty. Arsenal lider, 34 pkt, 25:12, u siebie 6W-1D. United 19., 11 pkt, 19:32, bez wyjazdowej wygranej i bez czystego konta w lidze. <b>Absencje:</b> Arsenal bez Saki, Zubimendi wątpliwy. United bez Šeški, Yoro, Baleby i Ugarte; Cunha, de Ligt i Martínez do oceny.",
          src:[["TNT Sports","https://www.tntsports.co.uk/betting/tips/arsenal-vs-manchester-united-prediction-tips-and-odds-20-12-2026/"],["Arsenal.com","https://www.arsenal.com/news/preview-arsenal-v-manchester-united-ag0cd6c4vAeK"]]},
 
         // ---------- La Liga ----------
@@ -2098,10 +2098,10 @@
          p:["Camello","Camello","Ciss","Ciss","Álvaro García","9–11, lekko Rayo","4–6","Herrero 4–6, Audero 3–4"],
          ctx:"Rayo 18 pkt, 18:30; Málaga ostatnia, 5 pkt, 0 wygranych, 13:40 — Niño strzelił 7 z jej 13 goli. <b>Absencje:</b> Rayo bez Batalli, Pedro Díaz zawieszony, status Lejeune niepewny. Málaga bez Pugi (zawieszony) i kilku kontuzjowanych.",
          src:[["Legalbet","https://legalbet.uk/game-center/rayo-vallecano-malaga-20-12-2026/"],["Sports Mole","https://www.sportsmole.co.uk/football/rayo-vallecano/preview/rayo-vallecano-vs-malaga-prediction-team-news-lineups_611491.html"]]},
-        {result:null,lg:"ll",t:"16:15",home:"Celta Vigo",away:"Atlético Madryt",score:"1:1",scoreAlt:"lub 1:2",tip:"Atlético DNB (remis = zwrot)",odds:"1,37",prob:48,probTxt:"48% wygr. + 27% zwrot",
+        {result:"hit",lg:"ll",t:"16:15",home:"Celta Vigo",away:"Atlético Madryt",score:"1:1",scoreAlt:"lub 1:2",tip:"Atlético DNB (remis = zwrot)",odds:"1,37",prob:48,probTxt:"48% wygr. + 27% zwrot",
          goals:"BTTS ok. 58% · Over 2,5 ok. 52%",
          p:["J. David","Jutglà","Barrios","Moriba","Jutglà","8–10, więcej Atlético","4–5","Radu 4–5, Oblak 3–4"],
-         ctx:"<b>Korekta weryfikatora:</b> Atlético bez Baeny, Lookmana, Álvareza, Sørlotha i Hjulmanda — cała piątka poza kadrą; Grimaldo wraca. Kurs DNB 1,50 z pierwszej analizy niezweryfikowany, rynek ok. 1,37. <b>Absencje Celty:</b> bez Aspasa, Iglesiasa, Cáceresa i Núñeza; Febas zawieszony.",
+         ctx:"<b>Wynik końcowy 0:2 — typ Atlético DNB trafiony.</b> <b>Korekta weryfikatora:</b> Atlético bez Baeny, Lookmana, Álvareza, Sørlotha i Hjulmanda — cała piątka poza kadrą; Grimaldo wraca. Kurs DNB 1,50 z pierwszej analizy niezweryfikowany, rynek ok. 1,37. <b>Absencje Celty:</b> bez Aspasa, Iglesiasa, Cáceresa i Núñeza; Febas zawieszony.",
          src:[["AS","https://as.com/futbol/primera/julian-no-llega-a-vigo-arnau-apunta-al-once-f202612-n/"],["Legalbet","https://legalbet.com/game-center/celta-atletico-madrid-20-12-2026/broadcast/"]]},
         {result:null,lg:"ll",t:"18:30",home:"Alavés",away:"Elche",score:"2:1",tip:"Alavés wygra",odds:"1,72–1,75",prob:54,probTxt:"54%",
          goals:"Over 2,5 ok. 55% · BTTS ok. 58%",
@@ -2175,7 +2175,7 @@
         {result:null,lg:"cdf",t:"17:30",home:"Riviera (N2)",away:"Monaco (L1)",score:"0:4",tip:"Monaco handicap −3,5",odds:"1,64",prob:56,probTxt:"56%",
          goals:"Bezpieczniejsza alternatywa: Monaco −2,5 (kurs niezw., ok. 68%)",
          p:["Abline / Balogun","Abline","obrońca Riviery","pomocnik Riviery","Fati","7–9, więcej Monaco","2–3","GK Riviery 6–8, GK Monaco 1–2"],
-         ctx:"<b>Absencje:</b> Monaco bez Golovina i Brunnera; Vanderson zawieszony. Rotacja to główne ryzyko handicapu.",
+         ctx:"<b>Na żywo (ok. 18:36): 0:5 do przerwy</b> — handicap Monaco −3,5 praktycznie pokryty, rozliczenie po końcowym gwizdku. <b>Absencje:</b> Monaco bez Golovina i Brunnera; Vanderson zawieszony. Rotacja to główne ryzyko handicapu.",
          src:[["Betzoid","https://betzoid.com/en/riviera-monaco-19-12-2026/"],["DailySports","https://dailysports.net/predictions/another-goal-festival-on-the-french-riviera-riviera-fc-vs-monaco-prediction-december-20-2026/"]]},
         {result:null,lg:"cdf",t:"17:30",home:"Fleury (L3)",away:"Concarneau (L3)",score:"2:1",scoreAlt:"lub 1:1",tip:"Over 1,5 gola",odds:"1,28",prob:78,probTxt:"78%",
          goals:"Mecz niższych lig — brak wiarygodnych składów",
@@ -2200,7 +2200,7 @@
         {result:null,lg:"cdf",t:"21:00",home:"Reipertswiller (R1)",away:"Lens (L1)",score:"0:4",tip:"Over 2,5 gola",odds:"1,23",prob:79,probTxt:"79%",
          goals:"Lens −3,5 @1,87 to tylko ok. 50%",
          p:["Sima","Sima","obrońca Reipertswiller (szac.)","obrońca Reipertswiller (szac.)","zawodnik Lens (szac.)","7–9, więcej Lens","ok. 2","GK Reipertswiller 6–9, GK Lens 0–2"],
-         ctx:"Mecz na stadionie Lens, Lens obrońca trofeum; Sima najgroźniejszy dostępny napastnik. <b>Absencje:</b> Thauvin zawieszony, Édouard i Hazard out.",
+         ctx:"Mecz na stadionie Lens, Lens obrońca trofeum; Sima najgroźniejszy dostępny napastnik. <b>Aktualizacja (ok. 18:36):</b> Hazard wraca do kadry Lens; Thauvin zawieszony, Édouard i Nawrocki out. Alarm składów ok. 20:00 — oficjalne XI godzinę przed meczem.",
          src:[["Verdict","https://verdict.football/predictions/france/coupe-de-france/lens-vs-reipertswiller-3101-2026-12-20/"],["DailySports","https://dailysports.net/predictions/can-the-sixth-tier-underdogs-trouble-the-defending-champions-reipertswiller-vs-lens-prediction-december-20-2026/"]]}
       ];
 
@@ -2712,7 +2712,7 @@
           note:"Nietrafiony — kupon padł na Torino: over 1,5 nie wszedł (wynik 1:0). Brighton trafione (4:0), Arsenal jeszcze w grze, ale kuponu to już nie ratuje.",
           legs:[
             {league:"Premier League", market:"Wynik meczu", what:"Brighton wygra z Ipswich", detail:"wynik 4:0", hit:true},
-            {league:"Premier League", market:"Wynik meczu", what:"Arsenal wygra z Man United", detail:"17:30 · kurs 1,41", hit:null},
+            {league:"Premier League", market:"Wynik meczu", what:"Arsenal wygra z Man United", detail:"na żywo 2:1 do przerwy · kurs 1,41", hit:null},
             {league:"Serie A", market:"Gole (over/under)", what:"Torino–Cagliari: over 1,5 gola", detail:"wynik 1:0", hit:false}
           ]
         },
@@ -2722,16 +2722,16 @@
           legs:[
             {league:"Coupe de France", market:"BTTS", what:"Valenciennes–Lille: BTTS tak", detail:"wynik 1:3", hit:true},
             {league:"Coupe de France", market:"Gole (over/under)", what:"Paris FC–Sochaux: under 3,5 gola", detail:"wynik 2:3", hit:false},
-            {league:"Premier League", market:"Zawodnicze", what:"Kai Havertz strzeli gola (Arsenal–Man Utd)", detail:"17:30 · kurs 2,30*", hit:null}
+            {league:"Premier League", market:"Zawodnicze", what:"Kai Havertz strzeli gola (Arsenal–Man Utd)", detail:"na żywo 2:1 do przerwy, bez gola · kurs 2,30*", hit:null}
           ]
         },
         {
           date:"20.12.2026", name:"Kupon ryzykowny", odds:"16,79", status:"pending",
-          note:"Oczekujący — Varela już trafiony (gol w meczu Venezia–Monza 1:2), kupon nadal żyje. Reszta zdarzeń w grze wieczorem.",
+          note:"Oczekujący — Varela trafiony (gol, Venezia–Monza 1:2), Monaco prowadzi z Rivierą 0:5 do przerwy (−3,5 praktycznie pokryte), Havertz bez gola przy 2:1 Arsenalu do przerwy, Lens −3,5 o 21:00. Kupon nadal żyje (stan ok. 18:36).",
           legs:[
             {league:"Serie A", market:"Zawodnicze", what:"Gustavo Varela strzeli gola (Venezia–Monza)", detail:"gol · wynik 1:2", hit:true},
-            {league:"Premier League", market:"Zawodnicze", what:"Kai Havertz strzeli gola (Arsenal–Man Utd)", detail:"17:30 · kurs 2,30*", hit:null},
-            {league:"Coupe de France", market:"Handicap", what:"Monaco handicap −3,5 z Rivierą", detail:"17:30 · kurs 1,64", hit:null},
+            {league:"Premier League", market:"Zawodnicze", what:"Kai Havertz strzeli gola (Arsenal–Man Utd)", detail:"na żywo 2:1 do przerwy, bez gola · kurs 2,30*", hit:null},
+            {league:"Coupe de France", market:"Handicap", what:"Monaco handicap −3,5 z Rivierą", detail:"na żywo 0:5 do przerwy · kurs 1,64", hit:null},
             {league:"Coupe de France", market:"Handicap", what:"Lens handicap −3,5 z Reipertswiller", detail:"21:00 · kurs 1,87", hit:null}
           ]
         },
@@ -3076,7 +3076,7 @@
          ref:"jeszcze nieogłoszony",
          weather:"ok. 12°C, możliwy przelotny deszcz",
          fatigue:"Athletic grał 17.12 (4 dni), Betis 15.12 (6 dni) — przewaga Betisu",
-         ctx:"Betis 4., 31 pkt (28:23); Athletic 8., 24 pkt (26:17), ale dopuszcza znacznie mniej xGA (1,14 vs 1,82 na mecz). <b>Absencje:</b> Athletic bez Guruzety, Egiluza i Yeraya. Betis bez Antony'ego, Ceballosa, Lo Celso i Valentína Gómeza; Fornals raczej out — traci dużo kreatywności. Kurs 2,02 z The Odds API (1xBet), słabe value; kursy remisu i Betisu z API weryfikator uznał za zawyżone (rynek maks. ok. 3,88 / 3,80).",
+         ctx:"Betis 4., 31 pkt (28:23); Athletic 8., 24 pkt (26:17), ale dopuszcza znacznie mniej xGA (1,14 vs 1,82 na mecz). <b>Absencje:</b> Athletic bez Guruzety, Egiluza i Yeraya. Betis bez Antony'ego, Ceballosa, Lo Celso i Valentína Gómeza; Fornals definitywnie poza kadrą Betisu (aktualizacja 20.12 wieczorem) — Betis traci dużo kreatywności; typ bez zmian. Kurs 2,02 z The Odds API (1xBet), słabe value; kursy remisu i Betisu z API weryfikator uznał za zawyżone (rynek maks. ok. 3,88 / 3,80).",
          src:[]}
       ];
       var LEAGUES_22 = [
@@ -3120,10 +3120,10 @@
           liveNote: "Wszystkie zdarzenia z jutrzejszych kuponów są <b>oczekujące</b> (mecze w poniedziałek o 21:00). Po starcie meczów tu pojawią się wyniki na żywo, a po rozliczeniu kuponu — wynik końcowy.",
           liveRows: '<div class="liverow"><time>21:00</time><span>Chelsea – Aston Villa</span><span class="st">Oczekuje</span></div>'+
                     '<div class="liverow"><time>21:00</time><span>Athletic Club – Real Betis</span><span class="st">Oczekuje</span></div>',
-          alarmNote: "Sprawdzenie składów dla meczów z jutrzejszych kuponów. Po oficjalnych jedenastkach typ może się zmienić — zwłaszcza status João Pedro w Chelsea i Fornalsa w Betisie. Zmiana typu pojawi się przy meczu poniżej i w Analizie.",
+          alarmNote: "Sprawdzenie składów dla meczów z jutrzejszych kuponów. Po oficjalnych jedenastkach typ może się zmienić — zwłaszcza status João Pedro w Chelsea (Fornals z Betisu już definitywnie poza kadrą). Zmiana typu pojawi się przy meczu poniżej i w Analizie.",
           alarm: [
             {check:"20:00", kick:"21:00", match:"Chelsea – Aston Villa", tip:"Villa wygra + over 2,5", change:"status João Pedro; czy Jackson w XI Villi"},
-            {check:"20:00", kick:"21:00", match:"Athletic Club – Real Betis", tip:"Athletic wygra + over 2,5", change:"status Fornalsa; skład Betisu bez Antony'ego i Lo Celso"}
+            {check:"20:00", kick:"21:00", match:"Athletic Club – Real Betis", tip:"Athletic wygra + over 2,5", change:"Fornals definitywnie poza kadrą Betisu; skład Betisu bez Antony'ego i Lo Celso"}
           ],
           coupons: COUPONS_21, leagues: LEAGUES_21, matches: MATCHES_21,
           reserve: "<li>Remis Chelsea–Aston Villa @4,03 (26%, edge +1,2) — value, ale Villa i tak często remisuje.</li>"+
