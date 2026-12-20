@@ -1087,11 +1087,18 @@
       @media(min-width:760px){.aform.grant-form{grid-template-columns:minmax(0,1fr) auto}}
 
       /* ===== reset hasła przez admina ===== */
-      .acc-actions{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
-      .acc-actions .acc-del{margin-left:0}
-      .acc-reset{border-color:rgba(255,176,46,.55);color:#ffd27a}
-      .acc-reset.confirm{border-color:#ff8a8a;color:#ff9a9a}
+      /* Przyciski konta zawsze w osobnym, pełnym wierszu pod nazwą —
+         na telefonie nic nie chowa się za „Usuń dostęp”. */
+      .acc-actions{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 100%;margin-left:0}
+      .acc-actions .acc-del{margin-left:0;flex:1 1 150px;min-height:48px;font-size:.94rem}
+      .acc-reset{border-color:rgba(255,176,46,.8);background:rgba(255,176,46,.16);
+        color:#ffd27a;font-weight:800}
+      .acc-reset.confirm{border-color:#ff8a8a;background:rgba(255,90,90,.16);color:#ffb3b3}
       .acc-reset:disabled{opacity:.55;cursor:wait}
+      .reset-admin-btn{background:linear-gradient(180deg,#ffc95c,#ffb02e 60%,#f59d12)!important;
+        color:#1a1002!important}
+      .reset-admin-btn.confirm{background:linear-gradient(180deg,#ff9a9a,#ff6b6b 60%,#e84c4c)!important;
+        color:#2a0505!important}
       .role-pill.reset-wait{border-color:rgba(255,176,46,.65);color:#ffd27a}
       .temp-pass{border:1px solid rgba(255,176,46,.6);background:rgba(255,176,46,.08);
         border-radius:18px;padding:18px 20px;margin:0 0 18px;color:#f3e9d2;
@@ -1755,6 +1762,19 @@
           <button class="auth-btn" type="submit">Daj dostęp PRO</button>
         </form>
         <p class="auth-msg" id="grant-msg" role="status" hidden></p>
+      </div>
+
+      <div class="admin-sec">
+        <h3>Reset hasła</h3>
+        <p>Zapomniał ktoś hasła? Wpisz jego login i kliknij <b>„Resetuj hasło”</b> — stare hasło przestanie działać, a Ty dostaniesz hasło tymczasowe do przekazania tej osobie. Po zalogowaniu nim strona od razu pokaże jej ekran „Ustaw nowe hasło” i nie wpuści dalej, dopóki nie ustawi własnego. Ten sam przycisk masz też przy każdym koncie na liście poniżej.</p>
+        <form class="aform grant-form" id="reset-pass-admin-form" autocomplete="off">
+          <div class="auth-field">
+            <label for="reset-admin-login">Wpisz login</label>
+            <input id="reset-admin-login" type="text" placeholder="np. wujek" autocapitalize="none" spellcheck="false" maxlength="40" required>
+          </div>
+          <button class="auth-btn reset-admin-btn" type="submit" id="reset-admin-btn">Resetuj hasło</button>
+        </form>
+        <p class="auth-msg" id="reset-admin-msg" role="status" hidden></p>
       </div>
 
       <div class="admin-sec">
@@ -4630,6 +4650,65 @@
             showAdminMsg("Nie udało się zapisać zmiany w bazie. Sprawdź połączenie i spróbuj jeszcze raz.", true);
           }).then(function(){ setBusy(form, false); });
         });
+
+        // Reset hasła po loginie (osobna sekcja w panelu, niezależna od
+        // listy kont): pierwsze kliknięcie pyta o potwierdzenie, drugie
+        // wywołuje serwer i pokazuje hasło tymczasowe.
+        (function(){
+          var form = $("reset-pass-admin-form");
+          if(!form) return;
+          var btn = $("reset-admin-btn");
+          var input = $("reset-admin-login");
+          var armedFor = null;
+          var armTimer = null;
+          function disarm(){
+            armedFor = null;
+            if(armTimer) clearTimeout(armTimer);
+            btn.classList.remove("confirm");
+            btn.textContent = "Resetuj hasło";
+          }
+          input.addEventListener("input", disarm);
+          form.addEventListener("submit", function(e){
+            e.preventDefault();
+            if(!current || current.role !== "admin") return;
+            var login = normalizeLogin(input.value);
+            input.value = login;
+            if(!login){
+              showMsg($("reset-admin-msg"),
+                "Wpisz login osoby, której chcesz zresetować hasło.", true);
+              return;
+            }
+            if(armedFor !== login){
+              armedFor = login;
+              btn.classList.add("confirm");
+              btn.textContent = "Na pewno resetować hasło konta „" + login + "”? Kliknij jeszcze raz";
+              showMsg($("reset-admin-msg"),
+                "Stare hasło konta „" + login + "” przestanie działać. " +
+                "Kliknij przycisk jeszcze raz, żeby potwierdzić.", false);
+              if(armTimer) clearTimeout(armTimer);
+              armTimer = setTimeout(disarm, 8000);
+              return;
+            }
+            disarm();
+            btn.disabled = true;
+            btn.textContent = "Resetuję…";
+            hideTempPass();
+            resetAccountPassword({ login: login }).then(function(data){
+              showTempPass(data.login || login, data.temp_password);
+              showMsg($("reset-admin-msg"),
+                "Zresetowano hasło konta „" + (data.login || login) +
+                "”. Przekaż mu hasło tymczasowe z żółtej ramki — po zalogowaniu nim ustawi własne, nowe hasło.",
+                false);
+              form.reset();
+              return loadAccounts().catch(function(){});
+            }).catch(function(err){
+              showMsg($("reset-admin-msg"), friendlyResetError(err), true);
+            }).then(function(){
+              btn.disabled = false;
+              btn.textContent = "Resetuj hasło";
+            });
+          });
+        })();
 
         var refreshBtn = $("refresh-accounts");
         if(refreshBtn){
