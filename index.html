@@ -1160,8 +1160,8 @@
       }
 
       /* ===== strefa kuponów + ranking (minigierka freebetowa) =====
-         Zakładki: Analiza/Kupony/Strefa kuponów/Ranking dla każdego
-         zalogowanego, Statystyka/Admin tylko admin. Wiersz zakładek
+         TYMCZASOWO tylko admin (testy): Strefa kuponów/Ranking ukryte
+         przed free/pro, tak jak Statystyka/Admin. Wiersz zakładek
          przewija się w poziomie, gdy na telefonie brakuje miejsca. */
       .topbar .tabs{display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
         -webkit-overflow-scrolling:touch}
@@ -1362,7 +1362,7 @@
           <p class="brand-by">by haribo</p>
         </div>
         <h1 class="register-title">Załóż konto</h1>
-        <p class="login-sub">Wybierz własny login i hasło. Od razu zobaczysz pełną analizę 2 meczów wylosowanych na bieżące 12 godzin z dzisiejszej analizy piłki — typ, kurs i szczegóły, ale tylko z tych 2 meczów. Te same 2 mecze widzi każdy darmowy użytkownik; o 00:00 i 12:00 czasu polskiego losowana jest kolejna para, a poprzednia znika. Kupony, cała analiza i NBA są w dostępie PRO od admina. Strefa kuponów (minigierka na 10 wirtualnych freebetów dziennie) i Ranking działają na każdym koncie, też darmowym.</p>
+        <p class="login-sub">Wybierz własny login i hasło. Od razu zobaczysz pełną analizę 2 meczów wylosowanych na bieżące 12 godzin z dzisiejszej analizy piłki — typ, kurs i szczegóły, ale tylko z tych 2 meczów. Te same 2 mecze widzi każdy darmowy użytkownik; o 00:00 i 12:00 czasu polskiego losowana jest kolejna para, a poprzednia znika. Kupony, cała analiza i NBA są w dostępie PRO od admina.</p>
         <div class="auth-field">
           <label for="reg-login">Twój login (nick)</label>
           <input id="reg-login" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40" aria-describedby="reg-login-hint" required>
@@ -1443,8 +1443,8 @@
       <nav class="tabs" role="tablist" aria-label="Kategorie">
         <button class="tab" type="button" role="tab" id="tab-analiza" aria-controls="panel-analiza" aria-selected="true" data-tab="analiza"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v15a1 1 0 0 0 1 1h15"/><path d="M7 15l4-5 3 3 5-6"/></svg>Analiza</button>
         <button class="tab" type="button" role="tab" id="tab-kupony" aria-controls="panel-kupony" aria-selected="false" data-tab="kupony"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5z"/><path d="M14 6v2M14 11v2M14 16v2"/></svg>Kupony</button>
-        <button class="tab" type="button" role="tab" id="tab-strefa" aria-controls="panel-strefa" aria-selected="false" data-tab="strefa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>Strefa kuponów</button>
-        <button class="tab" type="button" role="tab" id="tab-ranking" aria-controls="panel-ranking" aria-selected="false" data-tab="ranking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v3M8.5 20h7M12 17l-1.8 3h3.6z"/></svg>Ranking</button>
+        <button class="tab" type="button" role="tab" id="tab-strefa" aria-controls="panel-strefa" aria-selected="false" data-tab="strefa" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>Strefa kuponów</button>
+        <button class="tab" type="button" role="tab" id="tab-ranking" aria-controls="panel-ranking" aria-selected="false" data-tab="ranking" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v3M8.5 20h7M12 17l-1.8 3h3.6z"/></svg>Ranking</button>
         <button class="tab" type="button" role="tab" id="tab-statystyka" aria-controls="panel-statystyka" aria-selected="false" data-tab="statystyka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 20V11M10 20V5M15 20v-7M20 20V8"/></svg>Statystyka</button>
         <button class="tab" type="button" role="tab" id="tab-admin" aria-controls="panel-admin" aria-selected="false" data-tab="admin" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg>Admin</button>
       </nav>
@@ -3949,8 +3949,7 @@
             'Te same 2 mecze widzi każdy darmowy użytkownik. Kolejne losowanie za <b>' +
             fmtLeft(win.end - Date.now()) + '</b> (o ' + fmtWhenWarsaw(win.end) +
             ' czasu polskiego) — wtedy pojawi się kolejna para meczów, a obecna zniknie. Kupony, cała analiza, NBA i kolejne dni są w dostępie PRO — podaj adminowi swój login: <b>' +
-            escText(account.login) + '</b>, a da Ci PRO jednym kliknięciem. ' +
-            'Strefa kuponów i Ranking działają też na koncie darmowym: masz 10 wirtualnych freebetów dziennie na kupon z dzisiejszych typów.';
+            escText(account.login) + '</b>, a da Ci PRO jednym kliknięciem.';
         }
         function clearRestrictions(){
           document.body.classList.remove("role-free", "role-pro", "role-admin");
@@ -4145,10 +4144,13 @@
           roleEl.className = "role-pill" + (isAdmin ? "" : " " + account.role);
           $("tab-statystyka").hidden = !isAdmin;
           $("tab-admin").hidden = !isAdmin;
-          // Strefa kuponów i Ranking są dla każdego zalogowanego (free/pro/admin)
+          // TYMCZASOWO (testy): Strefa kuponów i Ranking tylko dla admina,
+          // ukryte przed kontami free i pro — jak Statystyka/Admin.
+          $("tab-strefa").hidden = !isAdmin;
+          $("tab-ranking").hidden = !isAdmin;
           var nav = document.querySelector(".topbar .tabs");
           nav.classList.remove("cols-2", "cols-4", "cols-6");
-          nav.classList.add(isAdmin ? "cols-6" : "cols-4");
+          nav.classList.add(isAdmin ? "cols-6" : "cols-2");
           // widżet pokazuje kupony — tylko dla PRO i admina
           $("widget").classList.toggle("locked", isFree);
           if(isFree){
@@ -4206,6 +4208,8 @@
           document.body.classList.remove("authed");
           $("widget").classList.add("locked");
           $("tab-admin").hidden = true;
+          $("tab-strefa").hidden = true;
+          $("tab-ranking").hidden = true;
           $("tab-statystyka").hidden = false;
           var nav = document.querySelector(".topbar .tabs");
           nav.classList.remove("cols-2", "cols-4", "cols-6");
