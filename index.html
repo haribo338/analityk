@@ -1158,6 +1158,161 @@
         .chip{padding:5px 11px;font-size:.82rem}
         .searchrow input{min-height:40px;padding:8px 12px}
       }
+
+      /* ===== strefa kuponów + ranking (minigierka freebetowa) =====
+         Zakładki: Analiza/Kupony/Strefa kuponów/Ranking dla każdego
+         zalogowanego, Statystyka/Admin tylko admin. Wiersz zakładek
+         przewija się w poziomie, gdy na telefonie brakuje miejsca. */
+      .topbar .tabs{display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+        -webkit-overflow-scrolling:touch}
+      .topbar .tabs::-webkit-scrollbar{display:none}
+      .topbar .tab{flex:1 0 auto;padding:10px 12px}
+      @media(max-width:560px){.topbar .tab{padding:8px 9px}}
+
+      .g-balance{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+        border:1px solid rgba(182,255,46,.45);border-radius:20px;padding:18px 20px;margin:0 0 18px;
+        background:linear-gradient(155deg,rgba(182,255,46,.10),rgba(182,255,46,.02) 55%,transparent),#121412}
+      .g-bal-label{display:block;color:var(--muted);font-size:.78rem;font-weight:800;
+        letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px}
+      .g-bal-value{font-size:1rem;color:#c8cec6}
+      .g-bal-value b{font-size:2.3rem;font-weight:800;letter-spacing:-.02em;color:var(--lime);
+        font-variant-numeric:tabular-nums;line-height:1}
+      .g-bal-det{margin:0;color:var(--muted);font-size:.9rem;line-height:1.6;text-align:right}
+      .g-bal-det b{color:var(--ink);font-variant-numeric:tabular-nums}
+      @media(max-width:560px){.g-bal-det{text-align:left}}
+      .g-msg{margin:0 0 16px;font-size:.94rem;font-weight:600;line-height:1.55;color:var(--lime)}
+      .g-msg.err{color:#ff9a9a}
+      .g-msg[hidden]{display:none}
+      .g-h3{margin:30px 0 6px;font-size:1.2rem;font-weight:800;letter-spacing:-.01em}
+      .g-empty{color:var(--muted);font-size:.95rem;line-height:1.6;margin:10px 0 0;max-width:56ch}
+      .g-empty[hidden]{display:none}
+
+      .g-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+      @media(min-width:860px){
+        .g-layout{grid-template-columns:minmax(0,1fr) 330px;gap:30px;align-items:start}
+        .g-slip{order:2;position:sticky;top:150px}
+        .g-matches{order:1}
+      }
+      .g-slip{border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin:0 0 18px;
+        background:linear-gradient(180deg,#171a17,#121412)}
+      .g-slip h3{margin:0 0 10px;font-size:1.1rem;font-weight:800}
+      .g-slip-list{list-style:none;margin:0;padding:0}
+      .g-slip-list li{display:flex;align-items:flex-start;gap:10px;padding:10px 0;
+        border-top:1px solid var(--line)}
+      .g-slip-list li:first-child{border-top:0;padding-top:2px}
+      .g-leg-main{min-width:0;flex:1}
+      .g-leg-match{display:block;font-weight:700;font-size:.96rem;line-height:1.35;overflow-wrap:anywhere}
+      .g-leg-tip{display:block;color:var(--muted);font-size:.88rem;line-height:1.45}
+      .g-leg-odds{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:700;color:var(--lime);
+        font-variant-numeric:tabular-nums;padding-top:2px}
+      .g-leg-del{flex:none;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;
+        background:transparent;color:#c8cec6;font-size:1.05rem;line-height:1}
+      .g-leg-del:active{transform:scale(.96)}
+      .g-slip-empty{margin:0;color:var(--muted);font-size:.92rem;line-height:1.6}
+      .g-slip-foot{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+      .g-slip-foot[hidden]{display:none}
+      .g-slip-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+        color:#c8cec6;font-size:.95rem;margin:0 0 12px}
+      .g-slip-row b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:1.15rem;color:var(--ink);
+        font-variant-numeric:tabular-nums}
+      .g-slip-row b.g-payout{color:var(--lime)}
+      .g-stake-row{margin:0 0 14px}
+      .g-stake-row label{display:block;color:var(--muted);font-size:.78rem;font-weight:800;
+        letter-spacing:.07em;text-transform:uppercase;margin-bottom:7px}
+      .g-stake-inputs{display:flex;gap:8px}
+      .g-stake-inputs input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);
+        color:var(--ink);border-radius:12px;padding:12px 14px;font-size:1.05rem;outline:none;min-height:52px;
+        font-variant-numeric:tabular-nums}
+      .g-stake-inputs input:focus{border-color:var(--lime)}
+      .g-max{flex:none;border:1px solid var(--line);background:transparent;color:#c8cec6;border-radius:12px;
+        padding:0 16px;font-weight:800;font-size:.9rem;min-height:52px}
+      .g-max:active{transform:scale(.97)}
+      .g-hint{margin:6px 0 0;color:var(--muted);font-size:.82rem}
+      .g-place{width:100%;border:0;border-radius:999px;padding:15px 18px;min-height:54px;
+        background:linear-gradient(180deg,#caff5c,var(--lime) 60%,#9fe81f);color:#0a1405;
+        font-weight:800;font-size:1rem;box-shadow:0 10px 24px -12px rgba(182,255,46,.8)}
+      .g-place:active{transform:scale(.985)}
+      .g-place:disabled{opacity:.45;box-shadow:none}
+
+      .g-group{margin:0 0 8px}
+      .g-group h3{display:flex;align-items:center;gap:11px;margin:22px 0 4px;
+        font-size:1.15rem;font-weight:800}
+      .g-group h3:before{content:"";width:4px;height:22px;border-radius:99px;
+        background:linear-gradient(180deg,#caff5c,#7fc91c);box-shadow:0 0 12px rgba(182,255,46,.55);flex:none}
+      .g-group:first-child h3{margin-top:4px}
+      .g-rows{list-style:none;margin:0;padding:0}
+      .g-row{display:flex;align-items:center;gap:12px;padding:13px 2px;border-top:1px solid var(--line)}
+      .g-row:first-child{border-top:0}
+      .g-time{flex:none;width:46px;font-family:"IBM Plex Mono",ui-monospace,monospace;
+        color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+      .g-row-main{flex:1;min-width:0}
+      .g-row-match{display:block;font-weight:700;font-size:1rem;line-height:1.35;overflow-wrap:anywhere}
+      .g-row-tip{display:block;color:#c8cec6;font-size:.9rem;line-height:1.45;overflow-wrap:anywhere}
+      .g-row-tip .g-league{color:var(--muted)}
+      .g-row-odds{flex:none;text-align:right}
+      .g-row-odds b{display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:1.05rem;
+        color:var(--lime);font-variant-numeric:tabular-nums}
+      .g-add{flex:none;border:1px solid rgba(182,255,46,.6);background:transparent;color:var(--lime);
+        border-radius:999px;padding:9px 16px;font-weight:800;font-size:.88rem;min-height:42px;min-width:86px}
+      .g-add:active{transform:scale(.97)}
+      .g-add.in-slip{background:var(--lime);color:#0a1405;border-color:var(--lime)}
+      .g-add:disabled{border-color:var(--line);color:var(--muted);opacity:.65}
+      @media(max-width:560px){
+        .g-row{gap:9px;padding:12px 0}
+        .g-time{width:42px;font-size:.84rem}
+        .g-add{min-width:78px;padding:8px 12px}
+      }
+
+      .g-bet{border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0 0;
+        background:linear-gradient(180deg,#171a17,#121412)}
+      .g-bet-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+      .g-status{font-size:.7rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;
+        border:1px solid var(--line);color:#c8cec6;border-radius:999px;padding:4px 10px}
+      .g-status.won{border-color:rgba(182,255,46,.65);color:var(--lime)}
+      .g-status.lost{border-color:#4a3a3a;color:#ff9a9a}
+      .g-bet-when{color:var(--muted);font-size:.84rem}
+      .g-bet-legs{list-style:none;margin:0 0 10px;padding:0}
+      .g-bet-legs li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;
+        border-top:1px solid rgba(255,255,255,.05);font-size:.94rem;line-height:1.45}
+      .g-bet-legs li:first-child{border-top:0}
+      .g-bet-legs .g-bl-tip{color:var(--muted)}
+      .g-bet-legs .g-bl-odds{flex:none;font-family:"IBM Plex Mono",ui-monospace,monospace;
+        font-variant-numeric:tabular-nums;color:#c8cec6}
+      .g-bet-nums{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;
+        padding-top:10px;border-top:1px solid var(--line)}
+      .g-bet-nums b{color:var(--ink);font-variant-numeric:tabular-nums}
+      .g-bet-nums b.g-win{color:var(--lime)}
+
+      .g-toggle{display:inline-flex;gap:4px;padding:4px;margin:0 0 18px;border:1px solid var(--line);
+        border-radius:999px;background:#121412}
+      .g-toggle button{border:0;background:transparent;color:var(--muted);border-radius:999px;
+        padding:10px 22px;font-weight:800;font-size:.95rem;min-height:44px}
+      .g-toggle button[aria-pressed="true"]{background:linear-gradient(180deg,#caff5c,var(--lime) 60%,#9fe81f);
+        color:#0a1405}
+      .g-tablewrap{border:1px solid var(--line);border-radius:18px;overflow:hidden;
+        background:linear-gradient(180deg,#171a17,#121412)}
+      .g-table{width:100%;border-collapse:collapse;font-size:.94rem}
+      .g-table th{color:var(--muted);font-size:.72rem;font-weight:800;letter-spacing:.06em;
+        text-transform:uppercase;text-align:right;padding:13px 12px;border-bottom:1px solid var(--line)}
+      .g-table th:nth-child(2){text-align:left}
+      .g-table td{padding:13px 12px;border-top:1px solid rgba(255,255,255,.05);text-align:right;
+        font-variant-numeric:tabular-nums;white-space:nowrap}
+      .g-table tbody tr:first-child td{border-top:0}
+      .g-table td.g-place-cell{color:var(--muted);font-weight:800;width:38px}
+      .g-table td.g-login-cell{text-align:left;font-weight:700;white-space:normal;overflow-wrap:anywhere}
+      .g-table td.g-bilans{font-weight:800}
+      .g-table td.g-bilans.pos{color:var(--lime)}
+      .g-table td.g-bilans.neg{color:#ff9a9a}
+      .g-table tr.g-me td{background:rgba(182,255,46,.08)}
+      .g-table tr.g-me td.g-login-cell{color:var(--lime)}
+      .g-table tr.g-top td.g-place-cell{color:var(--lime)}
+      @media(max-width:560px){
+        .g-table{font-size:.84rem}
+        .g-table th{padding:11px 7px;font-size:.64rem}
+        .g-table td{padding:11px 7px}
+        .g-table td.g-place-cell{width:28px}
+      }
+      @media (prefers-reduced-motion: reduce){.g-place:active,.g-add:active,.g-max:active{transform:none}}
     </style>
   </head>
   <body data-tab="analiza">
@@ -1207,7 +1362,7 @@
           <p class="brand-by">by haribo</p>
         </div>
         <h1 class="register-title">Załóż konto</h1>
-        <p class="login-sub">Wybierz własny login i hasło. Od razu zobaczysz pełną analizę 2 meczów wylosowanych na bieżące 12 godzin z dzisiejszej analizy piłki — typ, kurs i szczegóły, ale tylko z tych 2 meczów. Te same 2 mecze widzi każdy darmowy użytkownik; o 00:00 i 12:00 czasu polskiego losowana jest kolejna para, a poprzednia znika. Kupony, cała analiza i NBA są w dostępie PRO od admina.</p>
+        <p class="login-sub">Wybierz własny login i hasło. Od razu zobaczysz pełną analizę 2 meczów wylosowanych na bieżące 12 godzin z dzisiejszej analizy piłki — typ, kurs i szczegóły, ale tylko z tych 2 meczów. Te same 2 mecze widzi każdy darmowy użytkownik; o 00:00 i 12:00 czasu polskiego losowana jest kolejna para, a poprzednia znika. Kupony, cała analiza i NBA są w dostępie PRO od admina. Strefa kuponów (minigierka na 10 wirtualnych freebetów dziennie) i Ranking działają na każdym koncie, też darmowym.</p>
         <div class="auth-field">
           <label for="reg-login">Twój login (nick)</label>
           <input id="reg-login" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40" aria-describedby="reg-login-hint" required>
@@ -1288,6 +1443,8 @@
       <nav class="tabs" role="tablist" aria-label="Kategorie">
         <button class="tab" type="button" role="tab" id="tab-analiza" aria-controls="panel-analiza" aria-selected="true" data-tab="analiza"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v15a1 1 0 0 0 1 1h15"/><path d="M7 15l4-5 3 3 5-6"/></svg>Analiza</button>
         <button class="tab" type="button" role="tab" id="tab-kupony" aria-controls="panel-kupony" aria-selected="false" data-tab="kupony"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5z"/><path d="M14 6v2M14 11v2M14 16v2"/></svg>Kupony</button>
+        <button class="tab" type="button" role="tab" id="tab-strefa" aria-controls="panel-strefa" aria-selected="false" data-tab="strefa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>Strefa kuponów</button>
+        <button class="tab" type="button" role="tab" id="tab-ranking" aria-controls="panel-ranking" aria-selected="false" data-tab="ranking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v3M8.5 20h7M12 17l-1.8 3h3.6z"/></svg>Ranking</button>
         <button class="tab" type="button" role="tab" id="tab-statystyka" aria-controls="panel-statystyka" aria-selected="false" data-tab="statystyka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 20V11M10 20V5M15 20v-7M20 20V8"/></svg>Statystyka</button>
         <button class="tab" type="button" role="tab" id="tab-admin" aria-controls="panel-admin" aria-selected="false" data-tab="admin" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg>Admin</button>
       </nav>
@@ -1386,6 +1543,66 @@
       </p>
       <div id="leagues"></div>
       <p class="empty" id="empty">Brak meczów dla tego filtra. Wyczyść wyszukiwarkę albo wybierz inną ligę.</p>
+      </section>
+
+      <section class="panel" id="panel-strefa" role="tabpanel" aria-labelledby="tab-strefa" hidden>
+      <h2 class="sec">Strefa kuponów</h2>
+      <p class="secsub">Minigierka na wirtualne freebety: codziennie dostajesz 10 freebetów (reset o 00:00 czasu polskiego), składasz kupon z naszych dzisiejszych typów piłki i NBA, a kupon rozlicza się po wynikach meczów. To gra o miejsce w rankingu — <b>bez prawdziwych pieniędzy, bez wpłat i bez wypłat</b>. Freebetów nie da się wymienić na gotówkę.</p>
+
+      <div class="g-balance" aria-live="polite">
+        <div class="g-bal-main">
+          <span class="g-bal-label">Twoje saldo na dziś</span>
+          <span class="g-bal-value"><b id="g-balance">—</b> <small>freebetów</small></span>
+        </div>
+        <p class="g-bal-det" id="g-balance-det">Ładowanie salda…</p>
+      </div>
+      <p class="g-msg" id="g-strefa-msg" role="status" hidden></p>
+
+      <div class="g-layout">
+        <aside class="g-slip" id="g-slip" aria-label="Kupon roboczy">
+          <h3>Twój kupon</h3>
+          <ul class="g-slip-list" id="g-slip-list"></ul>
+          <p class="g-slip-empty" id="g-slip-empty">Kupon jest pusty. Dodaj zdarzenia z listy meczów poniżej — maksymalnie jedno zdarzenie z meczu.</p>
+          <div class="g-slip-foot" id="g-slip-foot" hidden>
+            <div class="g-slip-row"><span>Kurs łączny</span><b id="g-slip-odds">—</b></div>
+            <div class="g-stake-row">
+              <label for="g-stake">Stawka (freebety)</label>
+              <div class="g-stake-inputs">
+                <input id="g-stake" type="text" inputmode="decimal" autocomplete="off" placeholder="np. 2,5" aria-describedby="g-stake-hint">
+                <button type="button" class="g-max" id="g-stake-max">Max</button>
+              </div>
+              <p class="g-hint" id="g-stake-hint">Min. 0,1 · maks. Twoje saldo</p>
+            </div>
+            <div class="g-slip-row"><span>Możliwa wygrana</span><b class="g-payout" id="g-slip-payout">—</b></div>
+            <button type="button" class="g-place" id="g-place">Postaw kupon</button>
+          </div>
+        </aside>
+
+        <div class="g-matches" id="g-matches" aria-label="Dzisiejsze mecze do kuponu"></div>
+      </div>
+
+      <h3 class="g-h3">Moje kupony</h3>
+      <div id="g-my-bets"></div>
+      <p class="g-empty" id="g-my-empty" hidden>Nie masz jeszcze kuponów. Złóż pierwszy z dzisiejszych typów — saldo 10 freebetów czeka, a o 00:00 resetuje się do pełnych 10.</p>
+      </section>
+
+      <section class="panel" id="panel-ranking" role="tabpanel" aria-labelledby="tab-ranking" hidden>
+      <h2 class="sec">Ranking</h2>
+      <p class="secsub">Kto najwięcej wygrał na wirtualnych freebetach ze Strefy kuponów i z jakim najwyższym kursem. Bilans to wygrane minus stawki postawionych kuponów. Gra bez prawdziwych pieniędzy — liczy się tylko miejsce w tabeli.</p>
+      <div class="g-toggle" role="group" aria-label="Zakres rankingu">
+        <button type="button" data-rank-scope="today" aria-pressed="true">Dziś</button>
+        <button type="button" data-rank-scope="all" aria-pressed="false">Całość</button>
+      </div>
+      <p class="g-msg" id="g-ranking-msg" role="status" hidden></p>
+      <div class="g-tablewrap">
+        <table class="g-table">
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">Login</th><th scope="col">Bilans</th><th scope="col">Wygrane razem</th><th scope="col">Najwyższy kurs</th><th scope="col">Kupony wygrane</th></tr>
+          </thead>
+          <tbody id="g-rank-body"></tbody>
+        </table>
+      </div>
+      <p class="g-empty" id="g-rank-empty" hidden>Brak kuponów w tym zakresie. Postaw pierwszy kupon w Strefie kuponów i wskocz na szczyt rankingu.</p>
       </section>
 
       <section class="panel" id="panel-statystyka" role="tabpanel" aria-labelledby="tab-statystyka" hidden>
@@ -1738,135 +1955,139 @@
       ];
 
       // p: [gol, celny, kartka, faul, sfaulowany, rożne, kartki, obrony GK]
+      // result: wynik głównego typu meczu do rozliczania kuponów ze Strefy
+      // kuponów — null = jeszcze nieznany, "hit" = typ wszedł, "miss" = typ
+      // nie wszedł. Godzinne aktualizacje uzupełniają to pole po meczach
+      // (piłka i NBA, wszystkie dni); kupony graczy rozliczają się z niego same.
       var MATCHES = [
         // ---------- Premier League ----------
-        {lg:"pl",t:"15:00",home:"Brighton",away:"Ipswich",score:"2:0",tip:"Brighton wygra",odds:"1,35",prob:72,probTxt:"72%",
+        {result:null,lg:"pl",t:"15:00",home:"Brighton",away:"Ipswich",score:"2:0",tip:"Brighton wygra",odds:"1,35",prob:72,probTxt:"72%",
          goals:"Over 2,5 ok. 59% · BTTS ok. 50%",
          p:["Kostoulas","Kostoulas","Lukić","Lukić","Gómez","9–10, więcej Brighton","3–4","Walton 4–6, Verbruggen 1–3"],
          ctx:"Brighton 4., 27 pkt, bramki 28:11, 4 wygrane w 5 domowych; Ipswich 18., 12 pkt, 18:31, 9 meczów bez wygranej. <b>Absencje:</b> Brighton bez Mitomy, Dunka, Fergusona, Yalcouyé, Yohanny i Tzimasa; Struijk/Wieffer wątpliwi. Ipswich bez Palaciosa i Furlonga.",
          src:[["Sports Mole","https://www.sportsmole.co.uk/football/brighton-and-hove-albion/injury-news/team-news/brighton-vs-ipswich-injury-suspension-list-predicted-xis_611500.html"],["TipsKick","https://tipskick.com/premier-league/brighton-vs-ipswich-2026-12-20/"]]},
-        {lg:"pl",t:"15:00",home:"Nottm Forest",away:"Everton",score:"1:1",scoreAlt:"alt. 1:0",tip:"Under 3,5 gola",odds:"1,28",prob:76,probTxt:"76%",
+        {result:null,lg:"pl",t:"15:00",home:"Nottm Forest",away:"Everton",score:"1:1",scoreAlt:"alt. 1:0",tip:"Under 3,5 gola",odds:"1,28",prob:76,probTxt:"76%",
          goals:"Under 2,5 ok. 55% · BTTS ok. 52%",
          p:["Barry","Barry","Delap","Yates","Gibbs-White","ok. 9, lekko Everton","ok. 4","Pickford 3–5, Sels 2–4"],
          ctx:"Forest 15 pkt, 15:20; Everton 18 pkt, 17:21. Barry ma 7 goli ligowych, Delap najczęściej karany. <b>Absencje:</b> Forest bez Murillo (zawieszony), Wooda, McAtee, Domíngueza i Savony; Igor Jesus wraca. Everton bez Nørgaarda, Hackney wątpliwy.",
          src:[["EPLNews","https://eplnews.com/fixtures/nottingham-forest-vs-everton/"],["OddVora","https://www.oddvora.com/match/1557525-nottingham-forest-vs-everton"]]},
-        {lg:"pl",t:"15:00",home:"Sunderland",away:"Crystal Palace",score:"1:1",tip:"BTTS tak",odds:"1,75",prob:55,probTxt:"55%",
+        {result:null,lg:"pl",t:"15:00",home:"Sunderland",away:"Crystal Palace",score:"1:1",tip:"BTTS tak",odds:"1,75",prob:55,probTxt:"55%",
          goals:"Over 2,5 ok. 48%",
          p:["Mateta","Mateta","Wharton","Wharton","Pino","ok. 9, lekko Sunderland","ok. 4","Henderson 3–5, Roefs 3–4"],
          ctx:"Sunderland 17., 13 pkt, najsłabszy atak ligi (12 goli). Palace ostatnie, 11 pkt, najgorsza obrona (36 straconych), ale w środę wygrało 1:0 w Carabao Cup. Mateta: 5 goli w 3 meczach. <b>Absencje:</b> Sunderland bez Xhaki, Talbiego, Mundle'a, Isidora i Browne'a; Le Fée, Sadiki, Rigg, Ballard i Alderete wątpliwi. Palace bez Sarra, Timbera, Ahanora i Riada; Mitchell prawdopodobnie out.",
          src:[["Sports Mole","https://www.sportsmole.co.uk/football/sunderland/team-news/sunderland-vs-crystal-palace-suspension-list-predicted-xis_611490.html"],["TipsKick","https://tipskick.com/premier-league/sunderland-vs-crystal-palace-2026-12-20/"]]},
-        {lg:"pl",t:"17:30",home:"Arsenal",away:"Man United",score:"2:1",tip:"Arsenal wygra",odds:"1,41",prob:70,probTxt:"70%",
+        {result:null,lg:"pl",t:"17:30",home:"Arsenal",away:"Man United",score:"2:1",tip:"Arsenal wygra",odds:"1,41",prob:70,probTxt:"70%",
          goals:"Over 2,5 ok. 63% @1,44 · BTTS ok. 55% · Havertz gol @2,05–2,30",
          p:["Havertz","Havertz","Mainoo","Rice","Ødegaard","ok. 10, więcej Arsenal","3–4","Lammens 4–6, Raya 2–3"],
          ctx:"Arsenal lider, 34 pkt, 25:12, u siebie 6W-1D. United 19., 11 pkt, 19:32, bez wyjazdowej wygranej i bez czystego konta w lidze. <b>Absencje:</b> Arsenal bez Saki, Zubimendi wątpliwy. United bez Šeški, Yoro, Baleby i Ugarte; Cunha, de Ligt i Martínez do oceny.",
          src:[["TNT Sports","https://www.tntsports.co.uk/betting/tips/arsenal-vs-manchester-united-prediction-tips-and-odds-20-12-2026/"],["Arsenal.com","https://www.arsenal.com/news/preview-arsenal-v-manchester-united-ag0cd6c4vAeK"]]},
 
         // ---------- La Liga ----------
-        {lg:"ll",t:"14:00",home:"Rayo Vallecano",away:"Málaga",score:"2:1",tip:"Rayo wygra",odds:"1,58",prob:60,probTxt:"60%",
+        {result:null,lg:"ll",t:"14:00",home:"Rayo Vallecano",away:"Málaga",score:"2:1",tip:"Rayo wygra",odds:"1,58",prob:60,probTxt:"60%",
          goals:"Over 2,5 ok. 56% · BTTS ok. 57%",
          p:["Camello","Camello","Ciss","Ciss","Álvaro García","9–11, lekko Rayo","4–6","Herrero 4–6, Audero 3–4"],
          ctx:"Rayo 18 pkt, 18:30; Málaga ostatnia, 5 pkt, 0 wygranych, 13:40 — Niño strzelił 7 z jej 13 goli. <b>Absencje:</b> Rayo bez Batalli, Pedro Díaz zawieszony, status Lejeune niepewny. Málaga bez Pugi (zawieszony) i kilku kontuzjowanych.",
          src:[["Legalbet","https://legalbet.uk/game-center/rayo-vallecano-malaga-20-12-2026/"],["Sports Mole","https://www.sportsmole.co.uk/football/rayo-vallecano/preview/rayo-vallecano-vs-malaga-prediction-team-news-lineups_611491.html"]]},
-        {lg:"ll",t:"16:15",home:"Celta Vigo",away:"Atlético Madryt",score:"1:1",scoreAlt:"lub 1:2",tip:"Atlético DNB (remis = zwrot)",odds:"1,37",prob:48,probTxt:"48% wygr. + 27% zwrot",
+        {result:null,lg:"ll",t:"16:15",home:"Celta Vigo",away:"Atlético Madryt",score:"1:1",scoreAlt:"lub 1:2",tip:"Atlético DNB (remis = zwrot)",odds:"1,37",prob:48,probTxt:"48% wygr. + 27% zwrot",
          goals:"BTTS ok. 58% · Over 2,5 ok. 52%",
          p:["J. David","Jutglà","Barrios","Moriba","Jutglà","8–10, więcej Atlético","4–5","Radu 4–5, Oblak 3–4"],
          ctx:"<b>Korekta weryfikatora:</b> Atlético bez Baeny, Lookmana, Álvareza, Sørlotha i Hjulmanda — cała piątka poza kadrą; Grimaldo wraca. Kurs DNB 1,50 z pierwszej analizy niezweryfikowany, rynek ok. 1,37. <b>Absencje Celty:</b> bez Aspasa, Iglesiasa, Cáceresa i Núñeza; Febas zawieszony.",
          src:[["AS","https://as.com/futbol/primera/julian-no-llega-a-vigo-arnau-apunta-al-once-f202612-n/"],["Legalbet","https://legalbet.com/game-center/celta-atletico-madrid-20-12-2026/broadcast/"]]},
-        {lg:"ll",t:"18:30",home:"Alavés",away:"Elche",score:"2:1",tip:"Alavés wygra",odds:"1,72–1,75",prob:54,probTxt:"54%",
+        {result:null,lg:"ll",t:"18:30",home:"Alavés",away:"Elche",score:"2:1",tip:"Alavés wygra",odds:"1,72–1,75",prob:54,probTxt:"54%",
          goals:"Over 2,5 ok. 55% · BTTS ok. 58%",
          p:["Toni Martínez","Toni Martínez","Blanco","Aguado","Villar (jeśli zagra)","9–10, lekko Elche","4–6","Dituro 4–5, A. Rodríguez 3–4"],
          ctx:"Alavés bez porażki w 5 meczach, Toni Martínez po hat-tricku. <b>Absencje:</b> Alavés bez Sivery (zawieszony) i Guevary, Boyé wątpliwy. Elche bez Buonanotte i Redondo (zawieszeni) oraz Lemara.",
          src:[["Legalbet","https://legalbet.com/game-center/alaves-elche-20-12-2026/"],["The Stats Zone","https://www.thestatszone.com/alaves-vs-elche-preview-team-news-prediction-251611"]]},
-        {lg:"ll",t:"18:30",home:"Getafe",away:"Levante",score:"1:0",scoreAlt:"lub 1:1",tip:"Under 2,5 gola",odds:"do 1,73",prob:58,probTxt:"57–58%",
+        {result:null,lg:"ll",t:"18:30",home:"Getafe",away:"Levante",score:"1:0",scoreAlt:"lub 1:1",tip:"Under 2,5 gola",odds:"do 1,73",prob:58,probTxt:"57–58%",
          goals:"BTTS nie ok. 58%",
          p:["Satriano","Ratkov","Mario Martín","Mario Martín","Bardeli","7–9, remisowo","5–6","Soria 3–5, Ryan 3–4"],
          ctx:"Getafe 5 ligowych meczów bez gola, najsłabszy atak (8 goli) — ale Levante strzeliło 22 i ostatnio zremisowało 3:3, dlatego under 2,5 tylko 57–58%, nie 62–64% (korekta weryfikatora).",
          src:[["Sports Mole","https://www.sportsmole.co.uk/football/levante/preview/getafe-vs-levante-prediction-team-news-lineups_611448.html"],["TipsKick","https://tipskick.com/la-liga/getafe-vs-levante-2026-12-20/"]]},
-        {lg:"ll",t:"21:00",home:"Deportivo",away:"Real Madryt",score:"1:3",tip:"Real handicap −1,5",odds:"1,62–1,63",prob:61,probTxt:"61%",
+        {result:null,lg:"ll",t:"21:00",home:"Deportivo",away:"Real Madryt",score:"1:3",tip:"Real handicap −1,5",odds:"1,62–1,63",prob:61,probTxt:"61%",
          goals:"Over 2,5 ok. 68% · BTTS ok. 57%",
          p:["Mbappé","Mbappé","Amatucci","Diomande","Bellingham","10–12, więcej Real","3–5","Leo Román 5–7, Courtois 2–4"],
          ctx:"Real 40 pkt, 44:14, Mbappé 15 goli. <b>Absencje:</b> Real bez Rodrygo, Asencio i Huijsena. Deportivo bez Giméneza (zawieszony), Aubameyang wątpliwy.",
          src:[["Sports Mole","https://www.sportsmole.co.uk/football/real-madrid/injury-news/team-news/deportivo-vs-real-madrid-injury-suspension-list-predicted-xis_611470.html"],["Legalbet","https://legalbet.com/game-center/deportivo-real-madrid-20-12-2026/broadcast/"]]},
 
         // ---------- Serie A ----------
-        {lg:"sa",t:"12:30",home:"Fiorentina",away:"Bologna",score:"1:1",tip:"BTTS tak",odds:"ok. 1,75",prob:56,probTxt:"55–57%",
+        {result:null,lg:"sa",t:"12:30",home:"Fiorentina",away:"Bologna",score:"1:1",tip:"BTTS tak",odds:"ok. 1,75",prob:56,probTxt:"55–57%",
          goals:"Over 2,5 ok. 50–53%",
          p:["Pellegrino","Pellegrino","Ndour","Ndour","Mastantuono","9–11, lekko Bologna","3–5","De Gea 3–5, Skorupski 3–4"],
          ctx:"Fiorentina 12 pkt, 20:31, over 2,5 w 80% meczów; Bologna 22 pkt, 19:17. <b>Absencje:</b> Bologna bez Fergusona, Orsoliniego, Dovbyka, Bernardeschiego i Holma; Pobega zawieszony.",
          src:[["SoccerTips","https://soccertips.ai/match/fiorentina-vs-bologna/"],["TipsKick","https://tipskick.com/serie-a/fiorentina-vs-bologna-2026-12-20/"]]},
-        {lg:"sa",t:"15:00",home:"Torino",away:"Cagliari",score:"1:1",scoreAlt:"alt. 2:1",tip:"Over 1,5 gola",odds:"1,33–1,38",prob:72,probTxt:"70–73%",
+        {result:null,lg:"sa",t:"15:00",home:"Torino",away:"Cagliari",score:"1:1",scoreAlt:"alt. 2:1",tip:"Over 1,5 gola",odds:"1,33–1,38",prob:72,probTxt:"70–73%",
          goals:"BTTS ok. 52% · Over 2,5 ok. 50%",
          p:["Simeone","Adams","Mandragora","Mandragora","Maldini","9–11, więcej Torino","3–4","Caprile 3–5, Perri 2–4"],
          ctx:"Torino bez wygranej od 6–7 meczów; Cagliari słaby atak (11 goli). <b>Absencje:</b> Torino bez Comuzzo (zawieszony). Cagliari bez Mendy'ego (zawieszony), Mina i Felici out.",
          src:[["SoccerTips","https://soccertips.ai/match/torino-vs-cagliari/"],["FootballPredictions","https://footballpredictions.com/footballpredictions/serieapredictions/torino-vs-cagliari-prediction-20-12-2026/"]]},
-        {lg:"sa",t:"15:00",home:"Venezia",away:"Monza",score:"1:1",tip:"BTTS tak",odds:"1,70",prob:57,probTxt:"56–57%",
+        {result:null,lg:"sa",t:"15:00",home:"Venezia",away:"Monza",score:"1:1",tip:"BTTS tak",odds:"1,70",prob:57,probTxt:"56–57%",
          goals:"Over 2,5 ok. 51–53% · Varela gol @2,38 (ok. 41%)",
          p:["Varela","Varela","Kike Pérez","Kike Pérez","Varela","8–10, lekko Venezia","3–5","Stanković 3–5, Thiam 2–4"],
          ctx:"Venezia najsłabszy atak ligi (10 goli), niepokonana od 3 meczów; Monza otwarta (24:30), Varela ma już 12 goli.",
          src:[["SoccerTips","https://soccertips.ai/match/venezia-vs-monza/"],["TipsKick","https://tipskick.com/serie-a/venezia-vs-monza-2026-12-20/"]]},
-        {lg:"sa",t:"18:00",home:"Genoa",away:"Udinese",score:"1:1",scoreAlt:"alt. 2:1",tip:"Under 3,5 gola",odds:"1,20",prob:80,probTxt:"ok. 80%",
+        {result:null,lg:"sa",t:"18:00",home:"Genoa",away:"Udinese",score:"1:1",scoreAlt:"alt. 2:1",tip:"Under 3,5 gola",odds:"1,20",prob:80,probTxt:"ok. 80%",
          goals:"BTTS ok. 50–54%",
          p:["Osmajić","Osmajić","Karlström","Zaniolo","Messias","9–11, lekko Genoa","3–5","Okoye 3–5, Bijlow 3–4"],
          ctx:"Obie drużyny po 1 wygranej w 6 meczach — najpewniejszy pojedynczy leg dnia. <b>Absencje:</b> Genoa bez Colombo (ACL). Udinese bez Davisa, Piotrowskiego i Zanolego.",
          src:[["SoccerTips","https://soccertips.ai/match/genoa-vs-udinese/"],["Legalbet","https://legalbet.uk/game-center/genoa-udineze-20-12-2026/"]]},
-        {lg:"sa",t:"20:45",home:"Atalanta",away:"Napoli",score:"2:1",scoreAlt:"modalnie 1:1",tip:"BTTS tak",odds:"1,40–1,43",prob:64,probTxt:"62–66%",
+        {result:null,lg:"sa",t:"20:45",home:"Atalanta",away:"Napoli",score:"2:1",scoreAlt:"modalnie 1:1",tip:"BTTS tak",odds:"1,40–1,43",prob:64,probTxt:"62–66%",
          goals:"Over 2,5 ok. 60–64% @1,48–1,50",
          p:["Krstović","Krstović","Éderson","Kessié (wątpliwy)","De Ketelaere","10–12, więcej Atalanta","4–6","Milinković-Savić 4–6, Sportiello 3–5"],
          ctx:"Atalanta niepokonana od 9 meczów, 28:27, Krstović 10 goli. <b>Absencje:</b> Atalanta bez Carnesecchiego i Hiena, Raspadori wątpliwy. Napoli bez Buongiorno, Beukemy, Mereta i Vergary, De Bruyne najpewniej out; Rrahmani wątpliwy (nie pewny out — korekta weryfikatora).",
          src:[["SoccerTips","https://soccertips.ai/match/atalanta-vs-napoli/"],["WmR","https://wmrtips.com/en/blog/atalanta-napoli-tipp-2026-12-20/"]]},
 
         // ---------- Coupe de France ----------
-        {lg:"cdf",t:"14:45",home:"Castanet (N2)",away:"Marseille (L1)",score:"0:3",tip:"Over 2,5 gola",odds:"1,24",prob:75,probTxt:"75%",
+        {result:null,lg:"cdf",t:"14:45",home:"Castanet (N2)",away:"Marseille (L1)",score:"0:3",tip:"Over 2,5 gola",odds:"1,24",prob:75,probTxt:"75%",
          goals:"Typ „2 + under 3,5” odrzucony przez weryfikatora (realnie 35–48%)",
          p:["Maupay (Gouiri odpoczywa)","Paixão","obrońca Castanet","pomocnik Castanet","Paixão","ok. 7–9, więcej Marseille","2–4","Tournié 5–7, De Lange 1–2"],
          ctx:"<b>Korekta weryfikatora:</b> Gouiri ma odpocząć, od początku prawdopodobnie Maupay (0 goli w sezonie) — dlatego over 2,5 to 75%, nie 78%. Główne ryzyko pucharu: rotacja przed przerwą świąteczną.",
          src:[["Verdict","https://verdict.football/predictions/france/coupe-de-france/castanet-15115-vs-marseille-2026-12-20/"],["SportFusion","https://www.sportfusion.com/news/85603227/castanet-om-genesio-prevoit-un-changement-en-attaque"]]},
-        {lg:"cdf",t:"14:45",home:"Sablé (N2)",away:"Rennes (L1)",score:"1:3",tip:"Rennes wygra + over 1,5",odds:"niezw. (fair ok. 1,32)",prob:76,probTxt:"76%",
+        {result:null,lg:"cdf",t:"14:45",home:"Sablé (N2)",away:"Rennes (L1)",score:"1:3",tip:"Rennes wygra + over 1,5",odds:"niezw. (fair ok. 1,32)",prob:76,probTxt:"76%",
          goals:"Rennes najbardziej overowa drużyna L1 (32:30)",
          p:["Lepaul","Lepaul","obrońca Sablé","Rongier","Dia","8–10, więcej Rennes","ok. 3","Sow 4–6, Belazzoug 2–3"],
          ctx:"Lepaul lider strzelców Rennes; w przewidywanym składzie Frankowski i Szymański. <b>Absencje:</b> Rennes bez Samby i Merlina, Thomasson zawieszony.",
          src:[["Sports Mole","https://www.sportsmole.co.uk/football/coupe-de-france/sable-vs-rennes_game_271356.html"],["Betzoid","https://betzoid.com/en/sable-rennes-19-12-2026/"]]},
-        {lg:"cdf",t:"14:45",home:"Lyon (L1)",away:"Nancy (L2)",score:"2:1",tip:"Over 1,5 gola",odds:"1,22",prob:76,probTxt:"76%",
+        {result:null,lg:"cdf",t:"14:45",home:"Lyon (L1)",away:"Nancy (L2)",score:"2:1",tip:"Over 1,5 gola",odds:"1,22",prob:76,probTxt:"76%",
          goals:"Najtrudniejszy mecz faworyta L1 dziś",
          p:["Tolisso","Tolisso","Tessmann","Bouabdelli","Nakamura","ok. 10, więcej Lyon","3–4","Basilio 3–5, Greif 2–3"],
          ctx:"<b>Korekta weryfikatora:</b> Nuamah i Niakhaté definitywnie poza kadrą — Lyon bez 10 graczy (m.in. Openda, Morton, Šulc, Mata, Descamps). Nancy niepokonane od 11 meczów.",
          src:[["EchoTerritoire","https://echoterritoire.com/fr/article/football-coupe-de-france-ol-nancy-nuamah-et-niakhate-s-ajoutent-a-la-liste-des-a-wfvtfy"],["OddVora","https://www.oddvora.com/match/1653659-lyon-vs-nancy"]]},
-        {lg:"cdf",t:"14:45",home:"Valenciennes (L3)",away:"Lille (L1)",score:"1:2",tip:"BTTS tak (value)",odds:"2,00",prob:55,probTxt:"55%",
+        {result:null,lg:"cdf",t:"14:45",home:"Valenciennes (L3)",away:"Lille (L1)",score:"1:2",tip:"BTTS tak (value)",odds:"2,00",prob:55,probTxt:"55%",
          goals:"Over 2,5 @1,56 ma wyższe prawd. (56–59%), ale ujemną wartość",
          p:["Ueda / Giroud","Ueda","Passi","Marcel","Diaoune","8–10, więcej Lille","3–4","Louchet 4–6, Özer 2–3"],
          ctx:"Giroud i Ueda obaj dostępni. <b>Absencje:</b> Lille bez Igamane, Nianzou i Tiago Santosa, Mukau zawieszony.",
          src:[["OddVora","https://www.oddvora.com/match/1653679-valenciennes-vs-lille"],["TopMercato","https://www.topmercato.com/2163504-valenciennes-lille-sur-quelle-chaine-regarder-ce-match-de-coupe-de-france/"]]},
-        {lg:"cdf",t:"14:45",home:"Paris FC (L1)",away:"Sochaux (L2)",score:"2:0",tip:"Under 3,5 gola",odds:"1,67",prob:62,probTxt:"62%",
+        {result:null,lg:"cdf",t:"14:45",home:"Paris FC (L1)",away:"Sochaux (L2)",score:"2:0",tip:"Under 3,5 gola",odds:"1,67",prob:62,probTxt:"62%",
          goals:"Combo „1 + under 3,5” bliższe 50% niż 60% — typem samo under",
          p:["Sinayoko","Sinayoko","Vitelli","Diawara","Kebbal","ok. 9–10, więcej Paris FC","ok. 3","Jeannin 4–5, Trapp 1–3"],
          ctx:"Paris FC 3. w Ligue 1, Sinayoko 9 goli; Sochaux ze słabym atakiem.",
          src:[["OddVora","https://www.oddvora.com/match/1653665-paris-fc-vs-sochaux"]]},
-        {lg:"cdf",t:"17:30",home:"Riviera (N2)",away:"Monaco (L1)",score:"0:4",tip:"Monaco handicap −3,5",odds:"1,64",prob:56,probTxt:"56%",
+        {result:null,lg:"cdf",t:"17:30",home:"Riviera (N2)",away:"Monaco (L1)",score:"0:4",tip:"Monaco handicap −3,5",odds:"1,64",prob:56,probTxt:"56%",
          goals:"Bezpieczniejsza alternatywa: Monaco −2,5 (kurs niezw., ok. 68%)",
          p:["Abline / Balogun","Abline","obrońca Riviery","pomocnik Riviery","Fati","7–9, więcej Monaco","2–3","GK Riviery 6–8, GK Monaco 1–2"],
          ctx:"<b>Absencje:</b> Monaco bez Golovina i Brunnera; Vanderson zawieszony. Rotacja to główne ryzyko handicapu.",
          src:[["Betzoid","https://betzoid.com/en/riviera-monaco-19-12-2026/"],["DailySports","https://dailysports.net/predictions/another-goal-festival-on-the-french-riviera-riviera-fc-vs-monaco-prediction-december-20-2026/"]]},
-        {lg:"cdf",t:"17:30",home:"Fleury (L3)",away:"Concarneau (L3)",score:"2:1",scoreAlt:"lub 1:1",tip:"Over 1,5 gola",odds:"1,28",prob:78,probTxt:"78%",
+        {result:null,lg:"cdf",t:"17:30",home:"Fleury (L3)",away:"Concarneau (L3)",score:"2:1",scoreAlt:"lub 1:1",tip:"Over 1,5 gola",odds:"1,28",prob:78,probTxt:"78%",
          goals:"Mecz niższych lig — brak wiarygodnych składów",
          p:["napastnik Fleury (niezw.)","napastnik Fleury (szac.)","pomocnik Concarneau (szac.)","pomocnik Concarneau (szac.)","napastnik Fleury (szac.)","9–11, lekko Fleury","ok. 4","po 3–4"],
          ctx:"Brak wiarygodnych informacji o składach i kontuzjach — typy zawodnicze celowo bez nazwisk.",
          src:[["OddVora","https://www.oddvora.com/match/1653655-fleury-91-vs-concarneau"]]},
-        {lg:"cdf",t:"17:30",home:"Endoume (R1)",away:"Bourg-en-Bresse (L3)",score:"1:2",tip:"Bourg-en-Bresse wygra",odds:"1,57",prob:57,probTxt:"57%",
+        {result:null,lg:"cdf",t:"17:30",home:"Endoume (R1)",away:"Bourg-en-Bresse (L3)",score:"1:2",tip:"Bourg-en-Bresse wygra",odds:"1,57",prob:57,probTxt:"57%",
          goals:"Mecz niższych lig — brak wiarygodnych składów",
          p:["napastnik Bourg (niezw.)","napastnik Bourg (szac.)","obrońca Endoume (szac.)","obrońca Endoume (szac.)","napastnik Bourg (szac.)","8–10, więcej Bourg","3–4","GK Endoume 4–6"],
          ctx:"Brak wiarygodnych informacji o składach i kontuzjach — typy zawodnicze celowo bez nazwisk.",
          src:[]},
-        {lg:"cdf",t:"17:30",home:"Bressuire (R1)",away:"Anglet (N2)",score:"1:2",tip:"Over 1,5 gola",odds:"1,22",prob:79,probTxt:"79%",
+        {result:null,lg:"cdf",t:"17:30",home:"Bressuire (R1)",away:"Anglet (N2)",score:"1:2",tip:"Over 1,5 gola",odds:"1,22",prob:79,probTxt:"79%",
          goals:"Dobry „dopchnięciowy” leg do minimum 2,50",
          p:["napastnik Anglet (niezw.)","napastnik Anglet (szac.)","pomocnik Bressuire (szac.)","pomocnik Bressuire (szac.)","napastnik Anglet (szac.)","8–10, więcej Anglet","3–4","GK Bressuire 4–5"],
          ctx:"Brak wiarygodnych informacji o składach i kontuzjach — typy zawodnicze celowo bez nazwisk.",
          src:[]},
-        {lg:"cdf",t:"17:30",home:"Saint-Omer (R1)",away:"Besançon (N2)",score:"1:2",scoreAlt:"lub 1:1",tip:"Over 1,5 gola",odds:"1,25",prob:75,probTxt:"75%",
+        {result:null,lg:"cdf",t:"17:30",home:"Saint-Omer (R1)",away:"Besançon (N2)",score:"1:2",scoreAlt:"lub 1:1",tip:"Over 1,5 gola",odds:"1,25",prob:75,probTxt:"75%",
          goals:"Under 2,5 odrzucone przez weryfikatora (realnie 42–47%)",
          p:["napastnik Besançon (niezw.)","napastnik Besançon (szac.)","pomocnik Saint-Omer (szac.)","pomocnik Saint-Omer (szac.)","napastnik Besançon (szac.)","8–10, lekko Besançon","ok. 4","po 3–4"],
          ctx:"Brak wiarygodnych informacji o składach i kontuzjach — typy zawodnicze celowo bez nazwisk.",
          src:[["OddVora","https://www.oddvora.com/match/1653672-saint-omer-vs-racing-besancon"]]},
-        {lg:"cdf",t:"21:00",home:"Reipertswiller (R1)",away:"Lens (L1)",score:"0:4",tip:"Over 2,5 gola",odds:"1,23",prob:79,probTxt:"79%",
+        {result:null,lg:"cdf",t:"21:00",home:"Reipertswiller (R1)",away:"Lens (L1)",score:"0:4",tip:"Over 2,5 gola",odds:"1,23",prob:79,probTxt:"79%",
          goals:"Lens −3,5 @1,87 to tylko ok. 50%",
          p:["Sima","Sima","obrońca Reipertswiller (szac.)","obrońca Reipertswiller (szac.)","zawodnik Lens (szac.)","7–9, więcej Lens","ok. 2","GK Reipertswiller 6–9, GK Lens 0–2"],
          ctx:"Mecz na stadionie Lens, Lens obrońca trofeum; Sima najgroźniejszy dostępny napastnik. <b>Absencje:</b> Thauvin zawieszony, Édouard i Hazard out.",
@@ -2334,7 +2555,8 @@
         var target = null;
         tabs.forEach(function(t){ if(t.getAttribute("data-tab") === name) target = t; });
         if(!target || target.hidden || target.disabled) return;
-        var hidePickers = (name === "statystyka" || name === "admin");
+        var hidePickers = (name === "statystyka" || name === "admin" ||
+                           name === "strefa" || name === "ranking");
         document.body.setAttribute("data-tab", name);
         tabs.forEach(function(t){
           var on = t.getAttribute("data-tab") === name;
@@ -2342,6 +2564,11 @@
           document.getElementById("panel-" + t.getAttribute("data-tab")).hidden = !on;
           if(on && focus) t.focus();
         });
+        // wiersz zakładek może przewijać się w poziomie (telefon, 6 zakładek
+        // admina) — aktywna zakładka ma być zawsze widoczna
+        if(target.scrollIntoView){
+          try{ target.scrollIntoView({block:"nearest", inline:"nearest"}); }catch(e){}
+        }
         document.getElementById("day-picker").hidden = hidePickers;
         document.getElementById("sport-picker").hidden = hidePickers;
       }
@@ -2725,7 +2952,7 @@
         { id:"ll", name:"La Liga", sub:"Hiszpania · 1 mecz" }
       ];
       var MATCHES_21 = [
-        {lg:"pl",t:"21:00",home:"Chelsea",away:"Aston Villa",score:"1:1",scoreAlt:"scenariusz 2:2",tip:"Aston Villa wygra",odds:"3,65",prob:30,probTxt:"30%",
+        {result:null,lg:"pl",t:"21:00",home:"Chelsea",away:"Aston Villa",score:"1:1",scoreAlt:"scenariusz 2:2",tip:"Aston Villa wygra",odds:"3,65",prob:30,probTxt:"30%",
          goals:"Chelsea 44% / remis 26% / Villa 30% · Over 2,5 ok. 64% @1,51 · BTTS ok. 62% · remis @4,03 (26%)",
          p:["Jackson (42%)","Jackson (68% celny)","Kamara (34%)","Kamara (2+ faule 55%)","Rogers (2+ sfaulowany 50%)","ok. 10–11, więcej Chelsea","ok. 5 żółtych","Suzuki 3–4, Martínez ok. 3"],
          ref:"John Brooks · ok. 5,3–5,7 żółtych/mecz",
@@ -2733,7 +2960,7 @@
          fatigue:"Chelsea 9 dni odpoczynku, Villa 8 — bez znaczenia",
          ctx:"Chelsea 9., 23 pkt (30:27); Villa 11., 22 pkt (27:23), 11 meczów bez porażki w lidze. xG obu drużyn wskazuje mecz otwarty. <b>Absencje:</b> Chelsea bez Jamesa, Hato, Anselmino i Emeghy; João Pedro wątpliwy (maks. ławka). Villa bez Onany, Lindelöfa i Goretzki; Garnacho nie może grać przeciw Chelsea (wypożyczenie). <b>Przewidywane składy:</b> Chelsea z Welbeckiem na „9” (bez gola ligowego w 13 meczach), Villa z Jacksonem (9 goli). Kurs 3,65 z The Odds API (Unibet) — rynek typowo 3,40–3,60, potwierdzić przed grą.",
          src:[]},
-        {lg:"ll",t:"21:00",home:"Athletic Club",away:"Real Betis",score:"1:1",scoreAlt:"alt. 2:1",tip:"Athletic Club wygra",odds:"2,02",prob:50,probTxt:"ok. 50%",
+        {result:null,lg:"ll",t:"21:00",home:"Athletic Club",away:"Real Betis",score:"1:1",scoreAlt:"alt. 2:1",tip:"Athletic Club wygra",odds:"2,02",prob:50,probTxt:"ok. 50%",
          goals:"Athletic ok. 50% / remis 24% / Betis 26% · Over 2,5 ok. 57–58% @1,77 · BTTS ok. 58%",
          p:["Berenguer (28%)","Isco (72% celny)","Prados (28%)","Prados (faul 78%)","Abde (sfaulowany 76%)","ok. 10,5, więcej Athletic","ok. 4,4 łącznie","Simón 3–4, Vallés 3–4"],
          ref:"jeszcze nieogłoszony",
@@ -2746,7 +2973,7 @@
         { id:"sc", name:"Supercoppa Italiana", sub:"Włochy · finał na San Siro · 1 mecz · typy na 90 minut, remis = dogrywka i karne" }
       ];
       var MATCHES_22 = [
-        {lg:"sc",t:"21:00",home:"Inter",away:"Lazio",score:"2:1",scoreAlt:"alt. 1:1",tip:"Over 2,5 gola",odds:"1,57",prob:64,probTxt:"ok. 64%",
+        {result:null,lg:"sc",t:"21:00",home:"Inter",away:"Lazio",score:"2:1",scoreAlt:"alt. 1:1",tip:"Over 2,5 gola",odds:"1,57",prob:64,probTxt:"ok. 64%",
          goals:"Inter 55% / remis 22% / Lazio 23% (90 min) · BTTS ok. 60–62% · Over 1,5 ok. 84% · Lautaro gol @ok. 2,05 (48%)",
          p:["Lautaro (48%)","Lautaro (84% celny)","Floriani (27%)","Barella (faul 72%)","Zaccagni (sfaulowany 92%)","ok. 10–11, więcej Inter","ok. 3–4 łącznie","Mandas 4–5, Provedel ok. 3"],
          ref:"jeszcze nieogłoszony",
@@ -2819,7 +3046,7 @@
 
       // ---------- NBA: dane z workspace/betowanie/analizy/nba-*.md i kupony/nba-*.md ----------
       function NM(t,home,away,score,tip,odds,prob,sum,form,inj,lineup,players,dd){
-        return {nba:true,lg:"nba",t:t,home:home,away:away,score:score,tip:tip,odds:odds,prob:prob,
+        return {nba:true,result:null,lg:"nba",t:t,home:home,away:away,score:score,tip:tip,odds:odds,prob:prob,
           probTxt:String(prob).replace(".",",")+"%",goals:sum,form:form,inj:inj,lineup:lineup,players:players,dd:dd,src:[]};
       }
       var NBA_MATCHES_20 = [
@@ -3722,7 +3949,8 @@
             'Te same 2 mecze widzi każdy darmowy użytkownik. Kolejne losowanie za <b>' +
             fmtLeft(win.end - Date.now()) + '</b> (o ' + fmtWhenWarsaw(win.end) +
             ' czasu polskiego) — wtedy pojawi się kolejna para meczów, a obecna zniknie. Kupony, cała analiza, NBA i kolejne dni są w dostępie PRO — podaj adminowi swój login: <b>' +
-            escText(account.login) + '</b>, a da Ci PRO jednym kliknięciem.';
+            escText(account.login) + '</b>, a da Ci PRO jednym kliknięciem. ' +
+            'Strefa kuponów i Ranking działają też na koncie darmowym: masz 10 wirtualnych freebetów dziennie na kupon z dzisiejszych typów.';
         }
         function clearRestrictions(){
           document.body.classList.remove("role-free", "role-pro", "role-admin");
@@ -3917,9 +4145,10 @@
           roleEl.className = "role-pill" + (isAdmin ? "" : " " + account.role);
           $("tab-statystyka").hidden = !isAdmin;
           $("tab-admin").hidden = !isAdmin;
+          // Strefa kuponów i Ranking są dla każdego zalogowanego (free/pro/admin)
           var nav = document.querySelector(".topbar .tabs");
-          nav.classList.remove("cols-2", "cols-4");
-          nav.classList.add(isAdmin ? "cols-4" : "cols-2");
+          nav.classList.remove("cols-2", "cols-4", "cols-6");
+          nav.classList.add(isAdmin ? "cols-6" : "cols-4");
           // widżet pokazuje kupony — tylko dla PRO i admina
           $("widget").classList.toggle("locked", isFree);
           if(isFree){
@@ -3937,6 +4166,7 @@
           }
           selectTab("analiza");
           startRoleWatch();
+          loadGame();
         }
 
         // Co minutę sprawdzamy rolę w bazie: gdy admin da/usunie PRO,
@@ -3978,7 +4208,8 @@
           $("tab-admin").hidden = true;
           $("tab-statystyka").hidden = false;
           var nav = document.querySelector(".topbar .tabs");
-          nav.classList.remove("cols-2", "cols-4");
+          nav.classList.remove("cols-2", "cols-4", "cols-6");
+          clearGame();
           selectTab("analiza");
           $("login-pass").value = "";
           $("login-error").hidden = true;
@@ -4234,6 +4465,511 @@
 
         $("logout-btn").addEventListener("click", logout);
         $("logout-btn-admin").addEventListener("click", logout);
+
+        // ---------- strefa kuponów + ranking (minigierka freebetowa) ----------
+        // Każdy zalogowany (free/pro/admin) ma 10 wirtualnych freebetów
+        // dziennie, reset o 00:00 czasu polskiego. Kupon składa się z głównych
+        // typów dzisiejszych meczów (piłka + NBA) i zapisuje w public.bets.
+        // Rozliczenie po stronie klienta: gdy wszystkie zdarzenia kuponu mają
+        // znany wynik typu (pole result w danych meczów: "hit"/"miss"),
+        // kupon dostaje status won/lost i payout. Ranking liczy się ze
+        // wszystkich kuponów w bazie. Bez prawdziwych pieniędzy i wypłat.
+        var GAME_DAILY = 10;
+        var gameBets = [];        // wszystkie kupony z bazy (ranking + saldo)
+        var gameLoaded = false;
+        var gameLoading = false;
+        var gamePlacing = false;
+        var gameSlip = [];        // kupon roboczy: zdarzenia przed postawieniem
+        var gameMatchList = [];   // dzisiejsze mecze do wyboru
+        var rankScope = "today";  // "today" | "all"
+        var PL_MONTHS = {stycznia:1,lutego:2,marca:3,kwietnia:4,maja:5,czerwca:6,
+          lipca:7,sierpnia:8,"września":9,"października":10,listopada:11,grudnia:12};
+
+        function gameTodayISO(){
+          var p = warsawParts(Date.now());
+          return p.year + "-" + pad2(p.month) + "-" + pad2(p.day);
+        }
+        // Dzień dzisiejszych meczów w danych strony (pierwszy dzień DAYS/NBA_DAYS)
+        function gameDataDayKey(){
+          var keys = Object.keys(DAYS);
+          return keys.length ? keys[0] : null;
+        }
+        function gameDataDayISO(){
+          var key = gameDataDayKey();
+          var day = key ? DAYS[key] : null;
+          var m = day && String(day.date || "").match(/(\d{1,2})\s+([a-ząćęłńóśźż]+)\s+(\d{4})/i);
+          if(m && PL_MONTHS[m[2].toLowerCase()]){
+            return m[3] + "-" + pad2(PL_MONTHS[m[2].toLowerCase()]) + "-" + pad2(parseInt(m[1], 10));
+          }
+          return gameTodayISO();
+        }
+        function parseGameOdds(raw){
+          var m = String(raw == null ? "" : raw).match(/(\d+)[.,](\d+)/);
+          if(!m) return null;
+          var odds = parseFloat(m[1] + "." + m[2]);
+          return odds > 1 ? odds : null;
+        }
+        function round2(n){ return Math.round(n * 100) / 100; }
+        function fmtFB(n){
+          return (Math.round(Number(n || 0) * 100) / 100).toFixed(2).replace(".", ",");
+        }
+        function fmtSigned(n){
+          n = round2(Number(n || 0));
+          return (n > 0 ? "+" : (n < 0 ? "−" : "")) + fmtFB(Math.abs(n));
+        }
+        function gameMsg(id, text, isError){
+          var el = $(id);
+          if(!el) return;
+          el.textContent = text || "";
+          el.className = "g-msg" + (isError ? " err" : "");
+          el.hidden = !text;
+        }
+        // Czy mecz już się zaczął (czas polski). Mecze NBA po północy
+        // (godzina < 12) należą do nocy z dnia danych, czyli startują
+        // następnego dnia kalendarzowego.
+        function gameMatchStarted(isoDay, time, dyscyplina){
+          var dm = String(isoDay).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+          var tm = String(time || "").match(/^(\d{1,2}):(\d{2})$/);
+          if(!dm || !tm) return false;
+          var hour = parseInt(tm[1], 10), minute = parseInt(tm[2], 10);
+          var dayNum = parseInt(dm[3], 10) + (dyscyplina === "nba" && hour < 12 ? 1 : 0);
+          var start = warsawWallToTs(parseInt(dm[1], 10), parseInt(dm[2], 10), dayNum, hour) +
+            minute * 60000;
+          return Date.now() >= start;
+        }
+        function buildGameMatches(){
+          var key = gameDataDayKey();
+          var iso = gameDataDayISO();
+          var list = [];
+          function addAll(dayData, dyscyplina){
+            if(!dayData || !dayData.matches) return;
+            var leagueNames = {};
+            (dayData.leagues || []).forEach(function(lg){ leagueNames[lg.id] = lg.name; });
+            dayData.matches.forEach(function(m){
+              list.push({
+                mecz: m.home + " – " + m.away,
+                typ: m.tip,
+                kurs: parseGameOdds(m.odds),
+                godzina: m.t,
+                liga: leagueNames[m.lg] || (dyscyplina === "nba" ? "NBA" : ""),
+                dyscyplina: dyscyplina,
+                "dzień": iso,
+                result: (m.result === "hit" || m.result === "miss") ? m.result : null,
+                started: gameMatchStarted(iso, m.t, dyscyplina)
+              });
+            });
+          }
+          if(key){
+            addAll(DAYS[key], "pilka");
+            addAll(NBA_DAYS[key], "nba");
+          }
+          gameMatchList = list;
+          return list;
+        }
+        function slipIndexOf(match){
+          for(var i = 0; i < gameSlip.length; i++){
+            if(gameSlip[i].dyscyplina === match.dyscyplina &&
+               gameSlip[i].mecz === match.mecz) return i;
+          }
+          return -1;
+        }
+        function slipTotalOdds(){
+          var total = 1;
+          gameSlip.forEach(function(leg){ total *= leg.kurs; });
+          return gameSlip.length ? round2(total) : 0;
+        }
+        function myBets(){
+          if(!current) return [];
+          return gameBets.filter(function(b){ return b.user_id === current.id; });
+        }
+        // Saldo dnia = 10 − stawki dzisiejszych kuponów + wypłaty wygranych
+        // dzisiejszych kuponów. O 00:00 czasu polskiego liczy się od nowa,
+        // bo dzień kuponu przestaje być „dziś”.
+        function gameBalance(){
+          var today = gameTodayISO();
+          var stakes = 0, payouts = 0;
+          myBets().forEach(function(b){
+            if(String(b.day) !== today) return;
+            stakes += Number(b.stake || 0);
+            if(b.status === "won") payouts += Number(b.payout || 0);
+          });
+          return { balance: round2(GAME_DAILY - stakes + payouts),
+                   stakes: round2(stakes), payouts: round2(payouts) };
+        }
+        function parseStake(){
+          var raw = String($("g-stake").value || "").replace(/\s+/g, "").replace(",", ".");
+          var stake = parseFloat(raw);
+          return isFinite(stake) ? round2(stake) : NaN;
+        }
+
+        function renderGameMatches(){
+          var list = buildGameMatches();
+          var wrap = $("g-matches");
+          var groups = [
+            { id: "pilka", name: "Piłka" },
+            { id: "nba", name: "NBA" }
+          ];
+          var html = "";
+          groups.forEach(function(group){
+            var rows = list.filter(function(m){ return m.dyscyplina === group.id; });
+            if(!rows.length) return;
+            html += '<div class="g-group"><h3>' + group.name + '</h3><ul class="g-rows">';
+            rows.forEach(function(m){
+              var idx = list.indexOf(m);
+              var inSlip = slipIndexOf(m) >= 0;
+              var btn;
+              if(m.result){
+                btn = '<button type="button" class="g-add" disabled>Zakończony</button>';
+              }else if(m.started){
+                btn = '<button type="button" class="g-add" disabled>Rozpoczęty</button>';
+              }else if(!m.kurs){
+                btn = '<button type="button" class="g-add" disabled>Niedostępny</button>';
+              }else{
+                btn = '<button type="button" class="g-add' + (inSlip ? " in-slip" : "") +
+                  '" data-game-add="' + idx + '" aria-pressed="' + (inSlip ? "true" : "false") + '">' +
+                  (inSlip ? "W kuponie" : "Dodaj") + "</button>";
+              }
+              html += '<li class="g-row"><span class="g-time">' + escText(m.godzina) + "</span>" +
+                '<span class="g-row-main"><span class="g-row-match">' + escText(m.mecz) + "</span>" +
+                '<span class="g-row-tip">' + escText(m.typ) +
+                (m.liga ? ' <span class="g-league">· ' + escText(m.liga) + "</span>" : "") +
+                "</span></span>" +
+                '<span class="g-row-odds"><b>' + (m.kurs ? fmtFB(m.kurs) : "—") + "</b></span>" +
+                btn + "</li>";
+            });
+            html += "</ul></div>";
+          });
+          wrap.innerHTML = html ||
+            '<p class="g-empty">Brak dzisiejszych meczów do kuponu.</p>';
+        }
+
+        function renderSlip(){
+          var listEl = $("g-slip-list");
+          var emptyEl = $("g-slip-empty");
+          var footEl = $("g-slip-foot");
+          listEl.innerHTML = gameSlip.map(function(leg, i){
+            var started = gameMatchStarted(leg["dzień"], leg.godzina, leg.dyscyplina);
+            return "<li><span class=\"g-leg-main\">" +
+              '<span class="g-leg-match">' + escText(leg.mecz) + "</span>" +
+              '<span class="g-leg-tip">' + escText(leg.typ) + " · " + escText(leg.godzina) +
+              (started ? " · mecz rozpoczęty — usuń z kuponu" : "") + "</span></span>" +
+              '<span class="g-leg-odds">' + fmtFB(leg.kurs) + "</span>" +
+              '<button type="button" class="g-leg-del" data-slip-del="' + i +
+              '" aria-label="Usuń zdarzenie ' + escText(leg.mecz) + ' z kuponu">×</button></li>';
+          }).join("");
+          emptyEl.hidden = gameSlip.length > 0;
+          footEl.hidden = gameSlip.length === 0;
+          if(gameSlip.length){
+            var total = slipTotalOdds();
+            $("g-slip-odds").textContent = fmtFB(total);
+            var stake = parseStake();
+            $("g-slip-payout").textContent =
+              (isFinite(stake) && stake > 0) ? fmtFB(stake * total) + " freebetów" : "—";
+            var bal = gameBalance().balance;
+            $("g-stake-hint").textContent = "Min. 0,1 · maks. " + fmtFB(Math.max(bal, 0)) +
+              " (Twoje saldo)";
+            $("g-place").disabled = gamePlacing || !current;
+          }
+        }
+
+        function renderBalance(){
+          if(!current){
+            $("g-balance").textContent = "—";
+            $("g-balance-det").textContent = "Zaloguj się, żeby zobaczyć saldo.";
+            return;
+          }
+          if(!gameLoaded){
+            $("g-balance").textContent = "—";
+            $("g-balance-det").textContent = "Ładowanie salda…";
+            return;
+          }
+          var b = gameBalance();
+          $("g-balance").textContent = fmtFB(b.balance);
+          $("g-balance-det").innerHTML =
+            "Start dnia: <b>" + fmtFB(GAME_DAILY) + "</b> · stawki dziś: <b>−" +
+            fmtFB(b.stakes) + "</b> · wygrane dziś: <b>+" + fmtFB(b.payouts) +
+            "</b><br>Reset do 10 freebetów o 00:00 czasu polskiego.";
+        }
+
+        function betStatusTxt(status){
+          return status === "won" ? "Wygrany" :
+                 status === "lost" ? "Przegrany" : "Oczekuje";
+        }
+        function renderMyBets(){
+          var mine = myBets().slice(0, 30);
+          $("g-my-empty").hidden = !(gameLoaded && mine.length === 0);
+          $("g-my-bets").innerHTML = mine.map(function(b){
+            var legs = Array.isArray(b.legs) ? b.legs : [];
+            var legsHtml = legs.map(function(leg){
+              return "<li><span>" + escText(leg.mecz) +
+                ' <span class="g-bl-tip">· ' + escText(leg.typ) + "</span></span>" +
+                '<span class="g-bl-odds">' + fmtFB(leg.kurs) + "</span></li>";
+            }).join("");
+            var when = b.created_at ? fmtWhenWarsaw(Date.parse(b.created_at)) : "";
+            var winTxt = b.status === "won"
+              ? '<b class="g-win">+' + fmtFB(b.payout) + "</b>"
+              : b.status === "lost" ? "<b>0,00</b>"
+              : "<b>" + fmtFB(Number(b.stake || 0) * Number(b.total_odds || 0)) + "</b> (możliwa)";
+            return '<article class="g-bet"><div class="g-bet-head">' +
+              '<span class="g-status ' + escText(b.status) + '">' + betStatusTxt(b.status) + "</span>" +
+              '<span class="g-bet-when">' + escText(when) + "</span></div>" +
+              '<ul class="g-bet-legs">' + legsHtml + "</ul>" +
+              '<div class="g-bet-nums"><span>Kurs łączny <b>' + fmtFB(b.total_odds) + "</b></span>" +
+              "<span>Stawka <b>" + fmtFB(b.stake) + "</b></span>" +
+              "<span>Wygrana " + winTxt + "</span></div></article>";
+          }).join("");
+        }
+
+        function renderRanking(){
+          var today = gameTodayISO();
+          var byLogin = {};
+          gameBets.forEach(function(b){
+            if(rankScope === "today" && String(b.day) !== today) return;
+            var login = String(b.login || "?");
+            if(!byLogin[login]){
+              byLogin[login] = { login: login, stake: 0, payout: 0,
+                                 won: 0, total: 0, bestOdds: 0 };
+            }
+            var row = byLogin[login];
+            row.stake += Number(b.stake || 0);
+            row.payout += Number(b.payout || 0);
+            row.total += 1;
+            if(b.status === "won"){
+              row.won += 1;
+              row.bestOdds = Math.max(row.bestOdds, Number(b.total_odds || 0));
+            }
+          });
+          var rows = Object.keys(byLogin).map(function(login){
+            var row = byLogin[login];
+            row.bilans = round2(row.payout - row.stake);
+            row.payout = round2(row.payout);
+            return row;
+          }).sort(function(a, b){
+            return (b.bilans - a.bilans) || (b.payout - a.payout) ||
+                   (b.bestOdds - a.bestOdds) || a.login.localeCompare(b.login);
+          });
+          $("g-rank-empty").hidden = !(gameLoaded && rows.length === 0);
+          $("g-rank-body").innerHTML = rows.map(function(row, i){
+            var me = current && row.login === current.login;
+            return '<tr class="' + (me ? "g-me" : "") + (i === 0 ? " g-top" : "") + '">' +
+              '<td class="g-place-cell">' + (i + 1) + "</td>" +
+              '<td class="g-login-cell">' + escText(row.login) + (me ? " (Ty)" : "") + "</td>" +
+              '<td class="g-bilans ' + (row.bilans > 0 ? "pos" : row.bilans < 0 ? "neg" : "") + '">' +
+              fmtSigned(row.bilans) + "</td>" +
+              "<td>" + fmtFB(row.payout) + "</td>" +
+              "<td>" + (row.bestOdds ? fmtFB(row.bestOdds) : "—") + "</td>" +
+              "<td>" + row.won + "/" + row.total + "</td></tr>";
+          }).join("");
+        }
+
+        function renderGame(){
+          renderBalance();
+          renderGameMatches();
+          renderSlip();
+          renderMyBets();
+          renderRanking();
+        }
+
+        // Wynik zdarzenia z danych strony: "hit" / "miss" / null (nieznany).
+        function legResult(leg){
+          var dayKey = String(parseInt(String(leg["dzień"] || "").slice(8, 10), 10));
+          var src = leg.dyscyplina === "nba" ? NBA_DAYS : DAYS;
+          var day = src[dayKey];
+          if(!day || !day.matches) return null;
+          for(var i = 0; i < day.matches.length; i++){
+            var m = day.matches[i];
+            if(m.home + " – " + m.away === leg.mecz){
+              return (m.result === "hit" || m.result === "miss") ? m.result : null;
+            }
+          }
+          return null;
+        }
+        // Rozlicza moje oczekujące kupony, których wszystkie zdarzenia mają
+        // znany wynik, i zapisuje status + payout do bazy (RLS: tylko własne).
+        function settleMyBets(){
+          var updates = [];
+          myBets().forEach(function(b){
+            if(b.status !== "pending") return;
+            var legs = Array.isArray(b.legs) ? b.legs : [];
+            if(!legs.length) return;
+            var results = legs.map(legResult);
+            if(results.indexOf(null) !== -1) return;
+            var won = results.every(function(r){ return r === "hit"; });
+            var status = won ? "won" : "lost";
+            var payout = won ? round2(Number(b.stake || 0) * Number(b.total_odds || 0)) : 0;
+            updates.push(profilesFetch("/rest/v1/bets?id=eq." + encodeURIComponent(b.id), {
+              method: "PATCH",
+              prefer: "return=representation",
+              body: { status: status, payout: payout }
+            }).then(function(rows){
+              if(rows && rows.length){
+                b.status = rows[0].status;
+                b.payout = rows[0].payout;
+              }else{
+                b.status = status;
+                b.payout = payout;
+              }
+            }).catch(function(){ /* rozliczy się przy kolejnym wejściu */ }));
+          });
+          return Promise.all(updates);
+        }
+
+        function loadGame(){
+          if(!current || !session || gameLoading) return Promise.resolve();
+          gameLoading = true;
+          return profilesFetch("/rest/v1/bets?select=id,user_id,login,day,stake,total_odds,legs,status,payout,created_at&order=created_at.desc&limit=1000")
+            .then(function(rows){
+              gameBets = rows || [];
+              gameLoaded = true;
+              return settleMyBets();
+            })
+            .then(function(){
+              gameMsg("g-strefa-msg", "", false);
+              gameMsg("g-ranking-msg", "", false);
+              renderGame();
+            })
+            .catch(function(){
+              gameMsg("g-strefa-msg",
+                "Nie udało się pobrać kuponów z bazy. Sprawdź połączenie i otwórz zakładkę jeszcze raz.", true);
+              gameMsg("g-ranking-msg",
+                "Nie udało się pobrać rankingu z bazy. Sprawdź połączenie i otwórz zakładkę jeszcze raz.", true);
+              renderGame();
+            })
+            .then(function(){ gameLoading = false; });
+        }
+
+        function clearGame(){
+          gameBets = [];
+          gameLoaded = false;
+          gameSlip = [];
+          $("g-stake").value = "";
+          gameMsg("g-strefa-msg", "", false);
+          gameMsg("g-ranking-msg", "", false);
+          renderGame();
+        }
+
+        function placeBet(){
+          if(gamePlacing) return;
+          if(!current || !session){
+            gameMsg("g-strefa-msg", "Zaloguj się, żeby postawić kupon.", true);
+            return;
+          }
+          if(!gameSlip.length){
+            gameMsg("g-strefa-msg", "Dodaj co najmniej jedno zdarzenie do kuponu.", true);
+            return;
+          }
+          var startedLeg = null;
+          gameSlip.forEach(function(leg){
+            if(gameMatchStarted(leg["dzień"], leg.godzina, leg.dyscyplina)) startedLeg = leg;
+          });
+          if(startedLeg){
+            gameMsg("g-strefa-msg",
+              "Mecz " + startedLeg.mecz + " już się rozpoczął — usuń go z kuponu i postaw jeszcze raz.", true);
+            renderGameMatches();
+            renderSlip();
+            return;
+          }
+          var stake = parseStake();
+          var balance = gameBalance().balance;
+          if(!isFinite(stake) || stake < 0.1){
+            gameMsg("g-strefa-msg", "Stawka musi wynosić co najmniej 0,1 freebeta.", true);
+            $("g-stake").focus();
+            return;
+          }
+          if(stake > balance){
+            gameMsg("g-strefa-msg",
+              "Za mało freebetów: Twoje saldo na dziś to " + fmtFB(Math.max(balance, 0)) +
+              ". Zmniejsz stawkę albo poczekaj na reset o 00:00.", true);
+            $("g-stake").focus();
+            return;
+          }
+          var totalOdds = slipTotalOdds();
+          var legs = gameSlip.map(function(leg){
+            return { mecz: leg.mecz, typ: leg.typ, kurs: leg.kurs,
+                     "dzień": leg["dzień"], dyscyplina: leg.dyscyplina };
+          });
+          gamePlacing = true;
+          renderSlip();
+          profilesFetch("/rest/v1/bets", {
+            method: "POST",
+            prefer: "return=representation",
+            body: {
+              user_id: current.id,
+              login: current.login,
+              day: gameTodayISO(),
+              stake: stake,
+              total_odds: totalOdds,
+              legs: legs,
+              status: "pending",
+              payout: 0
+            }
+          }).then(function(rows){
+            if(rows && rows.length) gameBets.unshift(rows[0]);
+            gameLoaded = true;
+            gameSlip = [];
+            $("g-stake").value = "";
+            gameMsg("g-strefa-msg",
+              "Kupon postawiony: stawka " + fmtFB(stake) + " freebetów, kurs " +
+              fmtFB(totalOdds) + ", możliwa wygrana " + fmtFB(stake * totalOdds) +
+              ". Rozliczy się po wynikach meczów — powodzenia w rankingu!", false);
+            renderGame();
+          }).catch(function(){
+            gameMsg("g-strefa-msg",
+              "Nie udało się postawić kuponu. Sprawdź połączenie i spróbuj jeszcze raz.", true);
+          }).then(function(){
+            gamePlacing = false;
+            renderSlip();
+          });
+        }
+
+        $("g-matches").addEventListener("click", function(e){
+          var btn = e.target.closest ? e.target.closest("[data-game-add]") : null;
+          if(!btn || btn.disabled) return;
+          var match = gameMatchList[parseInt(btn.getAttribute("data-game-add"), 10)];
+          if(!match || !match.kurs) return;
+          var idx = slipIndexOf(match);
+          if(idx >= 0){
+            gameSlip.splice(idx, 1);
+          }else{
+            gameSlip.push({ mecz: match.mecz, typ: match.typ, kurs: match.kurs,
+                            godzina: match.godzina, "dzień": match["dzień"],
+                            dyscyplina: match.dyscyplina });
+          }
+          renderGameMatches();
+          renderSlip();
+        });
+        $("g-slip-list").addEventListener("click", function(e){
+          var btn = e.target.closest ? e.target.closest("[data-slip-del]") : null;
+          if(!btn) return;
+          gameSlip.splice(parseInt(btn.getAttribute("data-slip-del"), 10), 1);
+          renderGameMatches();
+          renderSlip();
+        });
+        $("g-stake").addEventListener("input", renderSlip);
+        $("g-stake-max").addEventListener("click", function(){
+          var balance = gameBalance().balance;
+          $("g-stake").value = balance > 0 ? fmtFB(balance) : "";
+          renderSlip();
+        });
+        $("g-place").addEventListener("click", placeBet);
+        document.querySelectorAll("[data-rank-scope]").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            rankScope = btn.getAttribute("data-rank-scope");
+            document.querySelectorAll("[data-rank-scope]").forEach(function(b){
+              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+            });
+            renderRanking();
+          });
+        });
+        // Wejście w zakładkę odświeża dane z bazy (saldo, rozliczenia, ranking)
+        // i stany meczów (rozpoczęte blokują się same).
+        ["tab-strefa", "tab-ranking"].forEach(function(id){
+          $(id).addEventListener("click", function(){ loadGame(); renderGameMatches(); });
+        });
+        setInterval(function(){
+          if(current && !$("panel-strefa").hidden) renderGameMatches();
+        }, 60000);
+        renderGame();
 
         // Start: przywróć sesję z tego urządzenia (jeśli jest), odśwież token
         // i pobierz rolę z bazy. Wylogowanie tylko ręczne przyciskiem.
