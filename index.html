@@ -1125,27 +1125,42 @@
       html[data-hatch-size="watch_round"] .widget .brand-name{font-size:1.55rem}
       html[data-hatch-size="large"] .widget .brand-name{font-size:2.9rem}
 
-      /* ===== filtry lig + wyszukiwarka: zawsze u góry, pod nagłówkiem ===== */
-      .filters{position:sticky;top:130px;z-index:35;
-        margin-left:-20px;margin-right:-20px;padding:12px 20px;
-        background:rgba(10,11,10,.96);
-        backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-        border-bottom:1px solid var(--line);
-        box-shadow:0 18px 28px -22px rgba(0,0,0,.95)}
-      .chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+      /* ===== góra strony: kompaktowa sekcja „Mecze na dziś” + filtry =====
+         Przy przewijaniu przykleja się TYLKO .topbar (kalendarz Dziś/Jutro/
+         Pojutrze, Piłka/NBA oraz Analiza/Kupony/Statystyka/Admin). Filtry lig
+         i wyszukiwarka zostają na samej górze strony, zaraz pod nagłówkiem
+         dnia, i przewijają się razem ze stroną. */
+      .dayhead{margin-top:14px;padding:18px 20px 8px;border-radius:20px}
+      .day-brand{margin-bottom:12px}
+      .day-brand .brand-name{font-size:clamp(1.9rem,7vw,2.4rem)}
+      .day-brand .brand-by{margin-top:5px;font-size:.64rem}
+      .dayhead .date{font-size:.78rem}
+      .dayhead h1{font-size:clamp(1.7rem,6vw,2.3rem);margin:6px 0 4px}
+      .day-sub{font-size:.95rem}
+      .day-details{margin-top:12px}
+      .day-details summary{padding:10px 2px;min-height:44px;font-size:.92rem}
+      .filters{position:static;margin:12px 0 0;padding:0;background:none;
+        border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+      body:not([data-tab="analiza"]) .filters{display:none}
+      .chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:6px;
         scrollbar-width:none;-webkit-overflow-scrolling:touch;
         margin-left:-20px;margin-right:-20px;padding:2px 20px 4px}
       .chips::-webkit-scrollbar{display:none}
-      .chip{flex:none;white-space:nowrap}
+      .chip{flex:none;white-space:nowrap;min-height:36px;padding:6px 12px;font-size:.85rem}
+      .chip .n{font-size:.76rem}
       .searchrow{margin-top:8px}
+      .searchrow input{min-height:42px;padding:9px 13px;font-size:1rem;border-radius:12px}
+      .topbar{margin-top:12px}
+      .panel h2.sec{margin-top:24px}
+      .secsub{margin-bottom:18px}
       @media(max-width:560px){
-        .filters{top:118px;padding-top:10px;padding-bottom:10px}
-        .chip{min-height:42px;padding:8px 14px;font-size:.9rem}
-        .searchrow input{min-height:48px;padding:11px 14px;font-size:1rem}
+        .dayhead{padding:16px 16px 6px}
+        .chip{padding:5px 11px;font-size:.82rem}
+        .searchrow input{min-height:40px;padding:8px 12px}
       }
     </style>
   </head>
-  <body>
+  <body data-tab="analiza">
     <section class="widget locked" id="widget" aria-label="Analityk — kupony na dziś">
       <div class="brand widget-brand">
         <div class="brand-name">Analityk<span class="brand-dot">.</span></div>
@@ -1248,6 +1263,13 @@
           </div>
         </details>
       </header>
+
+      <div class="filters">
+        <div class="chips" id="chips" role="group" aria-label="Filtr lig"></div>
+        <div class="searchrow">
+          <input id="search" type="search" placeholder="Szukaj drużyny, np. Arsenal, Real, Lens…" aria-label="Szukaj drużyny" />
+        </div>
+      </div>
 
       <div class="topbar">
       <div class="topbar-row">
@@ -1354,13 +1376,6 @@
       <div class="free-banner" id="free-banner" role="status" hidden></div>
       <h2 class="sec">Analiza</h2>
       <p class="secsub" id="analiza-sub">Niedziela 20.12.2026 · rozwiń mecz, żeby zobaczyć zawodnicze, rożne, kartki i kontuzje.</p>
-
-      <div class="filters">
-        <div class="chips" id="chips" role="group" aria-label="Filtr lig"></div>
-        <div class="searchrow">
-          <input id="search" type="search" placeholder="Szukaj drużyny, np. Arsenal, Real, Lens…" aria-label="Szukaj drużyny" />
-        </div>
-      </div>
 
       <p class="chip-legend" aria-label="Legenda chipów kursu">
         <span>Chip przy typie: <b style="color:var(--ink)">kurs · szansa</b></span>
@@ -2320,6 +2335,7 @@
         tabs.forEach(function(t){ if(t.getAttribute("data-tab") === name) target = t; });
         if(!target || target.hidden || target.disabled) return;
         var hidePickers = (name === "statystyka" || name === "admin");
+        document.body.setAttribute("data-tab", name);
         tabs.forEach(function(t){
           var on = t.getAttribute("data-tab") === name;
           t.setAttribute("aria-selected", on ? "true" : "false");
