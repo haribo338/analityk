@@ -1361,6 +1361,63 @@
         .g-table td.g-place-cell{width:28px}
       }
       @media (prefers-reduced-motion: reduce){.g-place:active,.g-add:active,.g-max:active{transform:none}}
+
+      /* ===== panel admina: ogólna skuteczność głównych betów ===== */
+      .admin-eff{border:1px solid rgba(182,255,46,.55);border-radius:22px;
+        padding:24px;margin:0 0 26px;
+        background:radial-gradient(90% 160% at 92% -30%,rgba(182,255,46,.18),transparent 55%),
+          linear-gradient(160deg,#182114,#101311 58%,#0c0e0c);
+        box-shadow:0 18px 40px -24px rgba(0,0,0,.9),0 0 40px -20px rgba(182,255,46,.5)}
+      .admin-eff-head{display:flex;align-items:flex-start;justify-content:space-between;
+        gap:10px 16px;flex-wrap:wrap}
+      .admin-eff-head h3{margin:0;font-size:1.35rem;font-weight:900;letter-spacing:-.01em;line-height:1.2}
+      .admin-eff-tag{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.74rem;
+        font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);
+        border:1px solid rgba(182,255,46,.5);border-radius:999px;padding:6px 12px;white-space:nowrap}
+      .admin-eff-main{display:flex;align-items:flex-end;gap:14px 34px;flex-wrap:wrap;margin-top:14px}
+      .admin-eff-pct{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:700;
+        font-size:clamp(4.2rem,17vw,6.4rem);line-height:.95;color:var(--lime);
+        text-shadow:0 0 34px rgba(182,255,46,.35);font-variant-numeric:tabular-nums}
+      .admin-eff-total{padding-bottom:10px;min-width:0}
+      .admin-eff-total .frac{font-family:"IBM Plex Mono",ui-monospace,monospace;
+        font-size:1.9rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+      .admin-eff-total .frac small{font-size:.92rem;font-weight:600;color:var(--muted)}
+      .admin-eff-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+      .admin-eff-pills span{border:1px solid var(--line);border-radius:999px;
+        padding:7px 13px;font-size:.9rem;font-weight:700;color:#c8cec6;background:rgba(0,0,0,.28)}
+      .admin-eff-pills b{font-family:"IBM Plex Mono",ui-monospace,monospace;color:var(--lime)}
+      .admin-eff-pills .miss b{color:#ff9a9a}
+      .admin-eff-bar{height:10px;border-radius:99px;background:var(--bar-track);
+        overflow:hidden;margin-top:20px}
+      .admin-eff-bar i{display:block;height:100%;border-radius:99px;
+        background:linear-gradient(90deg,#2fae5f,var(--lime));
+        box-shadow:0 0 14px rgba(182,255,46,.55)}
+      .admin-eff-sports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:12px;margin-top:20px}
+      .admin-eff-sport{border:1px solid var(--line);border-radius:16px;padding:16px 18px;
+        background:rgba(0,0,0,.24)}
+      .admin-eff-sport small{display:block;color:var(--muted);font-size:.72rem;font-weight:800;
+        letter-spacing:.09em;text-transform:uppercase}
+      .admin-eff-sport .val{font-family:"IBM Plex Mono",ui-monospace,monospace;
+        font-size:1.85rem;font-weight:700;line-height:1.2;margin-top:5px;
+        font-variant-numeric:tabular-nums}
+      .admin-eff-sport .val span{color:var(--lime)}
+      .admin-eff-sport .sub{color:var(--muted);font-size:.88rem;line-height:1.5}
+      .admin-eff-sport .bar{margin-top:12px}
+      .admin-eff-leagues{margin-top:24px}
+      .admin-eff-leagues h4{margin:0 0 4px;font-size:.78rem;font-weight:800;
+        letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+      @media(min-width:760px){
+        .admin-eff-league-rows{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+      }
+      .admin-eff-note{margin:18px 0 0;color:var(--muted);font-size:.9rem;line-height:1.6}
+      .admin-eff-note b{color:#c8cec6}
+      @media(max-width:560px){
+        .admin-eff{padding:20px 18px}
+        .admin-eff-sport{padding:14px}
+        .admin-eff-sport .val{font-size:1.45rem}
+        .admin-eff-total .frac{font-size:1.55rem}
+      }
     </style>
   </head>
   <body data-tab="analiza">
@@ -1748,6 +1805,15 @@
       <section class="panel" id="panel-admin" role="tabpanel" aria-labelledby="tab-admin" hidden>
       <h2 class="sec">Panel admina</h2>
       <p class="secsub">Tylko dla Twojego konta. Tu dajesz dostęp PRO — np. wujkowi — do wszystkich analiz i kuponów, bez Statystyki. Wystarczy, że wpiszesz jego login — działa zdalnie, z dowolnego miejsca.</p>
+
+      <section class="admin-eff" aria-labelledby="admin-eff-title">
+        <div class="admin-eff-head">
+          <h3 id="admin-eff-title">Ogólna skuteczność głównych betów</h3>
+          <span class="admin-eff-tag">Piłka + NBA · tylko rozstrzygnięte</span>
+        </div>
+        <div id="admin-main-eff"></div>
+        <p class="admin-eff-note">Liczy się <b>automatycznie z głównego typu każdego rozstrzygniętego meczu</b> — z historii statystyk i bieżących dni, jeden mecz to jeden typ. Po każdym rozliczeniu meczu bilans aktualizuje się sam; mecze oczekujące nie wliczają się do procentu. To skuteczność typów meczów, nie kuponów.</p>
+      </section>
 
       <p class="admin-note"><b>Konta serwerowe:</b> każda osoba zakłada konto sama, na swojej przeglądarce albo telefonie, i podaje Ci tylko swój login. Ty wpisujesz go poniżej — z dowolnego miejsca na świecie — i jednym kliknięciem dajesz albo usuwasz dostęp PRO. Nikt nie musi logować się na Twoim urządzeniu, a to samo konto działa wszędzie. Zmiana pojawia się u tej osoby sama, najpóźniej przy ponownym wejściu na stronę.</p>
 
@@ -3834,15 +3900,16 @@
           l1:"Ligue 1", cdf:"Coupe de France", sc:"Supercoppa Italiana", nba:"NBA"};
         var ORDER = ["pl","ll","sa","l1","cdf","sc","nba"];
         var names = {}, groups = {}, seen = [], counted = {};
+        var sports = {pilka:{hit:0, miss:0, pend:0}, nba:{hit:0, miss:0, pend:0}};
         function addPick(sport, iso, lg, home, away, result){
           var key = sport + "|" + iso + "|" + home + "|" + away;
           if(counted[key]) return;
           counted[key] = true;
           var id = lg || "inne";
           if(!groups[id]){ groups[id] = {hit:0, miss:0, pend:0}; seen.push(id); }
-          if(result === "hit") groups[id].hit++;
-          else if(result === "miss") groups[id].miss++;
-          else groups[id].pend++;
+          var bucket = result === "hit" ? "hit" : (result === "miss" ? "miss" : "pend");
+          groups[id][bucket]++;
+          if(sports[sport]) sports[sport][bucket]++;
         }
         function addDay(sport, iso, day){
           (day.leagues || []).forEach(function(l){ if(l && l.id) names[l.id] = l.name; });
@@ -3880,6 +3947,61 @@
             ? "<b>Razem: " + tHit + "/" + tSettled + " · " + Math.round(100 * tHit / tSettled) + "%</b> (" +
               tHit + " trafionych · " + tMiss + " nietrafionych · " + tPend + " oczekujących)."
             : "";
+        }
+
+        // ---------- panel admina: ogólna skuteczność głównych betów ----------
+        // Ten sam bilans co wyżej (historia + bieżące dni, bez podwójnego
+        // liczenia), tylko wielki i na górze panelu admina: razem, osobno
+        // piłka i NBA oraz per liga. Aktualizuje się po każdym rozliczeniu,
+        // bo liczy się z danych przy każdym wejściu na stronę.
+        var adminBox = document.getElementById("admin-main-eff");
+        if(adminBox){
+          function fmtPct(hit, settled){
+            if(!settled) return "—";
+            var v = Math.round(1000 * hit / settled) / 10;
+            return String(v).replace(".", ",").replace(/,0$/, "") + "%";
+          }
+          function pctNum(hit, settled){
+            return settled ? Math.round(100 * hit / settled) : 0;
+          }
+          var aSettled = tHit + tMiss;
+          function sportTile(label, d){
+            var settled = d.hit + d.miss;
+            return '<div class="admin-eff-sport"><small>'+label+'</small>'+
+              '<div class="val">'+d.hit+'/'+settled+' · <span>'+fmtPct(d.hit, settled)+'</span></div>'+
+              '<div class="sub">'+d.hit+' trafionych · '+d.miss+' nietrafionych · '+d.pend+' oczekujących</div>'+
+              (settled ? '<div class="bar" role="img" aria-label="Skuteczność głównych typów: '+label+' '+fmtPct(d.hit, settled)+'"><i style="width:'+pctNum(d.hit, settled)+'%"></i></div>' : "")+
+              '</div>';
+          }
+          var leagueRows = ids.map(function(id){
+            var d = groups[id], settled = d.hit + d.miss;
+            var name = names[id] || FALLBACK_NAMES[id] || id;
+            var main = settled ? d.hit + "/" + settled + " · " + fmtPct(d.hit, settled) : "brak rozstrzygniętych";
+            return '<div class="brow"><div class="btop"><span>'+esc(name)+'</span><span class="mono">'+main+'</span></div>'+
+              '<div class="bsub">'+d.hit+' trafionych · '+d.miss+' nietrafionych · '+d.pend+' oczekujących</div>'+
+              (settled ? '<div class="bar" role="img" aria-label="Skuteczność głównych typów '+esc(name)+': '+fmtPct(d.hit, settled)+'"><i style="width:'+pctNum(d.hit, settled)+'%"></i></div>' : "")+
+              '</div>';
+          }).join("");
+          adminBox.innerHTML =
+            '<div class="admin-eff-main">'+
+              '<div class="admin-eff-pct" aria-label="Ogólna skuteczność głównych typów: '+fmtPct(tHit, aSettled)+'">'+fmtPct(tHit, aSettled)+'</div>'+
+              '<div class="admin-eff-total">'+
+                '<div class="frac">'+tHit+' / '+aSettled+' <small>rozstrzygniętych głównych typów</small></div>'+
+                '<div class="admin-eff-pills">'+
+                  '<span>Trafione <b>'+tHit+'</b></span>'+
+                  '<span class="miss">Nietrafione <b>'+tMiss+'</b></span>'+
+                  '<span>Oczekujące <b>'+tPend+'</b></span>'+
+                '</div>'+
+              '</div>'+
+            '</div>'+
+            (aSettled ? '<div class="admin-eff-bar" role="img" aria-label="Skuteczność głównych typów: '+fmtPct(tHit, aSettled)+'"><i style="width:'+pctNum(tHit, aSettled)+'%"></i></div>' : "")+
+            '<div class="admin-eff-sports">'+
+              sportTile("Piłka nożna", sports.pilka)+
+              sportTile("NBA", sports.nba)+
+            '</div>'+
+            '<div class="admin-eff-leagues"><h4>Per liga</h4>'+
+              '<div class="admin-eff-league-rows">'+leagueRows+'</div>'+
+            '</div>';
         }
       })();
 
