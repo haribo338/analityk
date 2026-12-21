@@ -1412,6 +1412,66 @@
       }
       .admin-eff-note{margin:18px 0 0;color:var(--muted);font-size:.9rem;line-height:1.6}
       .admin-eff-note b{color:#c8cec6}
+      /* rozwinięcie skuteczności: trafione / nietrafione / oczekujące */
+      .admin-picks{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+      .admin-picks h4{margin:0;font-size:1.05rem;font-weight:800}
+      .admin-picks .ap-sub{margin:4px 0 0;color:var(--muted);font-size:.88rem;line-height:1.55}
+      .ap-streak{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;
+        color:#c8cec6;font-size:.9rem;font-weight:600}
+      .ap-streak b{color:var(--lime)}
+      .ap-streak .dots{display:inline-flex;gap:5px}
+      .ap-streak .dot{width:11px;height:11px;border-radius:50%;background:var(--lime);
+        box-shadow:0 0 8px rgba(182,255,46,.5)}
+      .ap-streak .dot.miss{background:#ff6b6b;box-shadow:0 0 8px rgba(255,107,107,.45)}
+      .ap-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+      .ap-tab{border:1px solid var(--line);background:rgba(0,0,0,.28);color:#c8cec6;
+        border-radius:999px;padding:11px 6px;min-height:48px;font-weight:800;font-size:.92rem;
+        display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
+      .ap-tab .n{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85rem;
+        border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted)}
+      .ap-tab[aria-pressed="true"]{color:#0a1405;background:var(--lime);border-color:var(--lime)}
+      .ap-tab[aria-pressed="true"] .n{border-color:rgba(10,20,5,.35);color:#0a1405}
+      .ap-tab[data-status="miss"][aria-pressed="true"]{background:#ff8a8a;border-color:#ff8a8a;color:#2a0505}
+      .ap-tab[data-status="miss"][aria-pressed="true"] .n{border-color:rgba(42,5,5,.35);color:#2a0505}
+      .ap-tab[data-status="pend"][aria-pressed="true"]{background:#ffb02e;border-color:#ffb02e;color:#1a1002}
+      .ap-tab[data-status="pend"][aria-pressed="true"] .n{border-color:rgba(26,16,2,.35);color:#1a1002}
+      .ap-search{width:100%;margin-top:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);
+        color:var(--ink);border-radius:12px;padding:11px 14px;font-size:1rem;min-height:48px;outline:none}
+      .ap-search:focus{border-color:var(--lime)}
+      .ap-group{margin-top:20px}
+      .ap-group>h5{margin:0 0 2px;font-size:.78rem;font-weight:800;letter-spacing:.1em;
+        text-transform:uppercase;color:var(--muted);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+      .ap-group>h5 .cnt{letter-spacing:0;text-transform:none;font-weight:700;color:#c8cec6}
+      .ap-row{display:flex;gap:12px;align-items:flex-start;padding:13px 0;
+        border-top:1px dashed var(--line)}
+      .ap-ico{flex:none;width:34px;height:34px;border-radius:50%;display:flex;
+        align-items:center;justify-content:center;margin-top:1px}
+      .ap-ico svg{width:17px;height:17px}
+      .ap-row.hit .ap-ico{background:rgba(182,255,46,.14);color:var(--lime);
+        border:1px solid rgba(182,255,46,.55)}
+      .ap-row.miss .ap-ico{background:rgba(255,107,107,.12);color:#ff9a9a;
+        border:1px solid rgba(255,107,107,.5)}
+      .ap-row.pend .ap-ico{background:rgba(255,176,46,.12);color:#ffd27a;
+        border:1px solid rgba(255,176,46,.5)}
+      .ap-main{flex:1;min-width:0}
+      .ap-match{font-weight:800;font-size:1rem;line-height:1.35;overflow-wrap:anywhere}
+      .ap-tip{margin-top:2px;color:#e4f3d8;font-size:.94rem;line-height:1.45;overflow-wrap:anywhere}
+      .ap-row.miss .ap-tip{color:#f3d8d8}
+      .ap-row.pend .ap-tip{color:#f3e9d2}
+      .ap-meta{margin-top:3px;color:var(--muted);font-size:.84rem;line-height:1.55;overflow-wrap:anywhere}
+      .ap-meta .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;color:#c8cec6}
+      .ap-ft{flex:none;font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:700;
+        font-size:.92rem;border:1px solid var(--line);border-radius:10px;padding:6px 10px;
+        background:rgba(0,0,0,.3);color:var(--ink);white-space:nowrap;margin-top:2px}
+      .ap-ft small{display:block;font-size:.62rem;font-weight:800;letter-spacing:.1em;
+        color:var(--muted);text-align:center}
+      .ap-empty{margin:18px 0 4px;color:var(--muted);font-size:.94rem;line-height:1.6}
+      @media(max-width:560px){
+        .ap-tab{font-size:.86rem;padding:10px 2px;gap:5px}
+        .ap-tab .n{font-size:.8rem;padding:0 7px}
+        .ap-match{font-size:.97rem}
+        .ap-ft{font-size:.86rem;padding:5px 8px}
+      }
       @media(max-width:560px){
         .admin-eff{padding:20px 18px}
         .admin-eff-sport{padding:14px}
@@ -3846,6 +3906,9 @@
       // Godzinna aktualizacja: po zakończeniu meczu ustaw result
       // "hit"/"miss" przy meczu, a przy usuwaniu dnia dopisz rozliczone
       // typy tutaj (date = dzień meczu, dla NBA data wieczoru w Polsce).
+      // Przy dopisywaniu zachowaj też odds, probTxt, t i ft (wynik
+      // końcowy w kolejności gospodarz:gość, np. ft:"0:2") — lista
+      // trafione/nietrafione w Panelu Admina pokazuje je przy typie.
       var STATS_HISTORY = [
         {date:"2026-12-20",sport:"pilka",lg:"pl",home:"Brighton",away:"Ipswich",tip:"Brighton wygra",result:"hit"},
         {date:"2026-12-20",sport:"pilka",lg:"pl",home:"Nottm Forest",away:"Everton",tip:"Under 3,5 gola",result:"hit"},
@@ -3899,12 +3962,61 @@
         var FALLBACK_NAMES = {pl:"Premier League", ll:"La Liga", sa:"Serie A",
           l1:"Ligue 1", cdf:"Coupe de France", sc:"Supercoppa Italiana", nba:"NBA"};
         var ORDER = ["pl","ll","sa","l1","cdf","sc","nba"];
-        var names = {}, groups = {}, seen = [], counted = {};
+        var names = {}, groups = {}, seen = [], counted = {}, picks = [];
         var sports = {pilka:{hit:0, miss:0, pend:0}, nba:{hit:0, miss:0, pend:0}};
-        function addPick(sport, iso, lg, home, away, result){
+        // wynik końcowy meczu, jeśli da się go odczytać z danych dnia
+        // (scoreAlt "FT 0:2 …" albo "Wynik końcowy … 105:102" w opisie),
+        // zawsze w kolejności gospodarz:gość — opisy NBA czasem podają
+        // wynik od gościa ("Indiana @ LA Clippers 132:124"), więc gdy
+        // przed wynikiem najpierw pada nazwa gościa, odwracamy liczby
+        function ftScore(m){
+          if(m.result !== "hit" && m.result !== "miss") return "";
+          if(m.scoreAlt){
+            var alt = String(m.scoreAlt).match(/FT\s*(\d{1,3}:\d{1,3})/);
+            if(alt) return alt[1];
+          }
+          function firstMention(seg, name){
+            var low = seg.toLowerCase(), best = -1;
+            String(name || "").toLowerCase().split(/[^a-ząćęłńóśźż]+/).forEach(function(w){
+              if(w.length < 3) return;
+              var idx = low.indexOf(w);
+              if(idx !== -1 && (best === -1 || idx < best)) best = idx;
+            });
+            return best;
+          }
+          var src = [m.ctx, m.form, m.goals];
+          for(var i = 0; i < src.length; i++){
+            if(!src[i]) continue;
+            var txt = String(src[i]).replace(/<[^>]*>/g, " ");
+            var hit = txt.match(/[Ww]ynik końcowy([^0-9]{0,60}?)(\d{1,3}):(\d{1,3})/);
+            if(hit){
+              var homeAt = firstMention(hit[1], m.home);
+              var awayAt = firstMention(hit[1], m.away);
+              var awayFirst = awayAt !== -1 && (homeAt === -1 || awayAt < homeAt);
+              return awayFirst ? hit[3] + ":" + hit[2] : hit[2] + ":" + hit[3];
+            }
+            var plain = txt.match(/(\d{1,3}:\d{1,3})\s*FT\b/);
+            if(plain) return plain[1];
+          }
+          return "";
+        }
+        function addPick(sport, iso, lg, home, away, result, detail){
           var key = sport + "|" + iso + "|" + home + "|" + away;
-          if(counted[key]) return;
-          counted[key] = true;
+          detail = detail || {};
+          if(counted[key]){
+            // ten sam mecz już policzony (np. z historii) — tylko uzupełnij
+            // brakujące szczegóły do listy w panelu admina, bez podwójnego liczenia
+            var prev = counted[key];
+            ["tip","odds","probTxt","t","ft"].forEach(function(f){
+              if(!prev[f] && detail[f]) prev[f] = detail[f];
+            });
+            return;
+          }
+          var pick = {sport:sport, date:iso, lg:lg || "inne", home:home, away:away,
+            result:result, tip:detail.tip || "", odds:detail.odds || "",
+            probTxt:detail.probTxt || "", t:detail.t || "", ft:detail.ft || ""};
+          counted[key] = pick;
+          picks.push(pick);
           var id = lg || "inne";
           if(!groups[id]){ groups[id] = {hit:0, miss:0, pend:0}; seen.push(id); }
           var bucket = result === "hit" ? "hit" : (result === "miss" ? "miss" : "pend");
@@ -3914,11 +4026,13 @@
         function addDay(sport, iso, day){
           (day.leagues || []).forEach(function(l){ if(l && l.id) names[l.id] = l.name; });
           (day.matches || []).forEach(function(m){
-            addPick(sport, iso, m.lg, m.home, m.away, m.result);
+            addPick(sport, iso, m.lg, m.home, m.away, m.result,
+              {tip:m.tip, odds:m.odds, probTxt:m.probTxt, t:m.t, ft:ftScore(m)});
           });
         }
         STATS_HISTORY.forEach(function(h){
-          addPick(h.sport, h.date, h.lg, h.home, h.away, h.result);
+          addPick(h.sport, h.date, h.lg, h.home, h.away, h.result,
+            {tip:h.tip, odds:h.odds, probTxt:h.probTxt, t:h.t, ft:h.ft});
         });
         // archiwum 20.12: pełne dane meczów poza oknem dnia; rozliczone typy
         // są już w STATS_HISTORY, tu dokładają się tylko oczekujące
@@ -4001,7 +4115,169 @@
             '</div>'+
             '<div class="admin-eff-leagues"><h4>Per liga</h4>'+
               '<div class="admin-eff-league-rows">'+leagueRows+'</div>'+
+            '</div>'+
+            '<div class="admin-picks">'+
+              '<h4>Rozwinięcie: co trafione, co nie, co oczekuje</h4>'+
+              '<p class="ap-sub">Każdy główny typ z osobna — mecz, liga, typ, kurs, nasza szansa i wynik końcowy, jeśli znany. Trafione i nietrafione od najnowszych, oczekujące od najbliższych.</p>'+
+              '<div class="ap-streak" id="admin-pick-streak"></div>'+
+              '<div class="ap-tabs" role="group" aria-label="Filtr głównych typów">'+
+                '<button type="button" class="ap-tab" data-status="hit" aria-pressed="true">✓ Trafione <span class="n">'+tHit+'</span></button>'+
+                '<button type="button" class="ap-tab" data-status="miss" aria-pressed="false">✗ Nietrafione <span class="n">'+tMiss+'</span></button>'+
+                '<button type="button" class="ap-tab" data-status="pend" aria-pressed="false">Oczekujące <span class="n">'+tPend+'</span></button>'+
+              '</div>'+
+              '<input class="ap-search" id="admin-pick-search" type="search" placeholder="Szukaj drużyny, ligi albo typu…" aria-label="Szukaj w głównych typach" autocomplete="off">'+
+              '<div id="admin-pick-list"></div>'+
             '</div>';
+
+          // ----- lista głównych typów: trafione / nietrafione / oczekujące -----
+          var AP_WEEKDAYS = ["Niedziela","Poniedziałek","Wtorek","Środa","Czwartek","Piątek","Sobota"];
+          var AP_MONTHS = ["stycznia","lutego","marca","kwietnia","maja","czerwca",
+            "lipca","sierpnia","września","października","listopada","grudnia"];
+          function apEsc(s){ return esc(s).replace(/"/g, "&quot;"); }
+          function apParts(iso){
+            var m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            return m ? {y:+m[1], mo:+m[2], d:+m[3]} : {y:0, mo:1, d:1};
+          }
+          function apGroupLabel(pick){
+            var p = apParts(pick.date);
+            if(pick.sport === "nba"){
+              var next = new Date(Date.UTC(p.y, p.mo - 1, p.d) + 86400000);
+              return "NBA · noc " + p.d + "/" + next.getUTCDate() + "." +
+                (next.getUTCMonth() + 1 < 10 ? "0" : "") + (next.getUTCMonth() + 1) +
+                " · " + p.d + " " + AP_MONTHS[p.mo - 1] + " " + p.y;
+            }
+            var wd = new Date(Date.UTC(p.y, p.mo - 1, p.d)).getUTCDay();
+            return "Piłka · " + AP_WEEKDAYS[wd] + " · " + p.d + " " +
+              AP_MONTHS[p.mo - 1] + " " + p.y;
+          }
+          function apTimeKey(pick){
+            var m = String(pick.t || "").match(/^(\d{1,2}):(\d{2})/);
+            if(!m) return 99 * 60;
+            var mins = (+m[1]) * 60 + (+m[2]);
+            // mecze NBA po północy należą do nocy z poprzedniego wieczoru
+            if(pick.sport === "nba" && +m[1] < 12) mins += 24 * 60;
+            return mins;
+          }
+          function apStatus(pick){
+            return pick.result === "hit" ? "hit" : (pick.result === "miss" ? "miss" : "pend");
+          }
+          function apNorm(s){
+            return String(s || "").toLowerCase()
+              .replace(/ą/g,"a").replace(/ć/g,"c").replace(/ę/g,"e")
+              .replace(/ł/g,"l").replace(/ń/g,"n").replace(/ó/g,"o")
+              .replace(/ś/g,"s").replace(/ź/g,"z").replace(/ż/g,"z");
+          }
+          var AP_ICONS = {
+            hit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>',
+            miss:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>',
+            pend:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>'
+          };
+          var AP_LABELS = {hit:"Trafiony", miss:"Nietrafiony", pend:"Oczekujący"};
+          function apRow(pick){
+            var st = apStatus(pick);
+            var league = names[pick.lg] || FALLBACK_NAMES[pick.lg] || pick.lg;
+            var meta = [esc(league)];
+            if(pick.t) meta.push('<span class="mono">'+esc(pick.t)+'</span>');
+            if(pick.odds) meta.push('kurs <span class="mono">'+esc(pick.odds)+'</span>');
+            if(pick.probTxt) meta.push('nasza szansa <span class="mono">'+esc(pick.probTxt)+'</span>');
+            return '<div class="ap-row '+st+'">'+
+              '<span class="ap-ico" role="img" aria-label="'+AP_LABELS[st]+'">'+AP_ICONS[st]+'</span>'+
+              '<div class="ap-main">'+
+                '<div class="ap-match">'+esc(pick.home)+' – '+esc(pick.away)+'</div>'+
+                (pick.tip ? '<div class="ap-tip">'+esc(pick.tip)+'</div>' : "")+
+                '<div class="ap-meta">'+meta.join(" · ")+'</div>'+
+              '</div>'+
+              (pick.ft ? '<span class="ap-ft"><small>FT</small>'+esc(pick.ft)+'</span>' : "")+
+            '</div>';
+          }
+          var apState = {status:"hit", query:""};
+          function apRender(){
+            var list = document.getElementById("admin-pick-list");
+            if(!list) return;
+            var q = apNorm(apState.query.trim());
+            var rows = picks.filter(function(pick){
+              if(apStatus(pick) !== apState.status) return false;
+              if(!q) return true;
+              var league = names[pick.lg] || FALLBACK_NAMES[pick.lg] || pick.lg;
+              return apNorm(pick.home + " " + pick.away + " " + pick.tip + " " +
+                league + " " + (pick.sport === "nba" ? "nba" : "pilka")).indexOf(q) !== -1;
+            });
+            // trafione/nietrafione: najnowsze najpierw; oczekujące: najbliższe najpierw
+            var dir = apState.status === "pend" ? 1 : -1;
+            rows.sort(function(a, b){
+              if(a.date !== b.date) return (a.date < b.date ? -1 : 1) * dir;
+              if(a.sport !== b.sport) return (a.sport === "nba" ? 1 : -1) * dir;
+              return (apTimeKey(a) - apTimeKey(b)) * (apState.status === "pend" ? 1 : -1);
+            });
+            if(!rows.length){
+              list.innerHTML = '<p class="ap-empty">'+(q
+                ? "Nic tu nie ma dla „"+apEsc(apState.query.trim())+"” w tej zakładce."
+                : "Brak typów w tej zakładce.")+'</p>';
+              return;
+            }
+            var html = "", lastKey = null, groupCount = 0, groupHtml = "";
+            function flushGroup(label){
+              if(lastKey === null) return;
+              html += '<div class="ap-group"><h5>'+esc(label)+
+                ' <span class="cnt">· '+groupCount+'</span></h5>'+groupHtml+'</div>';
+            }
+            var lastLabel = "";
+            rows.forEach(function(pick){
+              var key = pick.sport + "|" + pick.date;
+              if(key !== lastKey){
+                flushGroup(lastLabel);
+                lastKey = key; lastLabel = apGroupLabel(pick);
+                groupCount = 0; groupHtml = "";
+              }
+              groupCount++;
+              groupHtml += apRow(pick);
+            });
+            flushGroup(lastLabel);
+            list.innerHTML = html;
+          }
+          // seria ostatnich rozliczonych typów (kropki od najstarszego z pokazanych)
+          var streakBox = document.getElementById("admin-pick-streak");
+          if(streakBox){
+            var settledPicks = picks.filter(function(p){ return apStatus(p) !== "pend"; })
+              .sort(function(a, b){
+                if(a.date !== b.date) return a.date < b.date ? -1 : 1;
+                return apTimeKey(a) - apTimeKey(b);
+              });
+            if(settledPicks.length){
+              var last = settledPicks[settledPicks.length - 1];
+              var streak = 0;
+              for(var si = settledPicks.length - 1; si >= 0; si--){
+                if(settledPicks[si].result === last.result) streak++; else break;
+              }
+              var dots = settledPicks.slice(-12).map(function(p){
+                var st = apStatus(p);
+                return '<span class="dot'+(st === "miss" ? " miss" : "")+'" title="'+
+                  apEsc(p.home + " – " + p.away + ": " + AP_LABELS[st].toLowerCase())+'"></span>';
+              }).join("");
+              streakBox.innerHTML = '<span>Ostatnie rozliczone:</span><span class="dots">'+dots+'</span>'+
+                '<span>Seria: <b>'+streak+' '+(last.result === "hit"
+                  ? (streak === 1 ? "trafiony" : "trafionych") + " z rzędu"
+                  : (streak === 1 ? "nietrafiony" : "nietrafionych") + " z rzędu")+'</b></span>';
+            }
+          }
+          var apTabs = adminBox.querySelectorAll(".ap-tab");
+          apTabs.forEach(function(btn){
+            btn.addEventListener("click", function(){
+              apState.status = btn.getAttribute("data-status");
+              apTabs.forEach(function(b){
+                b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+              });
+              apRender();
+            });
+          });
+          var apSearch = document.getElementById("admin-pick-search");
+          if(apSearch){
+            apSearch.addEventListener("input", function(){
+              apState.query = apSearch.value;
+              apRender();
+            });
+          }
+          apRender();
         }
       })();
 
