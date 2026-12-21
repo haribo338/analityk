@@ -1369,10 +1369,10 @@
         <div class="brand-name">Analityk<span class="brand-dot">.</span></div>
         <p class="brand-by">by haribo</p>
       </div>
-      <div class="wrow"><span>Bezpieczny</span><b>2,71</b></div>
-      <div class="wrow"><span>Valuebet</span><b>6,87</b></div>
-      <div class="wrow"><span>Ryzykowny</span><b>12,90</b></div>
-      <div class="wfoot">Skuteczność zdarzeń <b>59%</b> · 10/17</div>
+      <div class="wrow" id="widget-row-0"><span id="widget-name-0">Bezpieczny</span><b id="widget-odds-0">2,71</b></div>
+      <div class="wrow" id="widget-row-1"><span id="widget-name-1">Valuebet</span><b id="widget-odds-1">6,87</b></div>
+      <div class="wrow" id="widget-row-2"><span id="widget-name-2">Ryzykowny</span><b id="widget-odds-2">12,90</b></div>
+      <div class="wfoot" id="widget-foot">Skuteczność zdarzeń <b>59%</b> · 10/17</div>
       <div class="wlock">Zaloguj się w aplikacji, aby zobaczyć kupony.</div>
     </section>
 
@@ -1519,9 +1519,9 @@
       </div>
 
       <div class="days" id="day-picker" role="group" aria-label="Wybór dnia">
-        <button class="daybtn" type="button" data-day="21" aria-pressed="true">Dziś<small>PN 21.12</small></button>
-        <button class="daybtn" type="button" data-day="22" aria-pressed="false">Jutro<small>WT 22.12</small></button>
-        <button class="daybtn" type="button" data-day="23" aria-pressed="false">Pojutrze<small>ŚR 23.12</small></button>
+        <button class="daybtn" type="button" data-day="0" aria-pressed="true">Dziś<small>PN 21.12</small></button>
+        <button class="daybtn" type="button" data-day="1" aria-pressed="false">Jutro<small>WT 22.12</small></button>
+        <button class="daybtn" type="button" data-day="2" aria-pressed="false">Pojutrze<small>ŚR 23.12</small></button>
       </div>
       </div>
 
@@ -1700,7 +1700,7 @@
       <details class="catalog" open>
         <summary><span class="cat-title">Główne typy — skuteczność per liga</span><span class="cat-hint">typy meczów · piłka + NBA</span></summary>
         <div class="cat-body">
-        <p class="cat-note">Liczy <b>główny typ każdego meczu</b> ze wszystkich dni na stronie oraz z archiwum 20.12 (piłka 21/25; NBA noc 20/21: Brooklyn ML trafione 105:102, Houston −7,5 i Memphis ML nietrafione, pozostałe mecze nocy bez wyniku) — piłka i NBA — jeden mecz to jeden typ, a wynik trafiony/nietrafiony dopisuje się do meczu po jego zakończeniu, więc ta sekcja aktualizuje się sama wraz z danymi meczów. To co innego niż zdarzenia kuponów poniżej: kupon może nie zawierać żadnego meczu z danej ligi, a główne typy tej ligi i tak tu rosną. <span id="main-pick-total"></span></p>
+        <p class="cat-note">Liczy <b>główny typ każdego meczu</b> — piłka i NBA, jeden mecz to jeden typ. Zakończony mecz znika z Analizy, a jego wynik przechodzi tu na stałe do historii statystyk (piłka 20.12: 21/25; NBA noc 20/21: Brooklyn ML trafione 105:102, Houston −7,5 i Memphis ML nietrafione, pozostałe mecze nocy jeszcze bez wyniku), więc bilans per liga nie znika razem z meczem ani ze starym dniem. To co innego niż zdarzenia kuponów poniżej: kupon może nie zawierać żadnego meczu z danej ligi, a główne typy tej ligi i tak tu rosną. <span id="main-pick-total"></span></p>
         <div id="main-pick-breakdown"></div>
         </div>
       </details>
@@ -1934,12 +1934,17 @@
         }).join("");
         var card = document.createElement("article");
         card.className = "coupon " + c.cls;
+        // kupon rozliczony (np. noc NBA, która jeszcze trwa) nie ma szansy —
+        // zamiast niej pokazuje status, np. „Padł”
+        var hasChance = isFinite(parseNum(c.chance));
         var cEdge = parseNum(c.chance) - 100 / c.odds;
-        var cPill = '<span class="vpill '+(cEdge >= 0.4 ? "value" : "novalue")+'">'+(cEdge >= 0.4 ? "Value" : "Słaby kurs")+'</span>';
+        var cPill = hasChance
+          ? '<span class="vpill '+(cEdge >= 0.4 ? "value" : "novalue")+'">'+(cEdge >= 0.4 ? "Value" : "Słaby kurs")+'</span>'
+          : (c.statusTxt ? '<span class="vpill novalue">'+c.statusTxt+'</span>' : '');
         card.innerHTML =
           '<div class="top"><div class="name">'+c.name+'</div>'+cPill+'</div>'+
           '<div class="oddsrow"><div class="odds">'+fmt(c.odds)+'</div>'+
-            '<div class="chance">szansa <b>'+c.chance+'</b><br>'+c.legs.length+' zdarzenia</div></div>'+
+            '<div class="chance">'+(hasChance ? 'szansa <b>'+c.chance+'</b>' : '<b>'+(c.statusTxt || "Rozliczony")+'</b>')+'<br>'+c.legs.length+' zdarzenia</div></div>'+
           (c.tag ? '<p class="coupon-tag">'+c.tag+'</p>' : '')+
           trackHTML(c)+
           '<button class="copybtn" type="button" data-copy="'+i+'">Kopiuj kupon</button>'+
@@ -1971,7 +1976,8 @@
         var btn = e.target.closest("[data-copy]");
         if(!btn) return;
         var c = currentCoupons[+btn.getAttribute("data-copy")];
-        var text = "Kupon " + c.name.toLowerCase() + " — kurs " + fmt(c.odds) + " (szansa " + c.chance + ")\n" +
+        var text = "Kupon " + c.name.toLowerCase() + " — kurs " + fmt(c.odds) +
+          (isFinite(parseNum(c.chance)) ? " (szansa " + c.chance + ")" : (c.statusTxt ? " (" + c.statusTxt.toLowerCase() + ")" : "")) + "\n" +
           c.legs.map(function(l){ return "• " + l.what + " (" + l.when + ") @ " + l.odds; }).join("\n") +
           "\nKursy orientacyjne, sprawdzić przed grą.";
         function done(){ btn.textContent = "Skopiowano ✓"; setTimeout(function(){ btn.textContent = "Kopiuj kupon"; }, 1800); }
@@ -2040,7 +2046,9 @@
         kellyCalc();
       });
       function renderKellyPresets(list){
-        document.getElementById("k-presets").innerHTML = list.map(function(c){
+        document.getElementById("k-presets").innerHTML = list.filter(function(c){
+          return isFinite(parseNum(c.chance));
+        }).map(function(c){
           return '<button type="button" data-kpreset="'+c.odds+'|'+parseNum(c.chance)+'">'+
             c.name+' '+fmt(c.odds)+' · '+c.chance.replace("ok. ","")+'</button>';
         }).join("");
@@ -2058,10 +2066,13 @@
       ];
 
       // p: [gol, celny, kartka, faul, sfaulowany, rożne, kartki, obrony GK]
-      // result: wynik głównego typu meczu do rozliczania kuponów ze Strefy
-      // kuponów — null = jeszcze nieznany, "hit" = typ wszedł, "miss" = typ
-      // nie wszedł. Godzinne aktualizacje uzupełniają to pole po meczach
-      // (piłka i NBA, wszystkie dni); kupony graczy rozliczają się z niego same.
+      // result: wynik głównego typu meczu — null = jeszcze nieznany,
+      // "hit" = typ wszedł, "miss" = typ nie wszedł. Godzinne aktualizacje
+      // uzupełniają to pole po meczach (piłka i NBA, wszystkie dni).
+      // Mecz z result hit/miss automatycznie znika z Analizy, a wynik
+      // przechodzi do Statystyki i rozlicza kupony ze Strefy kuponów.
+      // Przy usuwaniu dnia z danych rozliczone typy dopisać do
+      // STATS_HISTORY (historia statystyk), żeby bilans nie zniknął.
       var MATCHES = [
         // ---------- Premier League ----------
         {result:"hit",lg:"pl",t:"15:00",home:"Brighton",away:"Ipswich",score:"2:0",tip:"Brighton wygra",odds:"1,35",prob:72,probTxt:"72%",
@@ -2598,10 +2609,23 @@
         '</details>';
       }
 
+      // Mecz zakończony (główny typ rozliczony: result "hit"/"miss")
+      // automatycznie znika z listy Analizy. Wynik zostaje w Statystyce
+      // (STATS_HISTORY + dane dnia) i rozlicza kupony ze Strefy kuponów.
+      function isFinishedMatch(m){ return m.result === "hit" || m.result === "miss"; }
+      // Pula meczów bieżącego dnia (też zakończonych) — darmowa para na 12h
+      // losuje się z całej puli, więc nie zmienia się, gdy mecze znikają
+      // z listy po zakończeniu.
+      var currentMatchPool = [];
       function renderMatches(leagues, matches){
+        currentMatchPool = matches.map(function(m){
+          return m.home + " – " + m.away + "|" + m.t;
+        });
+        var visible = matches.filter(function(m){ return !isFinishedMatch(m); });
         leaguesEl.innerHTML = "";
         leagues.forEach(function(lg){
-          var list = matches.filter(function(m){ return m.lg === lg.id; });
+          var list = visible.filter(function(m){ return m.lg === lg.id; });
+          if(!list.length) return;
           var sec = document.createElement("section");
           sec.className = "league-sec";
           sec.setAttribute("data-league", lg.id);
@@ -2612,9 +2636,12 @@
         chipsEl.innerHTML = "";
         activeLeague = "all";
         searchEl.value = "";
-        var chipDefs = [{id:"all",name:"Wszystkie",n:matches.length}].concat(leagues.map(function(lg){
-          return {id:lg.id,name:lg.name,n:matches.filter(function(m){return m.lg===lg.id;}).length};
-        }));
+        var chipDefs = [{id:"all",name:"Wszystkie",n:visible.length}].concat(
+          leagues.filter(function(lg){
+            return visible.some(function(m){ return m.lg === lg.id; });
+          }).map(function(lg){
+            return {id:lg.id,name:lg.name,n:visible.filter(function(m){return m.lg===lg.id;}).length};
+          }));
         chipDefs.forEach(function(c){
           var b = document.createElement("button");
           b.type = "button"; b.className = "chip";
@@ -3031,7 +3058,13 @@
     </script>
     <script>
       // ---------- wybór dnia: dziś / jutro / pojutrze ----------
-      // Dane 21.12 i 22.12: workspace/betowanie/analizy i kupony (analityk + weryfikator).
+      // Klucze DAYS/NBA_DAYS to pełne daty ISO. Piłka: dzień kalendarzowy;
+      // NBA: data wieczoru w Polsce (mecze po północy należą do tej nocy).
+      // Kalendarz sam przesuwa się o 00:00 czasu polskiego — dzień z datą
+      // wcześniejszą niż dziś nie pokazuje się w Analizie ani Kuponach,
+      // nawet zanim godzinna aktualizacja podmieni dane. Noc NBA zostaje
+      // w kalendarzu, dopóki wszystkie jej mecze się nie zakończą.
+      // Dane: workspace/betowanie/analizy i kupony (analityk + weryfikator).
       var COUPONS_21 = COUPONS;
       var COUPONS_22 = [
         {
@@ -3079,7 +3112,7 @@
 
       function el(id){ return document.getElementById(id); }
       var DAYS = {
-        "21": {
+        "2026-12-21": {
           date: el("day-date").textContent, title: el("day-title").textContent,
           sub: el("day-sub").textContent, summary: el("day-details-summary").textContent,
           details: el("day-details-body").innerHTML,
@@ -3090,18 +3123,18 @@
           alarm: ALARM, coupons: COUPONS_21, leagues: LEAGUES_21, matches: MATCHES_21,
           reserve: el("reserve-list").innerHTML
         },
-        "22": {
+        "2026-12-22": {
           date: "Wtorek · 22 grudnia 2026", title: "Mecze na jutro",
           sub: "1 mecz · finał Supercoppa Italiana Inter–Lazio, 21:00",
           summary: "O jutrzejszej analizie",
-          details: "<p>Jutro gra tylko 1 mecz w zakresie: finał Supercoppa Italiana Inter–Lazio o 21:00 na San Siro. Premier League, La Liga, Serie A (liga) i Ligue 1 nie grają. Typy dotyczą 90 minut — przy remisie dogrywka i karne. Wszystkie zdarzenia kuponów pochodzą z tego jednego meczu, więc są ze sobą powiązane (korelacja).</p>"+
+          details: "<p>22.12 gra tylko 1 mecz w zakresie: finał Supercoppa Italiana Inter–Lazio o 21:00 na San Siro. Premier League, La Liga, Serie A (liga) i Ligue 1 nie grają. Typy dotyczą 90 minut — przy remisie dogrywka i karne. Wszystkie zdarzenia kuponów pochodzą z tego jednego meczu, więc są ze sobą powiązane (korelacja).</p>"+
             '<div class="stats"><span><b>1</b> mecz</span><span>Supercoppa, finał</span><span>Inter – Lazio <b>21:00</b></span></div>'+
             '<p class="updated"><b>Aktualizacja 21.12 ok. 00:40, kursy orientacyjne.</b> Skład kuponów bez zmian. Over 2,5 @1,56–1,57 to Słaby kurs, marginalne value dopiero od 1,60; kursy maks.: Inter 1,78, remis 4,21, Lazio 4,67. Sędzia prawdopodobnie Guida (niepotwierdzony), mgła i 3,6°C. Dele-Bashiru wątpliwy, Çalhanoğlu możliwa ławka, Zieliński ból stopy. Sprawdź typy jeszcze raz ok. godzinę przed meczem.</p>',
           kuponyTitle: "Kupony na jutro",
           kuponySub: "22.12.2026 · kursy orientacyjne po aktualizacji 21.12 ok. 00:40 — sprawdź u bukmachera przed grą. Wszystkie zdarzenia z jednego meczu (korelacja).",
           analizaSub: "Wtorek 22.12.2026 · rozwiń mecz, żeby zobaczyć zawodnicze, rożne, kartki i kontuzje.",
           liveHint: "1 mecz · oczekujący",
-          liveNote: "Wszystkie zdarzenia z jutrzejszych kuponów są <b>oczekujące</b> (finał Inter–Lazio jutro o 21:00). Po starcie meczu tu pojawi się wynik na żywo, a po rozliczeniu kuponu — wynik końcowy.",
+          liveNote: "Wszystkie zdarzenia z kuponów tego dnia są <b>oczekujące</b> (finał Inter–Lazio o 21:00). Po starcie meczu tu pojawi się wynik na żywo, a po rozliczeniu kuponu — wynik końcowy.",
           liveRows: '<div class="liverow"><time>21:00</time><span>Inter – Lazio (finał Supercoppa)</span><span class="st">Oczekuje</span></div>',
           alarmNote: "Sprawdzenie składów przed finałem Inter–Lazio (stan 21.12 ok. 00:40). Po oficjalnych jedenastkach typ może się zmienić — zwłaszcza Dele-Bashiru (wątpliwy), Çalhanoğlu (możliwa ławka) i Zieliński (ból stopy) oraz czy Lautaro, Thuram i Bastoni grają od startu (Diouf fit, Marušić wyleczony). Sędzia prawdopodobnie Guida (niepotwierdzony). Zmiana typu pojawi się przy meczu poniżej i w Analizie.",
           alarm: [
@@ -3112,11 +3145,11 @@
             "<li>Inter 1X @ok. 1,20 (77%) — Słaby kurs, tylko jako wypełniacz kuponu.</li>"+
             "<li>Over 2,5 @1,56–1,57 to Słaby kurs — marginalne value dopiero przy kursie co najmniej 1,60.</li>"
         },
-        "23": {
+        "2026-12-23": {
           date: "Środa · 23 grudnia 2026", title: "Mecze pojutrze",
           sub: "Brak meczów piłki w zakresie",
           summary: "O analizie na pojutrze",
-          details: "<p>Pojutrze (23.12) <b>nie ma meczów piłki w zakresie</b> — Premier League, La Liga, Ligue 1, Serie A i najważniejsze puchary nie grają (Ligue 1 ma przerwę zimową do 2–3.01.2027, Coupe de France gra 1/16 finału 9–10.01.2027, półfinały Carabao od 11.01.2027, Copa del Rey 5–7.01.2027, Coppa Italia 12–13.01.2027). Dlatego ten dzień jest pusty i nie ma kuponów piłki. NBA gra normalnie — noc 23/24.12 znajdziesz po przełączeniu na NBA.</p>"+
+          details: "<p>23.12 <b>nie ma meczów piłki w zakresie</b> — Premier League, La Liga, Ligue 1, Serie A i najważniejsze puchary nie grają (Ligue 1 ma przerwę zimową do 2–3.01.2027, Coupe de France gra 1/16 finału 9–10.01.2027, półfinały Carabao od 11.01.2027, Copa del Rey 5–7.01.2027, Coppa Italia 12–13.01.2027). Dlatego ten dzień jest pusty i nie ma kuponów piłki. NBA gra normalnie — noc 23/24.12 znajdziesz po przełączeniu na NBA.</p>"+
             '<div class="stats"><span><b>0</b> meczów piłki</span><span>brak kuponów piłki</span><span>NBA: noc <b>23/24.12</b></span></div>'+
             '<p class="updated"><b>Aktualizacja 21.12 ok. 00:40.</b> Brak meczów w zakresie potwierdzony w kalendarzach lig (Premier League, La Liga, Serie A, Ligue 1 i puchary: 0 meczów 23.12). Kolejne analizy piłki pojawią się, gdy ligi wrócą do gry.</p>',
           kuponyTitle: "Kupony pojutrze",
@@ -3128,6 +3161,7 @@
           alarmNote: "23.12 nie ma meczów piłki w zakresie, więc nie ma składów do sprawdzenia. Alarm składów wróci przy kolejnym dniu meczowym piłki; statusy NBA sprawdzamy przed nocą 23/24.12.",
           alarm: [],
           coupons: [], leagues: [], matches: [],
+          emptyText: "Brak meczów piłki w zakresie tego dnia — Premier League, La Liga, Ligue 1, Serie A i najważniejsze puchary nie grają 23.12. NBA gra normalnie (noc 23/24.12).",
           reserve: "<li>Brak typów rezerwowych — 23.12 nie ma meczów piłki w zakresie.</li>"
         }
       };
@@ -3579,9 +3613,54 @@
            {league:"NBA",market:"Wynik meczu",what:"Boston Celtics wygrają z Portland Trail Blazers",when:"01:30 · NBA",odds:"1,44",prob:"72%"}],
          risk:"<b>Noc 23/24.12 (aktualizacja 21.12 02:35):</b> NOWY ryzykowny WAS+DEN+BOS @11,77, łączna szansa ok. 10,5%, edge +2,0 pkt. Noga Denver warunkowa od Dončicia, Washington od statusu Davisa. Philadelphia wypadła z kuponu — Embiid OUT co najmniej tydzień. <b>Główne ryzyko:</b> Washington i Denver to typy przeciw faworytom rynku. Kursy orientacyjne."}
       ];
+      // Kupony nocy 20/21.12 — wszystkie padły, ale noc trwa do końca
+      // ostatniego meczu, więc kupony zostają widoczne ze statusem zdarzeń
+      // (status: "hit" | "miss" | brak = oczekujące). Po końcu nocy historia
+      // kuponów zostaje w Statystyce (HISTORY).
+      var NBA_COUPONS_20 = [
+        {cls:"safe",name:"Bezpieczny",odds:1.88,chance:"",statusTxt:"Padł",
+         legs:[
+           {league:"NBA",market:"Wynik meczu",what:"Houston Rockets wygrają z Toronto Raptors",when:"wynik 106:108 FT · NBA",odds:"1,36",prob:"padło",status:"miss"},
+           {league:"NBA",market:"Wynik meczu",what:"Boston Celtics wygrają z Detroit Pistons",when:"02:00 · NBA",odds:"1,38",prob:"oczekuje"}],
+         risk:"Nietrafiony — Houston @ Toronto 106:108 FT, więc noga Houston ML padła i cały kupon też. Noga Boston rozlicza się po końcu nocy."},
+        {cls:"value",name:"Valuebet",odds:2.59,chance:"",statusTxt:"Padł",
+         legs:[
+           {league:"NBA",market:"Wynik meczu",what:"Memphis Grizzlies wygrają z Phoenix Suns",when:"wynik 96:105 FT · NBA",odds:"1,58",prob:"padło",status:"miss"},
+           {league:"NBA",market:"Wynik meczu",what:"Indiana Pacers wygrają z Los Angeles Clippers",when:"04:00 · NBA",odds:"1,64",prob:"oczekuje"}],
+         risk:"Nietrafiony — Memphis–Phoenix 96:105 FT, noga Memphis ML padła. Noga Indiana rozlicza się po końcu nocy."},
+        {cls:"risky",name:"Ryzykowny",odds:6.66,chance:"",statusTxt:"Padł",
+         legs:[
+           {league:"NBA",market:"Wynik meczu",what:"Oklahoma City Thunder wygrają z Atlanta Hawks",when:"01:00 · NBA",odds:"1,77",prob:"oczekuje"},
+           {league:"NBA",market:"Handicap",what:"Houston Rockets −7,5 z Toronto Raptors",when:"wynik 106:108 FT · NBA",odds:"1,93",prob:"padło",status:"miss"},
+           {league:"NBA",market:"Handicap",what:"San Antonio Spurs −10,5 z New Orleans Pelicans",when:"01:00 · NBA",odds:"1,95",prob:"oczekuje"}],
+         risk:"Nietrafiony — Houston −7,5 padło przy Houston @ Toronto 106:108 FT. Nogi Oklahoma City i San Antonio −10,5 rozliczają się po końcu nocy."}
+      ];
       function nbaDay(o){ o.leagues = [{id:"nba",name:"NBA",sub:o.leagueSub}]; return o; }
       var NBA_DAYS = {
-        "21": nbaDay({
+        "2026-12-20": nbaDay({
+          date:"Niedziela · 20 grudnia 2026", title:"NBA — noc 20/21.12",
+          sub:"10 meczów · noc 20/21.12, od 21:10 do 04:00",
+          summary:"O analizie tej nocy NBA",
+          details:"<p>Noc z niedzieli na poniedziałek — mecze po północy (godziny czasu polskiego 21.12) należą do tej nocy. Zakończone mecze znikają z listy, a ich wyniki przechodzą do Statystyki; noc zostaje w kalendarzu, dopóki nie zakończą się wszystkie mecze.</p>"+
+            '<div class="stats"><span><b>10</b> meczów</span><span>start <b>21:10</b></span><span>ostatni <b>04:00</b></span></div>'+
+            '<p class="updated"><b>Rozliczenie części nocy:</b> Brooklyn wygrał z Washingtonem 105:102 (typ trafiony), Houston przegrało w Toronto 106:108 (Houston −7,5 nietrafione), Memphis przegrało z Phoenix 96:105 (typ nietrafiony). Wszystkie 3 kupony tej nocy padły. Pozostałe mecze nocy jeszcze bez wyniku.</p>',
+          kuponyTitle:"Kupony NBA — noc 20/21.12",
+          kuponySub:"Noc 20/21.12.2026 · wszystkie 3 kupony tej nocy padły; pozostałe zdarzenia rozliczają się po końcu nocy.",
+          analizaSub:"Noc 20/21.12.2026 · rozwiń mecz, żeby zobaczyć kontuzje, składy, punkty, zbiórki, asysty oraz double-double i triple-double. Zakończone mecze znikają z listy.",
+          leagueSub:"noc 20/21.12 · godziny czasu polskiego; mecze po północy należą do tej nocy",
+          liveHint:"3 mecze rozliczone · reszta nocy w grze",
+          liveNote:"Kupony tej nocy już padły: bezpieczny 1,88 (Houston @ Toronto 106:108 FT), valuebet 2,59 (Memphis–Phoenix 96:105 FT), ryzykowny 6,66 (Houston −7,5). Pozostałe zdarzenia (Boston, Indiana, Oklahoma City, San Antonio) rozliczają się po końcu nocy.",
+          liveRows:'<div class="liverow"><time>01:00</time><span>Atlanta – Oklahoma City</span><span class="st">Oczekuje wyniku</span></div>'+
+            '<div class="liverow"><time>01:00</time><span>New Orleans – San Antonio</span><span class="st">Oczekuje wyniku</span></div>'+
+            '<div class="liverow"><time>02:00</time><span>Boston – Detroit</span><span class="st">Oczekuje wyniku</span></div>'+
+            '<div class="liverow"><time>04:00</time><span>LA Clippers – Indiana</span><span class="st">Oczekuje wyniku</span></div>',
+          alarmHint:"raport kontuzji · przed meczami",
+          alarmNote:"Statusy przed meczami tej nocy były sprawdzane przed startem nocy. Zakończone mecze znikają z Analizy, a wyniki przechodzą do Statystyki.",
+          alarm:[],
+          coupons:NBA_COUPONS_20, matches:NBA_MATCHES_20,
+          reserve:"<li>Brak typów rezerwowych dla tej nocy — kupony tej nocy są rozliczone.</li>"
+        }),
+        "2026-12-21": nbaDay({
           date:"Poniedziałek · 21 grudnia 2026", title:"NBA na dziś",
           sub:"10 meczów · noc 21/22.12, od 01:00 do 04:30",
           summary:"O dzisiejszej analizie NBA",
@@ -3611,7 +3690,7 @@
             "<li>LaMelo Ball pkt over 18,5 (ok. 56%, linia szacunkowa) — większa rola bez Edwardsa.</li>"+
             "<li>Jokić triple-double ok. 24% i Dončić triple-double ok. 16% (Dončić gra).</li>"
         }),
-        "22": nbaDay({
+        "2026-12-22": nbaDay({
           date:"Wtorek · 22 grudnia 2026", title:"NBA na jutro",
           sub:"3 mecze · noc 22/23.12, od 01:00 do 04:30",
           summary:"O jutrzejszej analizie NBA",
@@ -3640,7 +3719,7 @@
             "<li>Anthony Davis double-double ok. 60% — dostępny już 20.12, status na 22.12 potwierdzić w raporcie.</li>"+
             "<li>Oklahoma City po kursie 1,41 to pass — value dopiero od ok. 1,70.</li>"
         }),
-        "23": nbaDay({
+        "2026-12-23": nbaDay({
           date:"Środa · 23 grudnia 2026", title:"NBA pojutrze",
           sub:"15 meczów · noc 23/24.12, od 01:00 do 04:30",
           summary:"O analizie NBA na pojutrze",
@@ -3652,7 +3731,7 @@
           analizaSub:"Noc 23/24.12.2026 · rozwiń mecz, żeby zobaczyć kontuzje, kluczowe propy pkt/zb/as oraz double-double i triple-double.",
           leagueSub:"15 meczów · noc 23/24.12 · godziny czasu polskiego 24.12",
           liveHint:"15 meczów · oczekujące",
-          liveNote:"Wszystkie zdarzenia z kuponów NBA na pojutrze są <b>oczekujące</b> (mecze w nocy 23/24.12, godziny czasu polskiego 24.12). Po starcie meczów tu pojawią się wyniki na żywo, a po rozliczeniu kuponu — wynik końcowy.",
+          liveNote:"Wszystkie zdarzenia z kuponów tej nocy NBA są <b>oczekujące</b> (mecze w nocy 23/24.12, godziny czasu polskiego 24.12). Po starcie meczów tu pojawią się wyniki na żywo, a po rozliczeniu kuponu — wynik końcowy.",
           liveRows:'<div class="liverow"><time>01:00</time><span>Washington – Cleveland</span><span class="st">Oczekuje</span></div>'+
             '<div class="liverow"><time>01:30</time><span>Brooklyn – San Antonio</span><span class="st">Oczekuje</span></div>'+
             '<div class="liverow"><time>01:30</time><span>New York – Utah</span><span class="st">Oczekuje</span></div>'+
@@ -3679,34 +3758,84 @@
         })
       };
 
+      // ---------- historia statystyk: rozliczone główne typy ----------
+      // Trwała historia wyników głównych typów. Zakończony mecz znika
+      // z Analizy, a stary dzień o 00:00 z kalendarza — wynik zostaje tu
+      // i dalej liczy się w Statystyce oraz rozlicza kupony ze Strefy
+      // kuponów, także po usunięciu meczu/dnia z danych strony.
+      // Godzinna aktualizacja: po zakończeniu meczu ustaw result
+      // "hit"/"miss" przy meczu, a przy usuwaniu dnia dopisz rozliczone
+      // typy tutaj (date = dzień meczu, dla NBA data wieczoru w Polsce).
+      var STATS_HISTORY = [
+        {date:"2026-12-20",sport:"pilka",lg:"pl",home:"Brighton",away:"Ipswich",tip:"Brighton wygra",result:"hit"},
+        {date:"2026-12-20",sport:"pilka",lg:"pl",home:"Nottm Forest",away:"Everton",tip:"Under 3,5 gola",result:"hit"},
+        {date:"2026-12-20",sport:"pilka",lg:"pl",home:"Sunderland",away:"Crystal Palace",tip:"BTTS tak",result:"hit"},
+        {date:"2026-12-20",sport:"pilka",lg:"pl",home:"Arsenal",away:"Man United",tip:"Arsenal wygra",result:"hit"},
+        {date:"2026-12-20",sport:"pilka",lg:"ll",home:"Rayo Vallecano",away:"Málaga",tip:"Rayo wygra",result:"hit"},
+        {date:"2026-12-20",sport:"pilka",lg:"ll",home:"Celta Vigo",away:"Atlético Madryt",tip:"Atlético DNB (remis = zwrot)",result:"hit"},
+        {date:"2026-12-20",sport:"pilka",lg:"ll",home:"Alavés",away:"Elche",tip:"Alavés wygra",result:"hit"},
+        {date:"2026-12-20",sport:"pilka",lg:"ll",home:"Getafe",away:"Levante",tip:"Under 2,5 gola",result:"hit"},
+        {date:"2026-12-20",sport:"pilka",lg:"ll",home:"Deportivo",away:"Real Madryt",tip:"Real handicap −1,5",result:"hit"},
+        {date:"2026-12-20",sport:"pilka",lg:"sa",home:"Fiorentina",away:"Bologna",tip:"BTTS tak",result:"hit"},
+        {date:"2026-12-20",sport:"pilka",lg:"sa",home:"Torino",away:"Cagliari",tip:"Over 1,5 gola",result:"miss"},
+        {date:"2026-12-20",sport:"pilka",lg:"sa",home:"Venezia",away:"Monza",tip:"BTTS tak",result:"hit"},
+        {date:"2026-12-20",sport:"pilka",lg:"sa",home:"Genoa",away:"Udinese",tip:"Under 3,5 gola",result:"hit"},
+        {date:"2026-12-20",sport:"pilka",lg:"sa",home:"Atalanta",away:"Napoli",tip:"BTTS tak",result:"hit"},
+        {date:"2026-12-20",sport:"pilka",lg:"cdf",home:"Castanet (N2)",away:"Marseille (L1)",tip:"Over 2,5 gola",result:"hit"},
+        {date:"2026-12-20",sport:"pilka",lg:"cdf",home:"Sablé (N2)",away:"Rennes (L1)",tip:"Rennes wygra + over 1,5",result:"hit"},
+        {date:"2026-12-20",sport:"pilka",lg:"cdf",home:"Lyon (L1)",away:"Nancy (L2)",tip:"Over 1,5 gola",result:"hit"},
+        {date:"2026-12-20",sport:"pilka",lg:"cdf",home:"Valenciennes (L3)",away:"Lille (L1)",tip:"BTTS tak (value)",result:"hit"},
+        {date:"2026-12-20",sport:"pilka",lg:"cdf",home:"Paris FC (L1)",away:"Sochaux (L2)",tip:"Under 3,5 gola",result:"miss"},
+        {date:"2026-12-20",sport:"pilka",lg:"cdf",home:"Riviera (N2)",away:"Monaco (L1)",tip:"Monaco handicap −3,5",result:"hit"},
+        {date:"2026-12-20",sport:"pilka",lg:"cdf",home:"Fleury (L3)",away:"Concarneau (L3)",tip:"Over 1,5 gola",result:"hit"},
+        {date:"2026-12-20",sport:"pilka",lg:"cdf",home:"Endoume (R1)",away:"Bourg-en-Bresse (L3)",tip:"Bourg-en-Bresse wygra",result:"miss"},
+        {date:"2026-12-20",sport:"pilka",lg:"cdf",home:"Bressuire (R1)",away:"Anglet (N2)",tip:"Over 1,5 gola",result:"hit"},
+        {date:"2026-12-20",sport:"pilka",lg:"cdf",home:"Saint-Omer (R1)",away:"Besançon (N2)",tip:"Over 1,5 gola",result:"hit"},
+        {date:"2026-12-20",sport:"pilka",lg:"cdf",home:"Reipertswiller (R1)",away:"Lens (L1)",tip:"Over 2,5 gola",result:"miss"},
+        {date:"2026-12-20",sport:"nba",lg:"nba",home:"Brooklyn Nets",away:"Washington Wizards",tip:"Brooklyn Nets wygrają",result:"hit"},
+        {date:"2026-12-20",sport:"nba",lg:"nba",home:"Toronto Raptors",away:"Houston Rockets",tip:"Houston Rockets −7,5",result:"miss"},
+        {date:"2026-12-20",sport:"nba",lg:"nba",home:"Memphis Grizzlies",away:"Phoenix Suns",tip:"Memphis Grizzlies wygrają",result:"miss"}
+      ];
+
       // ---------- Statystyka: główne typy per liga ----------
-      // Liczy główny typ każdego meczu (pole result: "hit"/"miss"/null)
-      // ze wszystkich dni piłki (DAYS) i NBA (NBA_DAYS), więc sekcja
-      // aktualizuje się sama, gdy godzinna aktualizacja dopisze wynik
-      // meczu albo doda nowy dzień/ligę. Osobno od zdarzeń kuponów:
-      // liga bez zdarzenia w kuponie (np. La Liga 20.12) i tak tu rośnie.
+      // Liczy główny typ każdego meczu z historii statystyk
+      // (STATS_HISTORY — rozliczone typy zostają na stałe) oraz z bieżących
+      // dni piłki (DAYS) i NBA (NBA_DAYS), bez podwójnego liczenia meczu,
+      // który jest i w historii, i jeszcze w danych dnia. Osobno od
+      // zdarzeń kuponów: liga bez zdarzenia w kuponie (np. La Liga 20.12)
+      // i tak tu rośnie.
       (function renderMainPickBreakdown(){
         var box = document.getElementById("main-pick-breakdown");
         if(!box) return;
         var FALLBACK_NAMES = {pl:"Premier League", ll:"La Liga", sa:"Serie A",
           l1:"Ligue 1", cdf:"Coupe de France", sc:"Supercoppa Italiana", nba:"NBA"};
         var ORDER = ["pl","ll","sa","l1","cdf","sc","nba"];
-        var names = {}, groups = {}, seen = [];
-        function addDay(day){
+        var names = {}, groups = {}, seen = [], counted = {};
+        function addPick(sport, iso, lg, home, away, result){
+          var key = sport + "|" + iso + "|" + home + "|" + away;
+          if(counted[key]) return;
+          counted[key] = true;
+          var id = lg || "inne";
+          if(!groups[id]){ groups[id] = {hit:0, miss:0, pend:0}; seen.push(id); }
+          if(result === "hit") groups[id].hit++;
+          else if(result === "miss") groups[id].miss++;
+          else groups[id].pend++;
+        }
+        function addDay(sport, iso, day){
           (day.leagues || []).forEach(function(l){ if(l && l.id) names[l.id] = l.name; });
           (day.matches || []).forEach(function(m){
-            var id = m.lg || "inne";
-            if(!groups[id]){ groups[id] = {hit:0, miss:0, pend:0}; seen.push(id); }
-            if(m.result === "hit") groups[id].hit++;
-            else if(m.result === "miss") groups[id].miss++;
-            else groups[id].pend++;
+            addPick(sport, iso, m.lg, m.home, m.away, m.result);
           });
         }
-        // archiwum 20.12: mecze poza oknem dnia, ale typy główne liczą się dalej
-        addDay({leagues: LEAGUES, matches: MATCHES});
-        addDay({leagues: [{id:"nba", name:"NBA"}], matches: NBA_MATCHES_20});
-        Object.keys(DAYS).forEach(function(k){ addDay(DAYS[k]); });
-        Object.keys(NBA_DAYS).forEach(function(k){ addDay(NBA_DAYS[k]); });
+        STATS_HISTORY.forEach(function(h){
+          addPick(h.sport, h.date, h.lg, h.home, h.away, h.result);
+        });
+        // archiwum 20.12: pełne dane meczów poza oknem dnia; rozliczone typy
+        // są już w STATS_HISTORY, tu dokładają się tylko oczekujące
+        addDay("pilka", "2026-12-20", {leagues: LEAGUES, matches: MATCHES});
+        addDay("nba", "2026-12-20", {leagues: [{id:"nba", name:"NBA"}], matches: NBA_MATCHES_20});
+        Object.keys(DAYS).forEach(function(k){ addDay("pilka", k, DAYS[k]); });
+        Object.keys(NBA_DAYS).forEach(function(k){ addDay("nba", k, NBA_DAYS[k]); });
         var ids = ORDER.filter(function(id){ return groups[id]; })
           .concat(seen.filter(function(id){ return ORDER.indexOf(id) === -1; }));
         var tHit = 0, tMiss = 0, tPend = 0;
@@ -3731,37 +3860,226 @@
         }
       })();
 
-      var currentDay = "21";
+      // ---------- kalendarz: nowy dzień o 00:00, noc NBA do końca meczów ----------
+      // Zakładki dnia to sloty 0/1/2 (Dziś/Jutro/Pojutrze), a data slotu
+      // liczy się z bieżącej daty w Polsce — stary dzień znika sam o 00:00,
+      // nawet zanim godzinna aktualizacja podmieni dane. Dla NBA slot 0 to
+      // bieżąca noc: przed południem noc z poprzedniego wieczoru (mecze po
+      // północy należą do niej), która znika dopiero, gdy wszystkie jej
+      // mecze mają wynik; potem slot 0 to noc zaczynająca się dziś wieczorem.
+      function pad2d(n){ return (n < 10 ? "0" : "") + n; }
+      function warsawNowParts(){
+        try{
+          var fmt = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Europe/Warsaw", hourCycle: "h23",
+            year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit"
+          });
+          var parts = {};
+          fmt.formatToParts(new Date()).forEach(function(part){
+            if(part.type !== "literal") parts[part.type] = parseInt(part.value, 10);
+          });
+          if(parts.hour === 24) parts.hour = 0;
+          return parts;
+        }catch(e){
+          var d = new Date();
+          return {year: d.getFullYear(), month: d.getMonth() + 1,
+                  day: d.getDate(), hour: d.getHours()};
+        }
+      }
+      function warsawTodayISO(){
+        var p = warsawNowParts();
+        return p.year + "-" + pad2d(p.month) + "-" + pad2d(p.day);
+      }
+      function parseISO(iso){
+        var m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        return m ? {y: +m[1], m: +m[2], d: +m[3]} : null;
+      }
+      function addDaysISO(iso, n){
+        var p = parseISO(iso);
+        var d = new Date(Date.UTC(p.y, p.m - 1, p.d) + n * 86400000);
+        return d.getUTCFullYear() + "-" + pad2d(d.getUTCMonth() + 1) + "-" +
+          pad2d(d.getUTCDate());
+      }
+      function diffDaysISO(a, b){
+        var pa = parseISO(a), pb = parseISO(b);
+        return Math.round((Date.UTC(pa.y, pa.m - 1, pa.d) -
+          Date.UTC(pb.y, pb.m - 1, pb.d)) / 86400000);
+      }
+      var PL_WEEKDAYS = ["Niedziela","Poniedziałek","Wtorek","Środa","Czwartek","Piątek","Sobota"];
+      var PL_WEEKDAYS_SHORT = ["ND","PN","WT","ŚR","CZ","PT","SO"];
+      var PL_MONTHS_GEN = ["stycznia","lutego","marca","kwietnia","maja","czerwca",
+        "lipca","sierpnia","września","października","listopada","grudnia"];
+      function isoWeekday(iso){
+        var p = parseISO(iso);
+        return new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay();
+      }
+      function polishDateLabel(iso){
+        var p = parseISO(iso);
+        return PL_WEEKDAYS[isoWeekday(iso)] + " · " + p.d + " " +
+          PL_MONTHS_GEN[p.m - 1] + " " + p.y;
+      }
+      function shortDateLabel(iso){
+        var p = parseISO(iso);
+        return p.d + "." + pad2d(p.m);
+      }
+      // noc 20/21 albo 31.12/1.01 przy zmianie miesiąca
+      function nightLabel(iso){
+        var next = addDaysISO(iso, 1);
+        var p = parseISO(iso), q = parseISO(next);
+        return p.m === q.m ? p.d + "/" + q.d
+          : shortDateLabel(iso) + "/" + shortDateLabel(next);
+      }
+      function nightSettled(iso){
+        var d = NBA_DAYS[iso];
+        return !!(d && d.matches && d.matches.length &&
+          d.matches.every(function(m){ return isFinishedMatch(m); }));
+      }
+      function currentNightISO(){
+        var p = warsawNowParts();
+        var today = p.year + "-" + pad2d(p.month) + "-" + pad2d(p.day);
+        var night = p.hour < 12 ? addDaysISO(today, -1) : today;
+        // poprzednia noc znika, gdy wszystkie mecze się zakończyły
+        // (albo nie ma jej już w danych) — wtedy bieżąca jest dzisiejsza
+        while(night < today && (!NBA_DAYS[night] || nightSettled(night))){
+          night = addDaysISO(night, 1);
+        }
+        return night;
+      }
+      function slotISO(sport, slot){
+        return sport === "nba"
+          ? addDaysISO(currentNightISO(), slot)
+          : addDaysISO(warsawTodayISO(), slot);
+      }
+      function relDayLabel(rel){
+        return rel === 0 ? "Dziś" : rel === 1 ? "Jutro" :
+          rel === 2 ? "Pojutrze" : rel === -1 ? "Wczoraj" : "Za " + rel + " dni";
+      }
+      // dzień bez danych (np. pojutrze przed aktualizacją) — pusta karta dnia
+      function placeholderDay(sport, iso){
+        var isNba = sport === "nba";
+        var label = isNba ? "noc " + nightLabel(iso) : shortDateLabel(iso);
+        return {
+          date: polishDateLabel(iso),
+          sub: isNba ? "Noc " + nightLabel(iso) + " — analiza pojawi się po aktualizacji."
+                     : "Analiza na ten dzień pojawi się po aktualizacji.",
+          details: "<p>Analiza na " + label + " pojawi się po najbliższej aktualizacji strony.</p>",
+          kuponySub: (isNba ? "Noc " + nightLabel(iso) : shortDateLabel(iso)) +
+            " · kupony pojawią się razem z analizą po aktualizacji.",
+          analizaSub: (isNba ? "Noc " + nightLabel(iso) : polishDateLabel(iso)) +
+            " · analiza pojawi się po aktualizacji.",
+          liveHint: "brak danych",
+          liveNote: "Brak analizy na ten dzień — pojawi się po najbliższej aktualizacji strony.",
+          liveRows: '<div class="liverow"><time>—</time><span>Brak analizy na ten dzień</span><span class="st">Oczekuje aktualizacji</span></div>',
+          alarmHint: isNba ? "raport kontuzji · przed meczami" : "oficjalne XI · 1h przed meczem",
+          alarmNote: "Brak analizy na ten dzień — alarm pojawi się razem z meczami po aktualizacji.",
+          alarm: [], coupons: [], leagues: [], matches: [],
+          emptyText: "Analiza na ten dzień pojawi się po najbliższej aktualizacji strony.",
+          reserve: "<li>Brak typów rezerwowych — analiza na ten dzień pojawi się po aktualizacji.</li>"
+        };
+      }
+      function dayTitles(sport, iso, rel){
+        if(sport === "nba"){
+          if(rel < 0){
+            var nl = nightLabel(iso);
+            if(nl.indexOf(".") === -1) nl += "." + pad2d(parseISO(iso).m);
+            return {
+            title: "NBA — noc " + nl,
+            kuponyTitle: "Kupony NBA — noc " + nl,
+            summary: "O analizie tej nocy NBA"
+            };
+          }
+          return {
+            title: rel === 0 ? "NBA na dziś" : rel === 1 ? "NBA na jutro" : "NBA pojutrze",
+            kuponyTitle: rel === 0 ? "Kupony NBA na dziś" :
+              rel === 1 ? "Kupony NBA na jutro" : "Kupony NBA pojutrze",
+            summary: rel === 0 ? "O dzisiejszej analizie NBA" :
+              rel === 1 ? "O jutrzejszej analizie NBA" : "O analizie NBA na pojutrze"
+          };
+        }
+        return {
+          title: rel === 0 ? "Mecze na dziś" : rel === 1 ? "Mecze na jutro" : "Mecze pojutrze",
+          kuponyTitle: rel === 0 ? "Kupony na dziś" :
+            rel === 1 ? "Kupony na jutro" : "Kupony pojutrze",
+          summary: rel === 0 ? "O dzisiejszej analizie" :
+            rel === 1 ? "O jutrzejszej analizie" : "O analizie na pojutrze"
+        };
+      }
+      var currentDay = 0;
       var currentSport = "pilka";
-      function selectDay(day){
-        var d = (currentSport === "nba" ? NBA_DAYS : DAYS)[day];
-        if(!d) return;
-        currentDay = day;
+      function updateDayButtons(){
+        var today = warsawTodayISO();
         document.querySelectorAll(".daybtn").forEach(function(b){
-          b.setAttribute("aria-pressed", b.getAttribute("data-day") === day ? "true" : "false");
+          var slot = parseInt(b.getAttribute("data-day"), 10) || 0;
+          var iso = slotISO(currentSport, slot);
+          var rel = diffDaysISO(iso, today);
+          var main = (currentSport === "nba" && rel < 0)
+            ? "Noc " + nightLabel(iso) : relDayLabel(rel);
+          b.innerHTML = main + "<small>" + PL_WEEKDAYS_SHORT[isoWeekday(iso)] +
+            " " + shortDateLabel(iso) + "</small>";
+          b.setAttribute("aria-pressed", slot === currentDay ? "true" : "false");
         });
-        el("day-date").textContent = d.date;
-        el("day-title").textContent = d.title;
+      }
+      function selectDay(slot){
+        slot = parseInt(slot, 10) || 0;
+        currentDay = slot;
+        var iso = slotISO(currentSport, slot);
+        var d = (currentSport === "nba" ? NBA_DAYS : DAYS)[iso] ||
+          placeholderDay(currentSport, iso);
+        var titles = dayTitles(currentSport, iso, diffDaysISO(iso, warsawTodayISO()));
+        updateDayButtons();
+        el("day-date").textContent = d.date || polishDateLabel(iso);
+        el("day-title").textContent = titles.title;
         el("day-sub").textContent = d.sub;
-        el("day-details-summary").textContent = d.summary;
+        el("day-details-summary").textContent = titles.summary;
         el("day-details-body").innerHTML = d.details;
-        el("kupony-title").textContent = d.kuponyTitle;
+        el("kupony-title").textContent = titles.kuponyTitle;
         el("kupony-sub").textContent = d.kuponySub;
         el("analiza-sub").textContent = d.analizaSub;
         el("live-hint").textContent = d.liveHint;
         el("live-note").innerHTML = d.liveNote;
         el("live-rows").innerHTML = d.liveRows;
         el("alarm-note").innerHTML = d.alarmNote;
-        el("alarm-hint").textContent = d.alarmHint || "oficjalne XI · 1h przed meczem";
+        el("alarm-hint").textContent = d.alarmHint ||
+          (currentSport === "nba" ? "raport kontuzji · przed meczami"
+                                  : "oficjalne XI · 1h przed meczem");
         el("search").placeholder = currentSport === "nba" ? "Szukaj drużyny, np. Lakers, Boston, Denver…" : "Szukaj drużyny, np. Arsenal, Real, Lens…";
         el("reserve-list").innerHTML = d.reserve;
         renderAlarm(d.alarm);
         renderCoupons(d.coupons);
         renderKellyPresets(d.coupons);
         renderMatches(d.leagues, d.matches);
-        el("empty").textContent = d.matches.length ?
+        var remaining = d.matches.filter(function(m){
+          return !isFinishedMatch(m);
+        }).length;
+        el("empty").textContent = remaining ?
           "Brak meczów dla tego filtra. Wyczyść wyszukiwarkę albo wybierz inną ligę." :
-          "Brak meczów piłki w zakresie tego dnia — Premier League, La Liga, Ligue 1, Serie A i najważniejsze puchary nie grają 23.12. NBA gra normalnie (noc 23/24.12).";
+          d.matches.length ?
+            "Wszystkie mecze " + (currentSport === "nba" ? "tej nocy" : "tego dnia") +
+              " już się zakończyły — wyniki przeszły do Statystyki, a kolejne mecze pojawią się w następnym dniu." :
+            (d.emptyText || "Brak meczów w zakresie tego dnia.");
+      }
+      // widżet: kupony piłki na dziś (data liczona na bieżąco, nie na sztywno)
+      function renderWidget(){
+        var day = DAYS[warsawTodayISO()];
+        var coupons = day && day.coupons ? day.coupons : [];
+        for(var i = 0; i < 3; i++){
+          var row = el("widget-row-" + i);
+          if(!row) continue;
+          var c = coupons[i];
+          row.style.display = c ? "" : "none";
+          if(c){
+            el("widget-name-" + i).textContent = c.name;
+            el("widget-odds-" + i).textContent = fmt(c.odds);
+          }
+        }
+        var foot = el("widget-foot");
+        if(foot){
+          foot.innerHTML = coupons.length
+            ? "Skuteczność zdarzeń <b>" + (typeof lPct !== "undefined" ? lPct : 0) +
+              "%</b> · " + (typeof lHit !== "undefined" ? lHit : 0) + "/" +
+              (typeof lSettled !== "undefined" ? lSettled : 0)
+            : "Brak kuponów piłki na dziś";
+        }
       }
       document.querySelectorAll(".daybtn").forEach(function(b){
         b.addEventListener("click", function(){ selectDay(b.getAttribute("data-day")); });
@@ -3775,6 +4093,20 @@
           selectDay(currentDay);
         });
       });
+      selectDay(0);
+      renderWidget();
+      // otwarta strona sama przechodzi na nowy dzień o 00:00 czasu
+      // polskiego (i zamyka noc NBA po jej zakończeniu / w południe);
+      // konto darmowe odświeża się własnym timerem okna 12h
+      var rolloverKey = warsawTodayISO() + "|" + currentNightISO();
+      setInterval(function(){
+        var key = warsawTodayISO() + "|" + currentNightISO();
+        if(key === rolloverKey) return;
+        rolloverKey = key;
+        renderWidget();
+        if(document.body.classList.contains("role-free")) return;
+        selectDay(currentDay);
+      }, 30000);
     </script>
     <script>
       // ---------- logowanie i konta serwerowe (Supabase Auth + profiles) ----------
@@ -4148,13 +4480,9 @@
         // Ta sama pula meczów daje więc zawsze ten sam ciąg par.
         var DRAW_EPOCH_INDEX =
           Math.floor(Date.UTC(2026, 0, 1) / 86400000) * 2;
-        function drawnMatchIndexes(cards, win){
-          var ids = cards.map(function(card){
-            var teams = card.querySelector(".teams");
-            var time = card.querySelector(".time");
-            return (teams ? teams.textContent : "") + "|" +
-                   (time ? time.textContent : "");
-          });
+        // ids: pula meczów dzisiejszej piłki ("Drużyny|godzina"), także
+        // zakończonych — para nie zmienia się, gdy mecz zniknie z listy
+        function drawnMatchIndexes(ids, win){
           var picked = {};
           if(ids.length <= 2){
             ids.forEach(function(_, i){ picked[i] = true; });
@@ -4237,9 +4565,9 @@
             b.setAttribute("aria-pressed", isNba ? "false" : "true");
             if(isNba){ b.disabled = true; b.classList.add("lock-pro"); b.title = "NBA jest dostępne w PRO"; }
           });
-          selectDay("21");
+          selectDay(0);
           document.querySelectorAll(".daybtn").forEach(function(b){
-            if(b.getAttribute("data-day") !== "21"){
+            if(b.getAttribute("data-day") !== "0"){
               b.disabled = true; b.classList.add("lock-pro"); b.title = "Kolejne dni są dostępne w PRO";
             }
           });
@@ -4258,9 +4586,23 @@
           $("analiza-sub").textContent =
             "Konto darmowe: pełna analiza tylko 2 meczów wylosowanych na bieżące 12 godzin z dzisiejszej piłki (te same dla każdego darmowego konta). Pozostałe mecze, kupony i NBA są w PRO.";
           var cards = Array.prototype.slice.call(document.querySelectorAll("#leagues .match"));
-          var drawn = drawnMatchIndexes(cards, win);
-          cards.forEach(function(card, i){
-            if(drawn[i]){
+          var pool = (typeof currentMatchPool !== "undefined" && currentMatchPool.length)
+            ? currentMatchPool
+            : cards.map(function(card){
+                var teams = card.querySelector(".teams");
+                var time = card.querySelector(".time");
+                return (teams ? teams.textContent : "") + "|" +
+                       (time ? time.textContent : "");
+              });
+          var drawn = drawnMatchIndexes(pool, win);
+          var drawnIds = {};
+          Object.keys(drawn).forEach(function(i){ drawnIds[pool[i]] = true; });
+          cards.forEach(function(card){
+            var teams = card.querySelector(".teams");
+            var time = card.querySelector(".time");
+            var cardId = (teams ? teams.textContent : "") + "|" +
+                         (time ? time.textContent : "");
+            if(drawnIds[cardId]){
               // darmowy widzi pełne dane tylko tych 2 wylosowanych meczów:
               // typ, kurs, etykietę Value/Słaby kurs i rozwijane szczegóły
               // — jak w PRO
@@ -5047,26 +5389,8 @@
         var gameSlip = [];        // kupon roboczy: zdarzenia przed postawieniem
         var gameMatchList = [];   // dzisiejsze mecze do wyboru
         var rankScope = "today";  // "today" | "all"
-        var PL_MONTHS = {stycznia:1,lutego:2,marca:3,kwietnia:4,maja:5,czerwca:6,
-          lipca:7,sierpnia:8,"września":9,"października":10,listopada:11,grudnia:12};
-
         function gameTodayISO(){
-          var p = warsawParts(Date.now());
-          return p.year + "-" + pad2(p.month) + "-" + pad2(p.day);
-        }
-        // Dzień dzisiejszych meczów w danych strony (pierwszy dzień DAYS/NBA_DAYS)
-        function gameDataDayKey(){
-          var keys = Object.keys(DAYS);
-          return keys.length ? keys[0] : null;
-        }
-        function gameDataDayISO(){
-          var key = gameDataDayKey();
-          var day = key ? DAYS[key] : null;
-          var m = day && String(day.date || "").match(/(\d{1,2})\s+([a-ząćęłńóśźż]+)\s+(\d{4})/i);
-          if(m && PL_MONTHS[m[2].toLowerCase()]){
-            return m[3] + "-" + pad2(PL_MONTHS[m[2].toLowerCase()]) + "-" + pad2(parseInt(m[1], 10));
-          }
-          return gameTodayISO();
+          return warsawTodayISO();
         }
         function parseGameOdds(raw){
           var m = String(raw == null ? "" : raw).match(/(\d+)[.,](\d+)/);
@@ -5102,15 +5426,18 @@
             minute * 60000;
           return Date.now() >= start;
         }
+        // Mecze do kuponu: dzisiejsza piłka + NBA z nocy zaczynającej się
+        // dziś wieczorem (data wieczoru = dziś). Zakończone mecze znikają
+        // z listy wyboru tak jak z Analizy.
         function buildGameMatches(){
-          var key = gameDataDayKey();
-          var iso = gameDataDayISO();
+          var iso = gameTodayISO();
           var list = [];
           function addAll(dayData, dyscyplina){
             if(!dayData || !dayData.matches) return;
             var leagueNames = {};
             (dayData.leagues || []).forEach(function(lg){ leagueNames[lg.id] = lg.name; });
             dayData.matches.forEach(function(m){
+              if(isFinishedMatch(m)) return;
               list.push({
                 mecz: m.home + " – " + m.away,
                 typ: m.tip,
@@ -5119,15 +5446,13 @@
                 liga: leagueNames[m.lg] || (dyscyplina === "nba" ? "NBA" : ""),
                 dyscyplina: dyscyplina,
                 "dzień": iso,
-                result: (m.result === "hit" || m.result === "miss") ? m.result : null,
+                result: null,
                 started: gameMatchStarted(iso, m.t, dyscyplina)
               });
             });
           }
-          if(key){
-            addAll(DAYS[key], "pilka");
-            addAll(NBA_DAYS[key], "nba");
-          }
+          addAll(DAYS[iso], "pilka");
+          addAll(NBA_DAYS[iso], "nba");
           gameMatchList = list;
           return list;
         }
@@ -5335,23 +5660,41 @@
           renderRanking();
         }
 
-        // Wynik zdarzenia z danych strony: "hit" / "miss" / null (nieznany).
+        // Wynik zdarzenia: najpierw trwała historia statystyk
+        // (STATS_HISTORY), potem dane dnia i archiwum — kupon rozlicza się
+        // po wyniku meczu także wtedy, gdy mecz zniknął już z Analizy
+        // albo cały dzień zniknął z kalendarza.
         function legResult(leg){
-          var dayKey = String(parseInt(String(leg["dzień"] || "").slice(8, 10), 10));
-          var src = leg.dyscyplina === "nba" ? NBA_DAYS : DAYS;
-          var day = src[dayKey];
-          // archiwum 20.12: mecze poza oknem dnia, ale kupony Strefy z tego
-          // dnia nadal rozliczają się z wyników głównych typów
-          var matches = day && day.matches ? day.matches :
-            (dayKey === "20" ? (leg.dyscyplina === "nba" ? NBA_MATCHES_20 : MATCHES) : null);
-          if(!matches) return null;
-          for(var i = 0; i < matches.length; i++){
-            var m = matches[i];
-            if(m.home + " – " + m.away === leg.mecz){
-              return (m.result === "hit" || m.result === "miss") ? m.result : null;
+          var legDay = String(leg["dzień"] || "");
+          var i, m;
+          if(typeof STATS_HISTORY !== "undefined"){
+            for(i = 0; i < STATS_HISTORY.length; i++){
+              var h = STATS_HISTORY[i];
+              if(h.date === legDay && h.sport === leg.dyscyplina &&
+                 h.home + " – " + h.away === leg.mecz){
+                return (h.result === "hit" || h.result === "miss") ? h.result : null;
+              }
             }
           }
-          return null;
+          function searchMatches(matches){
+            if(!matches) return null;
+            for(var k = 0; k < matches.length; k++){
+              m = matches[k];
+              if(m.home + " – " + m.away === leg.mecz){
+                return (m.result === "hit" || m.result === "miss") ? m.result : null;
+              }
+            }
+            return null;
+          }
+          var src = leg.dyscyplina === "nba" ? NBA_DAYS : DAYS;
+          var found = searchMatches(src[legDay] && src[legDay].matches);
+          if(found) return found;
+          var keys = Object.keys(src);
+          for(i = 0; i < keys.length; i++){
+            found = searchMatches(src[keys[i]] && src[keys[i]].matches);
+            if(found) return found;
+          }
+          return searchMatches(leg.dyscyplina === "nba" ? NBA_MATCHES_20 : MATCHES);
         }
         // Rozlicza moje oczekujące kupony, których wszystkie zdarzenia mają
         // znany wynik, i zapisuje status + payout do bazy (RLS: tylko własne).
