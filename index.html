@@ -1479,6 +1479,55 @@
         .admin-eff-sport .val{font-size:1.45rem}
         .admin-eff-total .frac{font-size:1.55rem}
       }
+
+      /* ===== panel admina: kupon tylko dla mnie (tylko admin) ===== */
+      .admin-coupon{border:1px solid rgba(255,176,46,.65);border-radius:22px;
+        padding:24px;margin:0 0 26px;
+        background:radial-gradient(90% 160% at 92% -30%,rgba(255,176,46,.16),transparent 55%),
+          linear-gradient(160deg,#211a10,#121311 58%,#0c0e0c);
+        box-shadow:0 18px 40px -24px rgba(0,0,0,.9),0 0 40px -20px rgba(255,176,46,.55)}
+      .admin-coupon[hidden]{display:none}
+      .admin-coupon-head{display:flex;align-items:flex-start;justify-content:space-between;
+        gap:10px 16px;flex-wrap:wrap}
+      .admin-coupon-head h3{margin:0;font-size:1.5rem;font-weight:900;letter-spacing:-.01em;line-height:1.15}
+      .admin-coupon-tag{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.74rem;
+        font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffd27a;
+        border:1px solid rgba(255,176,46,.55);border-radius:999px;padding:6px 12px;white-space:nowrap}
+      .admin-coupon-sub{margin:8px 0 0;color:#c8cec6;font-size:.94rem;line-height:1.55}
+      .admin-coupon-sub .weak{color:#ffd27a;font-weight:800;white-space:nowrap}
+      .admin-coupon-legs{list-style:none;margin:18px 0 0;padding:0}
+      .admin-coupon-legs li{padding:16px 0;border-top:1px dashed rgba(255,210,122,.28)}
+      .admin-coupon-legs li:first-child{border-top:0;padding-top:2px}
+      .ac-leg-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+      .ac-time{flex:none;font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:700;
+        color:#ffd27a;font-variant-numeric:tabular-nums}
+      .ac-match{flex:1;min-width:0;font-weight:800;font-size:1.08rem;line-height:1.35;overflow-wrap:anywhere}
+      .ac-odds{flex:none;font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:700;
+        font-size:1.05rem;color:var(--ink);border:1px solid rgba(255,210,122,.45);
+        border-radius:999px;padding:5px 12px;background:rgba(0,0,0,.3);font-variant-numeric:tabular-nums}
+      .ac-tip{margin-top:6px;font-size:1rem;line-height:1.5;color:#f3e9d2}
+      .ac-tip b{color:#ffd27a}
+      .ac-why,.ac-risk{margin-top:5px;color:#c8cec6;font-size:.93rem;line-height:1.6;overflow-wrap:anywhere}
+      .ac-why b{color:var(--lime)}
+      .ac-risk b{color:#ff9a9a}
+      .admin-coupon-total{display:flex;align-items:baseline;justify-content:space-between;
+        gap:8px 18px;flex-wrap:wrap;margin-top:6px;padding-top:18px;
+        border-top:1px solid rgba(255,210,122,.35);color:#c8cec6;font-size:.98rem}
+      .admin-coupon-total b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:700;
+        font-size:1.7rem;color:#ffd27a;font-variant-numeric:tabular-nums}
+      .admin-coupon-note{margin:14px 0 0;color:var(--muted);font-size:.9rem;line-height:1.65}
+      .admin-coupon-copy{width:100%;margin-top:18px;border:0;border-radius:999px;
+        padding:15px 18px;min-height:54px;
+        background:linear-gradient(180deg,#ffc95c,#ffb02e 60%,#f59d12);color:#1a1002;
+        font-weight:800;font-size:1rem;box-shadow:0 10px 24px -12px rgba(255,176,46,.8)}
+      .admin-coupon-copy:active{transform:scale(.985)}
+      @media(max-width:560px){
+        .admin-coupon{padding:20px 18px}
+        .admin-coupon-head h3{font-size:1.35rem}
+        .ac-match{font-size:1.02rem}
+        .admin-coupon-total b{font-size:1.5rem}
+      }
+      @media (prefers-reduced-motion: reduce){.admin-coupon-copy:active{transform:none}}
     </style>
   </head>
   <body data-tab="analiza">
@@ -1860,6 +1909,31 @@
       <section class="panel" id="panel-admin" role="tabpanel" aria-labelledby="tab-admin" hidden>
       <h2 class="sec">Panel admina</h2>
       <p class="secsub">Tylko dla Twojego konta. Tu dajesz dostęp PRO — np. wujkowi — do wszystkich analiz i kuponów, bez Statystyki. Wystarczy, że wpiszesz jego login — działa zdalnie, z dowolnego miejsca.</p>
+
+      <section class="admin-coupon" id="admin-coupon" aria-labelledby="admin-coupon-title" hidden>
+        <div class="admin-coupon-head">
+          <h3 id="admin-coupon-title">Kupon tylko dla mnie</h3>
+          <span class="admin-coupon-tag">Tylko admin · maks. 4 mecze</span>
+        </div>
+        <p class="admin-coupon-sub">Noc NBA 23/24.12.2026 · aktualizacja 23.12.2026 20:24 CET · kursy orientacyjne · <span class="weak">Słaby kurs</span></p>
+        <ul class="admin-coupon-legs">
+          <li>
+            <div class="ac-leg-top"><span class="ac-time">01:30</span><span class="ac-match">San Antonio Spurs @ Brooklyn Nets</span><span class="ac-odds">ok. 1,20 · 81,5%</span></div>
+            <p class="ac-tip">Typ: <b>SAS wygra (ML)</b> — kurs ok. 1,20 · nasze 81,5%</p>
+            <p class="ac-why"><b>Uzasadnienie:</b> najwyższe % nocy, Wembanyama i Vassell zdjęci z injury report, powrót bez limitu minut.</p>
+            <p class="ac-risk"><b>Ryzyko:</b> Fox i Keldon Johnson OUT, wyjazd.</p>
+          </li>
+          <li>
+            <div class="ac-leg-top"><span class="ac-time">01:30</span><span class="ac-match">Chicago Bulls @ Miami Heat</span><span class="ac-odds">ok. 1,31 · 75%</span></div>
+            <p class="ac-tip">Typ: <b>MIA wygra (ML)</b> — kurs ok. 1,31 · nasze 75%</p>
+            <p class="ac-why"><b>Uzasadnienie:</b> Giannis zdrowy, MIA bez kluczowych questionable, mecz u siebie.</p>
+            <p class="ac-risk"><b>Ryzyko:</b> wysokopunktowy mecz, większa wariancja.</p>
+          </li>
+        </ul>
+        <p class="admin-coupon-total"><span>Łączny kurs orientacyjny: <b>ok. 1,57</b></span><span>Łączna szansa: <b>ok. 61,1%</b></span></p>
+        <p class="admin-coupon-note">Tylko 2 nogi z maks. 4 — BOS i MIN wypadły, bo zależą od nierozstrzygniętych statusów (Morant doubtful, Herro questionable); dokładanie kolejnych nóg obniżyłoby szansę. Bez gwarancji wygranej.</p>
+        <button class="admin-coupon-copy" type="button" id="admin-coupon-copy">Kopiuj kupon</button>
+      </section>
 
       <section class="admin-eff" aria-labelledby="admin-eff-title">
         <div class="admin-eff-head">
@@ -5294,6 +5368,9 @@
           roleEl.className = "role-pill" + (isAdmin ? "" : " " + account.role);
           $("tab-statystyka").hidden = !isAdmin;
           $("tab-admin").hidden = !isAdmin;
+          // „Kupon tylko dla mnie” — wyłącznie konto admina; free i PRO
+          // nie widzą sekcji ani żadnej zapowiedzi.
+          $("admin-coupon").hidden = !isAdmin;
           // TYMCZASOWO (testy): Strefa kuponów i Ranking tylko dla admina,
           // ukryte przed kontami free i pro — jak Statystyka/Admin.
           $("tab-strefa").hidden = !isAdmin;
@@ -5368,6 +5445,7 @@
           $("reset-success").hidden = true;
           document.body.classList.remove("authed");
           $("widget").classList.add("locked");
+          $("admin-coupon").hidden = true;
           $("tab-admin").hidden = true;
           $("tab-strefa").hidden = true;
           $("tab-ranking").hidden = true;
@@ -5725,6 +5803,32 @@
           }
         });
         $("temp-pass-hide").addEventListener("click", hideTempPass);
+
+        // Kopiowanie „Kuponu tylko dla mnie” (sekcja tylko dla admina).
+        $("admin-coupon-copy").addEventListener("click", function(){
+          if(!current || current.role !== "admin") return;
+          var btn = $("admin-coupon-copy");
+          var text = "Kupon tylko dla mnie — noc NBA 23/24.12.2026 (aktualizacja 23.12.2026 20:24 CET)\n" +
+            "• San Antonio Spurs @ Brooklyn Nets (01:30) — SAS wygra (ML) @ ok. 1,20 (nasze 81,5%)\n" +
+            "• Chicago Bulls @ Miami Heat (01:30) — MIA wygra (ML) @ ok. 1,31 (nasze 75%)\n" +
+            "Łączny kurs orientacyjny: ok. 1,57 · łączna szansa: ok. 61,1% · Słaby kurs\n" +
+            "Kursy orientacyjne, sprawdzić przed grą. Bez gwarancji wygranej.";
+          function done(){
+            btn.textContent = "Skopiowano ✓";
+            setTimeout(function(){ btn.textContent = "Kopiuj kupon"; }, 2200);
+          }
+          function fallback(){
+            var ta = document.createElement("textarea");
+            ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            try{ document.execCommand("copy"); done(); }
+            catch(e){ btn.textContent = "Nie udało się skopiować"; }
+            document.body.removeChild(ta);
+          }
+          if(navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(text).then(done, fallback);
+          }else fallback();
+        });
 
         // Ustawienie nowego hasła po resecie: najpierw zmiana hasła
         // w Supabase Auth, potem zdjęcie flagi must_reset z profilu.
