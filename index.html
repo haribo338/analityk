@@ -1913,25 +1913,37 @@
       <section class="admin-coupon" id="admin-coupon" aria-labelledby="admin-coupon-title" hidden>
         <div class="admin-coupon-head">
           <h3 id="admin-coupon-title">Kupon tylko dla mnie</h3>
-          <span class="admin-coupon-tag">Tylko admin · maks. 4 mecze</span>
+          <span class="admin-coupon-tag">Tylko admin · dokładnie 4 spotkania</span>
         </div>
-        <p class="admin-coupon-sub">Noc NBA 23/24.12.2026 · aktualizacja 23.12.2026 20:24 CET · kursy orientacyjne · <span class="weak">Słaby kurs</span></p>
+        <p class="admin-coupon-sub">Noc NBA 23/24.12.2026 · aktualizacja 23.12.2026 20:35 CET · dokładnie 4 spotkania · kursy orientacyjne · wszystkie nogi <span class="weak">Słaby kurs</span></p>
         <ul class="admin-coupon-legs">
           <li>
             <div class="ac-leg-top"><span class="ac-time">01:30</span><span class="ac-match">San Antonio Spurs @ Brooklyn Nets</span><span class="ac-odds">ok. 1,20 · 81,5%</span></div>
-            <p class="ac-tip">Typ: <b>SAS wygra (ML)</b> — kurs ok. 1,20 · nasze 81,5%</p>
-            <p class="ac-why"><b>Uzasadnienie:</b> najwyższe % nocy, Wembanyama i Vassell zdjęci z injury report, powrót bez limitu minut.</p>
+            <p class="ac-tip">Typ: <b>SAS wygra (ML)</b> — kurs orient. ok. 1,20 · nasze 81,5%</p>
+            <p class="ac-why"><b>Uzasadnienie:</b> najwyższe % nocy, Wembanyama i Vassell bez limitu minut.</p>
             <p class="ac-risk"><b>Ryzyko:</b> Fox i Keldon Johnson OUT, wyjazd.</p>
           </li>
           <li>
+            <div class="ac-leg-top"><span class="ac-time">01:30</span><span class="ac-match">Portland Trail Blazers @ Boston Celtics</span><span class="ac-odds">ok. 1,24 · 79%</span></div>
+            <p class="ac-tip">Typ: <b>BOS wygra (ML)</b> — kurs orient. ok. 1,24 · nasze 79%</p>
+            <p class="ac-why"><b>Uzasadnienie:</b> Morant oficjalnie OUT, Lillard też nie gra, Boston u siebie.</p>
+            <p class="ac-risk"><b>Ryzyko:</b> słabszy dzień rzutowy Bostonu.</p>
+          </li>
+          <li>
+            <div class="ac-leg-top"><span class="ac-time">02:00</span><span class="ac-match">Minnesota Timberwolves @ Milwaukee Bucks</span><span class="ac-odds">ok. 1,24 · ok. 80%</span></div>
+            <p class="ac-tip">Typ: <b>MIN wygra (ML)</b> — kurs orient. ok. 1,24 · nasze ok. 80%</p>
+            <p class="ac-why"><b>Uzasadnienie:</b> Herro OUT, Milwaukee bez Turnera, Jaqueza Jr. i LeVerta.</p>
+            <p class="ac-risk"><b>Ryzyko:</b> Edwards OUT, wyjazd.</p>
+          </li>
+          <li>
             <div class="ac-leg-top"><span class="ac-time">01:30</span><span class="ac-match">Chicago Bulls @ Miami Heat</span><span class="ac-odds">ok. 1,31 · 75%</span></div>
-            <p class="ac-tip">Typ: <b>MIA wygra (ML)</b> — kurs ok. 1,31 · nasze 75%</p>
-            <p class="ac-why"><b>Uzasadnienie:</b> Giannis zdrowy, MIA bez kluczowych questionable, mecz u siebie.</p>
-            <p class="ac-risk"><b>Ryzyko:</b> wysokopunktowy mecz, większa wariancja.</p>
+            <p class="ac-tip">Typ: <b>MIA wygra (ML)</b> — kurs orient. ok. 1,31 · nasze 75%</p>
+            <p class="ac-why"><b>Uzasadnienie:</b> Giannis zdrowy, pełna rotacja, mecz u siebie.</p>
+            <p class="ac-risk"><b>Ryzyko:</b> najsłabsza noga, wysokopunktowy mecz, większa wariancja.</p>
           </li>
         </ul>
-        <p class="admin-coupon-total"><span>Łączny kurs orientacyjny: <b>ok. 1,57</b></span><span>Łączna szansa: <b>ok. 61,1%</b></span></p>
-        <p class="admin-coupon-note">Tylko 2 nogi z maks. 4 — BOS i MIN wypadły, bo zależą od nierozstrzygniętych statusów (Morant doubtful, Herro questionable); dokładanie kolejnych nóg obniżyłoby szansę. Bez gwarancji wygranej.</p>
+        <p class="admin-coupon-total"><span>Łączny kurs orientacyjny: <b>ok. 2,42</b></span><span>Łączna szansa: <b>ok. 38,6%</b></span></p>
+        <p class="admin-coupon-note">Dokładnie 4 spotkania — min. 4 i maks. 4. Kursy orientacyjne, wszystkie nogi „Słaby kurs”, sprawdzić przed grą. Bez gwarancji wygranej.</p>
         <button class="admin-coupon-copy" type="button" id="admin-coupon-copy">Kopiuj kupon</button>
       </section>
 
@@ -5808,10 +5820,13 @@
         $("admin-coupon-copy").addEventListener("click", function(){
           if(!current || current.role !== "admin") return;
           var btn = $("admin-coupon-copy");
-          var text = "Kupon tylko dla mnie — noc NBA 23/24.12.2026 (aktualizacja 23.12.2026 20:24 CET)\n" +
-            "• San Antonio Spurs @ Brooklyn Nets (01:30) — SAS wygra (ML) @ ok. 1,20 (nasze 81,5%)\n" +
-            "• Chicago Bulls @ Miami Heat (01:30) — MIA wygra (ML) @ ok. 1,31 (nasze 75%)\n" +
-            "Łączny kurs orientacyjny: ok. 1,57 · łączna szansa: ok. 61,1% · Słaby kurs\n" +
+          var text = "Kupon tylko dla mnie — noc NBA 23/24.12.2026 (aktualizacja 23.12.2026 20:35 CET)\n" +
+            "Dokładnie 4 spotkania (min. 4 i maks. 4):\n" +
+            "1. San Antonio Spurs @ Brooklyn Nets (01:30) — SAS wygra (ML) @ ok. 1,20 (nasze 81,5%)\n" +
+            "2. Portland Trail Blazers @ Boston Celtics (01:30) — BOS wygra (ML) @ ok. 1,24 (nasze 79%)\n" +
+            "3. Minnesota Timberwolves @ Milwaukee Bucks (02:00) — MIN wygra (ML) @ ok. 1,24 (nasze ok. 80%)\n" +
+            "4. Chicago Bulls @ Miami Heat (01:30) — MIA wygra (ML) @ ok. 1,31 (nasze 75%)\n" +
+            "Łączny kurs orientacyjny: ok. 2,42 · łączna szansa: ok. 38,6% · wszystkie nogi Słaby kurs\n" +
             "Kursy orientacyjne, sprawdzić przed grą. Bez gwarancji wygranej.";
           function done(){
             btn.textContent = "Skopiowano ✓";
