@@ -2110,6 +2110,122 @@
         .topbar .sportbtn,.topbar .daybtn,.topbar .tab,.catalog>summary:after,
         .match-sum:after,.auth-details summary:after{transition:none}
       }
+
+      /* ================================================================
+         NAPRAWA UKŁADU MOBILNEGO 25.12 12:30 CET
+         Przyczyna buga: pole prob nogi kuponu to długie zdanie
+         (do ~240 znaków), a siedziało w .lo z white-space:nowrap
+         w kolumnie auto siatki .legs li — wypychało kolumnę nazwy
+         do szerokości jednej litery, a samo wychodziło poza kartę.
+         Teraz: nazwa + godzina/liga po lewej, sam kurs jako zwarty
+         element po prawej (może się łamać, ma limit szerokości),
+         a opis prob to osobny wiersz na pełną szerokość karty.
+         Ta sama zasada w pozostałych widokach: żaden nowrap z długą
+         treścią nie ściska sąsiedniej kolumny z tekstem.
+         ================================================================ */
+      /* --- nogi kuponów + historia kuponów --- */
+      .legs li{grid-template-columns:minmax(0,1fr) auto}
+      .legs .leg-main{min-width:0}
+      .legs .what{overflow-wrap:break-word}
+      .legs .when{overflow-wrap:break-word}
+      .legs .lo{
+        white-space:normal;min-width:0;max-width:150px;justify-self:end;
+        overflow-wrap:break-word;line-height:1.35;
+      }
+      .legs .lp{
+        grid-column:1/-1;display:block;min-width:0;white-space:normal;
+        overflow-wrap:break-word;line-height:1.5;
+        font-family:"Archivo",system-ui,sans-serif;font-weight:500;
+      }
+      .leg-radar,.books{min-width:0;overflow-wrap:break-word}
+      .books .bk{overflow-wrap:break-word}
+      .hist .mark{
+        white-space:normal;max-width:42%;min-width:0;justify-self:end;
+        overflow-wrap:break-word;line-height:1.35;
+      }
+      .hist-sum{min-width:0}
+      .hist-main{min-width:0}
+      .badge{white-space:normal;overflow-wrap:break-word;text-align:center}
+      /* --- karta kuponu: nagłówek, kurs, szansa, stawka --- */
+      .coupon .top{flex-wrap:wrap}
+      .coupon .name{min-width:0;overflow-wrap:break-word}
+      .vpill{flex:none;white-space:normal;text-align:center;overflow-wrap:break-word}
+      .oddsrow{flex-wrap:wrap}
+      .coupon .odds{min-width:0;overflow-wrap:break-word}
+      .coupon .chance{min-width:0;overflow-wrap:break-word}
+      .coupon-tag{overflow-wrap:break-word}
+      .track .trow{min-width:0}
+      .track .trow>span{min-width:0;overflow-wrap:break-word}
+      .stake>*{min-width:0}
+      .stake .payout b{overflow-wrap:break-word}
+      .radar{min-width:0;overflow-wrap:break-word}
+      /* --- karty meczów, propsy, chipy --- */
+      .m-right{min-width:0;max-width:100%;width:100%;flex-wrap:wrap;justify-content:flex-end}
+      .m-odds{flex:1 1 auto;min-width:0;overflow-wrap:break-word;text-align:right;line-height:1.25}
+      .match .teams,.m-tip{overflow-wrap:break-word}
+      .goal-row>span:first-child,.prop-row>span:first-child{overflow-wrap:break-word}
+      .prop>*{min-width:0}
+      .prop-name{overflow-wrap:break-word}
+      .odds-chip{max-width:100%}
+      .nba-table td{overflow-wrap:break-word}
+      .nba-table .odds-chip.stack{white-space:normal;overflow-wrap:break-word;text-align:center}
+      .cell-typ{white-space:normal;overflow-wrap:break-word}
+      .ctxgrid>*{min-width:0}
+      .srcs a{overflow-wrap:anywhere}
+      /* --- live / alarm składów --- */
+      .liverow{flex-wrap:wrap}
+      .liverow>*{min-width:0;overflow-wrap:break-word}
+      .liverow .st{white-space:normal;text-align:right}
+      .alarmrow>*{min-width:0;overflow-wrap:break-word}
+      .alarmrow .chg{min-width:0}
+      .alerts span{overflow-wrap:break-word}
+      /* --- statystyka --- */
+      .counter{min-width:0}
+      .brow .btop>*{min-width:0;overflow-wrap:break-word}
+      .brow .bsub{overflow-wrap:break-word}
+      .hist .note{overflow-wrap:break-word}
+      .jlist li>*{min-width:0;overflow-wrap:break-word}
+      .jform>*{min-width:0}
+      /* --- strefa kuponów i ranking --- */
+      .g-balance>*{min-width:0}
+      .g-slip-list li>*{min-width:0}
+      .g-leg-odds{overflow-wrap:break-word;text-align:right}
+      .g-row>*{min-width:0}
+      .g-row-odds{overflow-wrap:break-word}
+      .g-bet-legs li>*{min-width:0;overflow-wrap:break-word}
+      .g-bet-legs .g-bl-odds{text-align:right}
+      .g-bet-head>*{min-width:0;overflow-wrap:break-word}
+      .g-table td{white-space:normal;overflow-wrap:anywhere}
+      .g-toggle{flex-wrap:wrap}
+      /* --- panel admina --- */
+      .admin-coupon-head>*,.admin-eff-head>*{min-width:0}
+      .admin-coupon-tag,.admin-eff-tag{white-space:normal;overflow-wrap:break-word}
+      .admin-coupon-sub .weak{white-space:normal}
+      .ac-leg-top>*{min-width:0}
+      .ac-match,.ac-tip,.ac-why,.ac-risk{overflow-wrap:break-word}
+      .admin-coupon-total>*{min-width:0;overflow-wrap:break-word}
+      .admin-eff-main>*{min-width:0}
+      .admin-eff-pills span{overflow-wrap:break-word}
+      .ap-row>*{min-width:0}
+      .ap-ft{white-space:normal;overflow-wrap:break-word;text-align:center}
+      .acc-list li>*{min-width:0}
+      .acc-name,.acc-meta{overflow-wrap:anywhere}
+      .temp-pass-value{min-width:0}
+      /* --- logowanie / rejestracja / nowe hasło --- */
+      .login-card{min-width:0}
+      .auth-field input{min-width:0}
+      .auth-btn,.ghost-btn{white-space:normal;overflow-wrap:break-word;line-height:1.35}
+      .accountbar .who{min-width:0;overflow-wrap:anywhere}
+      /* --- znacznik aktualizacji: długi tekst łamie się w pigułce --- */
+      .design-marker{max-width:100%;overflow-wrap:break-word}
+      @media(max-width:560px){
+        .legs .lo{max-width:128px}
+        .hist .mark{max-width:38%}
+      }
+      @media(max-width:899px){
+        .match .time{align-self:start}
+        .match-sum:after{align-self:start;margin-top:1px}
+      }
     </style>
   </head>
   <body data-tab="analiza">
@@ -2244,7 +2360,7 @@
         <div class="date" id="day-date">Piątek · 25 grudnia 2026</div>
         <h1 id="day-title">Mecze na dziś</h1>
         <p class="day-sub" id="day-sub">Brak meczów piłki w zakresie (Boże Narodzenie) · NBA Christmas noc 25/26, 5 meczów · jutro Premier League 26.12 (7 meczów), pojutrze Premier League 27.12 (3 mecze) i NBA noc 27/28 (12 meczów)</p>
-        <p class="design-marker">Aktualizacja 25.12 03:33 CET</p>
+        <p class="design-marker">Aktualizacja 25.12 12:30 CET — naprawa układu mobilnego · dane 25.12 03:33 CET</p>
         <details class="day-details">
           <summary id="day-details-summary">O dzisiejszej analizie</summary>
           <div class="day-details-body" id="day-details-body">
@@ -2738,8 +2854,9 @@
       couponsEl.innerHTML = "";
       list.forEach(function(c, i){
         var legs = c.legs.map(function(l){
-          return '<li><div><div class="what">'+l.what+'</div><div class="when">'+l.when+'</div></div>'+
-                 '<div class="lo">'+l.odds+'<span class="lp">'+l.prob+'</span></div>'+
+          return '<li><div class="leg-main"><div class="what">'+l.what+'</div><div class="when">'+l.when+'</div></div>'+
+                 '<div class="lo">'+l.odds+'</div>'+
+                 (l.prob ? '<div class="lp">'+l.prob+'</div>' : '')+
                  '<div class="leg-radar">'+radarHTML(parseNum(l.prob), parseNum(l.odds), /Słaby kurs/.test(l.prob + " " + l.odds))+'</div>'+
                  booksHTML(l)+'</li>';
         }).join("");
@@ -3910,7 +4027,7 @@ document.getElementById("history").innerHTML = HISTORY.map(function(h){
         var legs = h.legs.map(function(l){
           var cls = l.hit === true ? "hit" : l.hit === false ? "miss" : "pending";
           var mark = l.hit === true ? "✓ trafione" : l.hit === false ? "✗ nietrafione" : "… oczekuje";
-          return '<li><div><div class="what">'+esc(l.what)+'</div><div class="when">'+esc(l.detail)+'</div></div>'+
+          return '<li><div class="leg-main"><div class="what">'+esc(l.what)+'</div><div class="when">'+esc(l.detail)+'</div></div>'+
                  '<div class="mark '+cls+'">'+mark+'</div></li>';
         }).join("");
         return '<details class="hist"><summary class="hist-sum"><span class="hist-main">'+
