@@ -1052,7 +1052,7 @@
       .ghost-btn{width:100%;margin-top:12px;border:1px solid var(--line);background:transparent;
         color:var(--ink);border-radius:999px;padding:14px 18px;min-height:52px;font-weight:800;font-size:.98rem}
       .ghost-btn:active{transform:scale(.985)}
-      #login-form[hidden],#register-form[hidden]{display:none}
+      #login-form[hidden],#register-form[hidden],#add-email-form[hidden]{display:none}
       .cred-username{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
       .remember-note{display:flex;gap:9px;align-items:flex-start}
       .remember-note svg{width:17px;height:17px;flex:none;margin-top:2px;color:var(--lime)}
@@ -3246,7 +3246,7 @@
         <details class="auth-details">
           <summary>Jak działa konto i reset hasła</summary>
           <p class="login-foot remember-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Konto działa na każdej przeglądarce i telefonie — ten sam login i hasło wszędzie. Na tym urządzeniu strona zapamięta logowanie, więc następnym razem wejdziesz od razu, dopóki sam się nie wylogujesz.</span></p>
-          <p class="login-foot">Nie masz konta? Załóż je sam na swoim urządzeniu — konto darmowe widzi pełną analizę tylko 2 meczów losowanych co 12 godzin z dzisiejszej analizy piłki (losowania o 00:00 i 12:00 czasu polskiego) — w danym oknie te same 2 mecze dla każdego darmowego użytkownika, a po 12 godzinach losowana jest kolejna para i poprzednia znika. Pełny dostęp PRO daje admin po Twoim loginie, z dowolnego miejsca.</p>
+          <p class="login-foot">Nie masz konta? Załóż je sam na swoim urządzeniu — konto darmowe widzi pełną analizę tylko 2 meczów łącznie, losowanych co 12 godzin (losowania o 00:00 i 12:00 czasu polskiego) — najpierw z dzisiejszej piłki, a gdy piłki jest mniej niż 2, brakujące mecze dobierane są z NBA. W danym oknie te same 2 mecze dla każdego darmowego użytkownika, a po 12 godzinach losowana jest kolejna para i poprzednia znika. Pełny dostęp PRO daje admin po Twoim loginie, z dowolnego miejsca.</p>
           <p class="login-foot">Zapomniałeś hasła? Kliknij „Nie pamiętasz hasła?” — wyślemy link do ustawienia nowego hasła na Twój e-mail. Starsze konto bez e-maila: dodaj go po zalogowaniu w ustawieniach konta albo poproś admina o reset tymczasowy.</p>
         </details>
       </form>
@@ -3276,7 +3276,7 @@
           <p class="brand-by">by haribo</p>
         </div>
         <h1 class="register-title">Załóż konto</h1>
-        <p class="login-sub">Wybierz własny login i hasło. Od razu zobaczysz pełną analizę 2 meczów wylosowanych na bieżące 12 godzin z dzisiejszej analizy piłki — typ, kurs i szczegóły, ale tylko z tych 2 meczów. Te same 2 mecze widzi każdy darmowy użytkownik; o 00:00 i 12:00 czasu polskiego losowana jest kolejna para, a poprzednia znika. Kupony, cała analiza i NBA są w dostępie PRO od admina.</p>
+        <p class="login-sub">Wybierz własny login i hasło. Od razu zobaczysz pełną analizę 2 meczów łącznie wylosowanych na bieżące 12 godzin — najpierw z dzisiejszej piłki, a gdy piłki jest mniej niż 2, brakujące mecze dobierane są z NBA. Typ, kurs i szczegóły, ale tylko z tych 2 meczów. Te same 2 mecze widzi każdy darmowy użytkownik; o 00:00 i 12:00 czasu polskiego losowana jest kolejna para, a poprzednia znika. Kupony oraz cała analiza piłki i NBA na 4 dni są w dostępie PRO od admina.</p>
         <div class="auth-field">
           <label for="reg-login">Twój login (nick)</label>
           <input id="reg-login" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40" aria-describedby="reg-login-hint" required>
@@ -3355,6 +3355,15 @@
         <span class="acc-actions"><button class="logout-btn" id="add-email-btn" type="button" hidden>Dodaj e-mail do resetu hasła</button>
         <button class="logout-btn" id="logout-btn" type="button">Wyloguj</button></span>
       </div>
+      <form class="aform" id="add-email-form" method="post" autocomplete="on" hidden>
+        <div class="auth-field">
+          <label for="add-email-input">Prawdziwy e-mail do resetu hasła</label>
+          <input id="add-email-input" name="email" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+        </div>
+        <button class="auth-btn" type="submit">Wyślij link potwierdzający</button>
+        <button class="logout-btn" type="button" id="add-email-cancel">Anuluj</button>
+      </form>
+      <p class="auth-msg" id="add-email-msg" role="status" hidden></p>
       <header class="dayhead">
         <div class="brand day-brand">
           <div class="brand-name">Analityk<span class="brand-dot">.</span></div>
@@ -3397,7 +3406,7 @@
       <div class="pro-lock" id="kupony-lock">
         <p class="pl-kicker">Dostęp PRO</p>
         <h2>Kupony są tylko w PRO</h2>
-        <p>Na koncie darmowym widzisz pełną analizę tylko 2 meczów wylosowanych na bieżące 12 godzin z dzisiejszej analizy piłki — te same dla każdego darmowego użytkownika, a co 12 godzin (o 00:00 i 12:00 czasu polskiego) losowana jest kolejna para. Kupony, cała analiza piłki i NBA na 4 dni są w dostępie PRO.</p>
+        <p>Na koncie darmowym widzisz pełną analizę tylko 2 meczów łącznie wylosowanych na bieżące 12 godzin — najpierw z dzisiejszej piłki, a gdy piłki jest mniej niż 2, brakujące mecze dobierane są z NBA. Te same 2 mecze widzi każdy darmowy użytkownik, a co 12 godzin (o 00:00 i 12:00 czasu polskiego) losowana jest kolejna para. Kupony oraz cała analiza piłki i NBA na 4 dni są w dostępie PRO.</p>
         <p>Podaj adminowi swój login: <b id="pro-lock-login">—</b> — admin wpisze go w panelu i jednym kliknięciem da Ci dostęp PRO.</p>
       </div>
       <h2 class="sec" id="kupony-title">Kupony na dziś</h2>
@@ -5150,6 +5159,12 @@ var STATS_HISTORY = [];
         el("kupony-title").textContent = titles.kuponyTitle;
         el("kupony-sub").textContent = d.kuponySub;
         el("analiza-sub").textContent = d.analizaSub;
+        if(document.body.classList.contains("role-free")){
+          el("day-sub").textContent =
+            "Konto darmowe · 2 wylosowane mecze na bieżące 12 godzin";
+          el("analiza-sub").textContent =
+            "Konto darmowe: pełna analiza tylko 2 meczów łącznie wylosowanych na bieżące 12 godzin — najpierw piłka, a gdy piłki jest mniej niż 2, brakujące mecze dobierane są z NBA (te same dla każdego darmowego konta). Pozostałe mecze i kupony są w PRO.";
+        }
         el("live-hint").textContent = d.liveHint;
         el("live-note").innerHTML = d.liveNote; el("live-note").hidden = !d.liveNote;
         el("live-rows").innerHTML = d.liveRows;
@@ -5539,6 +5554,7 @@ var STATS_HISTORY = [];
           if(account.role === "free"){
             var n = 0;
             Object.keys(payload.days || {}).forEach(function(k){ n += ((payload.days[k].matches) || []).length; });
+            Object.keys(payload.nba_days || {}).forEach(function(k){ n += ((payload.nba_days[k].matches) || []).length; });
             if(n > 2 || payload.stats || payload.admin_coupon)
               throw new Error("Nieprawidłowa treść konta darmowego");
           }
@@ -5677,7 +5693,7 @@ var STATS_HISTORY = [];
         // niezależnie od strefy czasowej przeglądarki. Losowanie jest
         // deterministyczne: seed to start okna, więc w danym oknie każdy
         // darmowy użytkownik na każdej przeglądarce widzi te same 2 mecze
-        // z dzisiejszej analizy piłki, bez serwera. Po upływie okna seed
+        // łącznie — najpierw piłka, brakujące dobierane z NBA. Po upływie okna seed
         // się zmienia i losowana jest kolejna para.
         var WARSAW_TZ = "Europe/Warsaw";
         var warsawFmt = null;
@@ -5800,10 +5816,10 @@ var STATS_HISTORY = [];
         function freeBannerHTML(account, win){
           win = win || freeWindow();
           return '<span class="fb-title">Konto darmowe — 2 wylosowane mecze na 12 godzin</span>' +
-            'Widzisz pełną analizę tylko 2 meczów wylosowanych na bieżące 12 godzin z dzisiejszej analizy piłki — typ, kurs i szczegóły, ale tylko z tych 2 meczów. ' +
+            'Widzisz pełną analizę tylko 2 meczów łącznie wylosowanych na bieżące 12 godzin — najpierw z dzisiejszej piłki, a gdy piłki jest mniej niż 2, brakujące mecze dobierane są z NBA. Typ, kurs i szczegóły, ale tylko z tych 2 meczów. ' +
             'Te same 2 mecze widzi każdy darmowy użytkownik. Kolejne losowanie za <b>' +
             fmtLeft(win.end - Date.now()) + '</b> (o ' + fmtWhenWarsaw(win.end) +
-            ' czasu polskiego) — wtedy pojawi się kolejna para meczów, a obecna zniknie. Kupony, cała analiza, NBA i kolejne dni są w dostępie PRO — podaj adminowi swój login: <b>' +
+            ' czasu polskiego) — wtedy pojawi się kolejna para meczów, a obecna zniknie. Kupony, cała analiza piłki i NBA oraz kolejne dni są w dostępie PRO — podaj adminowi swój login: <b>' +
             escText(account.login) + '</b>, a da Ci PRO jednym kliknięciem.';
         }
         function clearRestrictions(){
@@ -5832,12 +5848,26 @@ var STATS_HISTORY = [];
         function applyFreeRestrictions(account){
           clearRestrictions();
           document.body.classList.add("role-free");
-          // darmowe konto zawsze widzi tylko dzisiejszą piłkę
-          currentSport = "pilka";
+          // darmowe: dokładnie 2 mecze łącznie — piłka najpierw, a gdy
+          // piłki jest mniej niż 2, brakujące mecze dobierane są z NBA
+          // (payload free: days + nba_days). Włączamy tylko sporty, które
+          // mają mecze free na dzień 0; startowa jest piłka, jeśli ma
+          // mecze free, inaczej NBA.
+          function freeDay0Count(sport){
+            var d = (sport === "nba" ? NBA_DAYS : DAYS)[slotISO(sport, 0)];
+            return d && d.matches ? d.matches.length : 0;
+          }
+          var hasPilka = freeDay0Count("pilka") > 0;
+          var hasNba = freeDay0Count("nba") > 0;
+          currentSport = hasPilka ? "pilka" : "nba";
           document.querySelectorAll(".sportbtn").forEach(function(b){
-            var isNba = b.getAttribute("data-sport") === "nba";
-            b.setAttribute("aria-pressed", isNba ? "false" : "true");
-            if(isNba){ b.disabled = true; b.classList.add("lock-pro"); b.title = "NBA jest dostępne w PRO"; }
+            var sport = b.getAttribute("data-sport");
+            var has = sport === "nba" ? hasNba : hasPilka;
+            b.setAttribute("aria-pressed", sport === currentSport ? "true" : "false");
+            if(!has){
+              b.disabled = true; b.classList.add("lock-pro");
+              b.title = "Brak darmowych meczów w tej dyscyplinie na bieżące 12 godzin";
+            }
           });
           selectDay(0);
           document.querySelectorAll(".daybtn").forEach(function(b){
@@ -5858,7 +5888,7 @@ var STATS_HISTORY = [];
           $("day-sub").textContent =
             "Konto darmowe · 2 wylosowane mecze na bieżące 12 godzin";
           $("analiza-sub").textContent =
-            "Konto darmowe: pełna analiza tylko 2 meczów wylosowanych na bieżące 12 godzin z dzisiejszej piłki (te same dla każdego darmowego konta). Pozostałe mecze, kupony i NBA są w PRO.";
+            "Konto darmowe: pełna analiza tylko 2 meczów łącznie wylosowanych na bieżące 12 godzin — najpierw piłka, a gdy piłki jest mniej niż 2, brakujące mecze dobierane są z NBA (te same dla każdego darmowego konta). Pozostałe mecze i kupony są w PRO.";
           if(previewTimer) clearInterval(previewTimer);
           previewTimer = setInterval(function(){
             if(!current || current.role !== "free"){ clearInterval(previewTimer); return; }
@@ -6689,10 +6719,25 @@ var STATS_HISTORY = [];
         });
         $("add-email-btn").addEventListener("click", function(){
           if(!current || !session) return;
-          var email = window.prompt("Podaj prawdziwy e-mail do resetu hasła. Wyślemy na niego link potwierdzający — po kliknięciu reset hasła będzie działał samoobsługowo.");
-          if(!email) return;
-          email = String(email).trim().toLowerCase();
-          if(!validEmail(email)){ window.alert("To nie wygląda na prawidłowy adres e-mail."); return; }
+          $("add-email-msg").hidden = true;
+          $("add-email-form").hidden = false;
+          $("add-email-input").focus();
+        });
+        $("add-email-cancel").addEventListener("click", function(){
+          $("add-email-form").hidden = true;
+          $("add-email-msg").hidden = true;
+        });
+        $("add-email-form").addEventListener("submit", function(e){
+          e.preventDefault();
+          if(!current || !session) return;
+          var form = e.target;
+          var msg = $("add-email-msg");
+          var email = String($("add-email-input").value || "").trim().toLowerCase();
+          if(!validEmail(email)){
+            showMsg(msg, "To nie wygląda na prawidłowy adres e-mail.", true);
+            return;
+          }
+          setBusy(form, true, "Wysyłam…");
           ensureFreshToken().then(function(){
             return sbFetch("/auth/v1/user", {
               method: "PUT", token: session.access_token,
@@ -6705,10 +6750,11 @@ var STATS_HISTORY = [];
           }).then(function(){
             current.email = email;
             $("add-email-btn").hidden = true;
-            window.alert("Wysłaliśmy link potwierdzający na " + email + ". Kliknij go, żeby dokończyć dodawanie adresu.");
+            $("add-email-form").hidden = true;
+            showMsg(msg, "Wysłaliśmy link potwierdzający na " + email + ". Kliknij go, żeby dokończyć dodawanie adresu — po kliknięciu reset hasła będzie działał samoobsługowo.", false);
           }).catch(function(){
-            window.alert("Nie udało się dodać e-maila — adres może być już zajęty albo połączenie padło. Spróbuj jeszcze raz.");
-          });
+            showMsg(msg, "Nie udało się dodać e-maila — adres może być już zajęty albo połączenie padło. Spróbuj jeszcze raz.", true);
+          }).then(function(){ setBusy(form, false); });
         });
         // Link z maila resetującego: #access_token=...&type=recovery
         function handleRecoveryHash(){
