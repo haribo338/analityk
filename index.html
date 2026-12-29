@@ -3383,8 +3383,19 @@
         .lp-nav-cta .lp-btn.ghost-nav{display:none}
         .lp-cta-row .lp-btn{flex-basis:100%}
       }
+      /* poprawki bugów 29.12: nav nie puchnie na 360px i iPadzie w pionie */
+      .lp-nav-cta .lp-btn,.lp-sticky-cta .lp-btn{white-space:nowrap}
+      @media(max-width:1023px){.lp-links{display:none!important}}
+      @media(max-width:430px){
+        .lp-nav-in{padding:8px 12px;gap:8px}
+        .lp-nav-cta .lp-btn{padding:10px 14px;font-size:.875rem;min-height:48px}
+        .lp-sticky-cta .lp-btn{padding:12px 10px;font-size:.9rem}
+        .age-badge{width:34px;height:34px}
+      }
+      #auth-card{scroll-margin-bottom:120px}
 
       /* ---------- DASHBOARD: status / mecz dnia / top value ---------- */
+      .dash-status[hidden],.dash-grid[hidden],.onboarding[hidden]{display:none!important}
       .dash-status{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:18px 0 4px;
         padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);
         font-family:"IBM Plex Mono",monospace;font-size:.8125rem;color:var(--muted);line-height:1.6}
@@ -3437,8 +3448,9 @@
       .fav-toggle[aria-pressed="true"]{background:rgba(255,176,46,.14);border-color:var(--value);color:#ffd27a}
 
       /* ---------- karta meczu: odliczanie, pewność, ulubione, kopiowanie ---------- */
-      .m-count{font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:700;color:var(--muted);
+      .m-count{order:1;font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:700;color:var(--muted);
         white-space:nowrap}
+      body .m-top{flex-wrap:wrap;row-gap:4px}
       .m-count.live-now{color:#ff8a94}
       .confbar{display:block;height:6px;border-radius:99px;background:#242b26;overflow:hidden}
       .confbar i{display:block;height:100%;border-radius:99px;background:var(--lime);
@@ -5831,7 +5843,7 @@ var STATS_HISTORY = [];
         cHit=cMiss=cPend=lHit=lMiss=cSettled=lSettled=cPct=lPct=0;
         ["leagues","chips","coupons","alarm-rows","k-presets","reserve-list","live-rows",
          "day-details-body","counters","main-pick-breakdown","break-league","break-market",
-         "history","admin-main-eff","free-banner"].forEach(function(id){
+         "history","admin-main-eff","free-banner","match-of-day","top-value","dash-status"].forEach(function(id){
           var e=document.getElementById(id); if(e) e.innerHTML="";
         });
         var ac=document.querySelector("#admin-coupon .admin-coupon-legs"); if(ac) ac.innerHTML="";
@@ -7517,14 +7529,15 @@ var STATS_HISTORY = [];
         return { lo: lo, hi: hi, width: hi - lo };
       }
       /* czas ścienny Europe/Warsaw -> timestamp */
+      var WARSAW_FMT = null;
+      try{ WARSAW_FMT = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Warsaw",
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }); }catch(e){}
       function warsawTs(iso, h, min){
         var p = iso.split("-"), y = +p[0], mo = +p[1], d = +p[2];
         var guess = Date.UTC(y, mo - 1, d, h, min, 0);
         try{
-          var parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Warsaw",
-            year: "numeric", month: "2-digit", day: "2-digit",
-            hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
-          }).formatToParts(new Date(guess));
+          var parts = WARSAW_FMT.formatToParts(new Date(guess));
           var w = {};
           parts.forEach(function(x){ w[x.type] = +x.value; });
           var wallAsUtc = Date.UTC(w.year, w.month - 1, w.day, w.hour % 24, w.minute, w.second);
@@ -7553,11 +7566,13 @@ var STATS_HISTORY = [];
       }
 
       /* ---------- pasek statusu ---------- */
+      var lastStatusHtml = null;
       function renderStatus(){
         var box = $("dash-status");
         if(!box) return;
         if(!isAuthed() || typeof CONTENT === "undefined" || !CONTENT || !CONTENT.meta){
-          box.hidden = true; return;
+          if(!box.hidden) box.hidden = true;
+          lastStatusHtml = null; return;
         }
         var r = role();
         var upd = CONTENT.meta.updated_at ? Date.parse(CONTENT.meta.updated_at) : NaN;
@@ -7585,13 +7600,23 @@ var STATS_HISTORY = [];
             (minsLeft % 60) + " min</b> (" + (boundary % 24 === 0 ? "00:00" : "12:00") + ")";
         }else if(r === "pro"){ right = "PRO aktywne"; }
         else if(r === "admin"){ right = "Admin"; }
-        box.className = "dash-status" + (stale ? " stale" : "");
-        box.innerHTML = '<span class="dot" aria-hidden="true"></span><span>' + left + "</span>" +
+        var html = '<span class="dot" aria-hidden="true"></span><span>' + left + "</span>" +
           (right ? '<span class="role-tag">' + right + "</span>" : "");
-        box.hidden = false;
+        var cls = "dash-status" + (stale ? " stale" : "");
+        if(html !== lastStatusHtml){
+          lastStatusHtml = html;
+          box.innerHTML = html;
+        }
+        if(box.className !== cls) box.className = cls;
+        if(box.hidden) box.hidden = false;
       }
 
       /* ---------- Mecz dnia + Top value ---------- */
+      var lastModHtml = null, lastTvHtml = null, obClosed = false;
+      function dayLabel(){
+        if(currentSport === "nba") return currentDay === 0 ? "na tę noc" : currentDay === 1 ? "na kolejną noc" : "za dwie noce";
+        return currentDay === 0 ? "dziś" : currentDay === 1 ? "jutro" : "pojutrze";
+      }
       function gotoBtn(m, label){
         return '<button type="button" class="lp-btn small" data-goto-home="' + escAttr(m.home) +
           '" data-goto-away="' + escAttr(m.away) + '">' + label + "</button>";
@@ -7600,8 +7625,11 @@ var STATS_HISTORY = [];
         var grid = $("dash-grid"), mod = $("match-of-day"), tv = $("top-value");
         if(!grid || !mod || !tv) return;
         renderStatus();
-        if(!isAuthed() || typeof CONTENT === "undefined" || !CONTENT){ grid.hidden = true; return; }
-        grid.hidden = false;
+        if(!isAuthed() || typeof CONTENT === "undefined" || !CONTENT){
+          if(!grid.hidden) grid.hidden = true;
+          lastModHtml = lastTvHtml = null; return;
+        }
+        if(grid.hidden) grid.hidden = false;
         var r = role(), list = pool();
         var now = Date.now();
         var upcoming = list.filter(function(m){
@@ -7618,7 +7646,7 @@ var STATS_HISTORY = [];
           if(score > bestScore){ bestScore = score; best = m; }
         });
         if(!best){
-          mod.innerHTML = "<h3>Mecz dnia</h3><p class=\"dash-empty\">" +
+          var modHtml = "<h3>Mecz dnia</h3><p class=\"dash-empty\">" +
             (r === "free"
               ? "Twoje 2 mecze na to okno już się zakończyły. Kolejne losowanie o 00:00 albo 12:00 czasu polskiego — albo odblokuj wszystko w PRO."
               : "Dziś nie ma meczów w zakresie Analityka. Nowe analizy pojawią się przy najbliższej aktualizacji — sprawdź zakładkę Jutro.") +
@@ -7628,7 +7656,7 @@ var STATS_HISTORY = [];
           var why = "Szansa <span class=\"mono\">" + esc(String(best.prob)) + "%</span>" +
             (isFinite(e) ? " · edge <span class=\"mono\">" + (e >= 0 ? "+" : "−") + fmt1(Math.abs(e)) + " pkt</span>" : "") +
             (sp ? " · analitycy zgodni (rozrzut <span class=\"mono\">" + fmt1(sp.lo) + "–" + fmt1(sp.hi) + "%</span>)" : "") + ".";
-          mod.innerHTML =
+          var modHtml =
             '<span class="mod-badge">' + (r === "free" ? "TWOJE 2 MECZE" : "MECZ DNIA") + "</span>" +
             "<h3>" + (r === "free" ? "Najmocniejsza z Twoich 2 meczów" : "Mecz dnia") + "</h3>" +
             '<p class="dash-sub">' + (r === "free"
@@ -7641,8 +7669,9 @@ var STATS_HISTORY = [];
             gotoBtn(best, "Pokaż kartę meczu") +
             (r === "free" ? ' <button type="button" class="lp-btn small primary" data-goto-kupony>Zobacz, co daje PRO</button>' : "");
         }
+        if(modHtml !== lastModHtml){ lastModHtml = modHtml; mod.innerHTML = modHtml; }
         var values = list.filter(isValue).sort(function(a, b){ return edgeOf(b) - edgeOf(a); }).slice(0, 5);
-        var tvHtml = "<h3>Top value dziś</h3>" +
+        var tvHtml = "<h3>Top value " + dayLabel() + "</h3>" +
           '<p class="dash-sub">Największy edge: nasza szansa minus szansa z kursu (próg +0,4 pkt i szansa ≥ 50%).</p>';
         if(values.length){
           tvHtml += '<div class="tv-list">' + values.map(function(m){
@@ -7661,15 +7690,15 @@ var STATS_HISTORY = [];
         }
         if(r === "free")
           tvHtml += '<p class="dash-empty">Więcej meczów z Value zobaczysz w PRO.</p>';
-        tv.innerHTML = tvHtml;
+        if(tvHtml !== lastTvHtml){ lastTvHtml = tvHtml; tv.innerHTML = tvHtml; }
         /* onboarding raz na urządzenie */
         var ob = $("onboarding");
-        if(ob && !storeGet("analityk-onboarding-v1")){
+        if(ob && !obClosed && !storeGet("analityk-onboarding-v1")){
           if(r !== "free"){
             var f = $("onboarding-free");
             if(f) f.textContent = "Wszystkie mecze piłki i NBA na dziś i kolejne dni masz w zakładkach powyżej; kupony w zakładce Kupony.";
           }
-          ob.hidden = false;
+          if(ob.hidden) ob.hidden = false;
         }
       }
 
@@ -7681,7 +7710,8 @@ var STATS_HISTORY = [];
       function saveFavs(){ storeSet("analityk-favs-v1", JSON.stringify(favs)); }
       function stampCards(){
         document.querySelectorAll(".match .favbtn").forEach(function(b){
-          b.setAttribute("aria-pressed", favs.indexOf(b.getAttribute("data-fav")) !== -1 ? "true" : "false");
+          var v = favs.indexOf(b.getAttribute("data-fav")) !== -1 ? "true" : "false";
+          if(b.getAttribute("aria-pressed") !== v) b.setAttribute("aria-pressed", v);
         });
         updateCountdowns();
       }
@@ -7691,10 +7721,17 @@ var STATS_HISTORY = [];
         document.querySelectorAll("#leagues .match").forEach(function(card){
           var show = favs.indexOf(card.getAttribute("data-home")) !== -1 ||
                      favs.indexOf(card.getAttribute("data-away")) !== -1;
-          if(!show) card.style.display = "none";
-          else if(card.style.display !== "none") visible++;
+          if(!show){ if(card.style.display !== "none") card.style.display = "none"; }
+          else visible++;
+        });
+        document.querySelectorAll("#leagues .league-sec").forEach(function(sec){
+          var any = false;
+          sec.querySelectorAll(".match").forEach(function(c){ if(c.style.display !== "none") any = true; });
+          var d = any ? "" : "none";
+          if(sec.style.display !== d) sec.style.display = d;
         });
         var empty = $("empty");
+        if(empty && visible && empty.className.indexOf("show") !== -1) empty.className = "empty";
         if(empty && !visible){
           empty.textContent = favs.length
             ? "Żaden z meczów tego dnia nie ma Twojej ulubionej drużyny. Wyłącz filtr „Tylko ulubione” albo dodaj drużynę gwiazdką na karcie."
@@ -7709,8 +7746,9 @@ var STATS_HISTORY = [];
           var m = { t: card.getAttribute("data-t") };
           var ts = kickoffTs(m);
           var txt = countdownText(ts);
-          el.textContent = txt;
-          el.classList.toggle("live-now", txt.indexOf("trwa") === 0);
+          if(el.textContent !== txt) el.textContent = txt;
+          var live = txt.indexOf("trwa") === 0;
+          if(el.classList.contains("live-now") !== live) el.classList.toggle("live-now", live);
         });
       }
 
@@ -7823,6 +7861,7 @@ var STATS_HISTORY = [];
       if(chipsEl2) chipsEl2.addEventListener("click", function(){ setTimeout(applyFavFilter, 0); });
       var obClose = $("onboarding-close");
       if(obClose) obClose.addEventListener("click", function(){
+        obClosed = true;
         storeSet("analityk-onboarding-v1", "1");
         $("onboarding").hidden = true;
       });
@@ -7887,6 +7926,9 @@ var STATS_HISTORY = [];
           });
           if(targetCard){
             targetCard.style.display = "";
+            var sec = targetCard.closest(".league-sec");
+            if(sec) sec.style.display = "";
+            var em = $("empty"); if(em) em.className = "empty";
             targetCard.open = true;
             targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
             targetCard.classList.add("flash");
