@@ -24,8 +24,19 @@
     
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <link rel="icon" href="data:," />
-    <title>Analityk</title>
+    <meta name="description" content="Analityk by haribo — analizy piłki nożnej i NBA aktualizowane co godzinę. Każdy mecz ocenia 10 analityków: typ, szacowana szansa w procentach, radar value (Value / Słaby kurs) i uzasadnienie. Konto darmowe: pełna analiza 2 meczów co 12 godzin. 18+, bez gwarancji wygranej." />
+    <meta name="theme-color" content="#060a08" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content="Analityk by haribo" />
+    <meta property="og:title" content="Analityk by haribo — analizy piłki i NBA" />
+    <meta property="og:description" content="10 analityków na każdy mecz: typ, szansa %, Value albo Słaby kurs i uzasadnienie z liczbami. Aktualizacje co godzinę. Zacznij za darmo — 2 mecze co 12 godzin. 18+" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Analityk by haribo — analizy piłki i NBA" />
+    <meta name="twitter:description" content="10 analityków na każdy mecz: typ, szansa %, Value albo Słaby kurs i uzasadnienie z liczbami. Aktualizacje co godzinę. 18+" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a08'/%3E%3Ctext x='30' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='900' fill='%23f2f7ee' text-anchor='middle'%3EA%3C/text%3E%3Ccircle cx='47' cy='42' r='5' fill='%23b6ff2e'/%3E%3C/svg%3E" />
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Analityk%20by%20haribo%22%2C%22short_name%22%3A%22Analityk%22%2C%22lang%22%3A%22pl%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23060a08%22%2C%22theme_color%22%3A%22%23060a08%22%2C%22start_url%22%3A%22.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%252064%252064'%253E%253Crect%2520width%3D'64'%2520height%3D'64'%2520rx%3D'14'%2520fill%3D'%2523060a08'%2F%253E%253Ctext%2520x%3D'30'%2520y%3D'44'%2520font-family%3D'Arial'%2520font-size%3D'36'%2520font-weight%3D'900'%2520fill%3D'%2523f2f7ee'%2520text-anchor%3D'middle'%253EA%253C%2Ftext%253E%253Ccircle%2520cx%3D'47'%2520cy%3D'42'%2520r%3D'5'%2520fill%3D'%2523b6ff2e'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+    <title>Analityk by haribo — analizy piłki i NBA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Barlow+Condensed:ital,wght@1,600;1,700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -3203,6 +3214,274 @@
       .scorer-row:first-of-type{border-top:none}
       .scorer-row .sname{flex:1;min-width:0}
       .scorer-row .steam{color:var(--muted);font-size:.82rem}
+
+      /* ============================================================
+         DOPRACOWANIE 29.12.2026 — landing, dashboard, kupony-bilety,
+         dostępność. Jedna warstwa na końcu; paleta bez zmian:
+         #060a08 + limonka #b6ff2e, Archivo + IBM Plex Mono.
+         ============================================================ */
+      html,body{overflow-x:clip}
+      :focus-visible{outline:2px solid var(--lime);outline-offset:2px;border-radius:6px}
+      .skip-link{position:fixed;left:12px;top:-80px;z-index:200;background:var(--lime);color:#0a1405;
+        font-weight:800;padding:12px 18px;border-radius:12px;text-decoration:none;transition:top .2s}
+      .skip-link:focus{top:12px}
+      html[data-hatch-view="widget"] .skip-link{display:none}
+      body .chip,body .tab,body .daybtn,body .sportbtn,body .copybtn,body .kpresets button,
+      body .logout-btn,body .pw-toggle{min-height:44px}
+      body .crest.sm.ini{font-size:.6875rem}
+      body .topbar .daybtn small{font-size:.6875rem}
+      body .match .teams .tname{word-break:normal;overflow-wrap:break-word;hyphens:auto}
+      body .match .teams .tside{min-width:0}
+      @media (prefers-reduced-motion: reduce){
+        .lp-hero,.lp-card,.dash-card{animation:none!important}
+        .skl i{animation:none!important}
+        html{scroll-behavior:auto}
+      }
+      @keyframes lpIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+      @keyframes shimmer{from{background-position:-400px 0}to{background-position:400px 0}}
+
+      /* ---------- LANDING (wylogowani) ---------- */
+      body .login-screen{display:block;min-height:100dvh;padding:0;
+        background:
+          repeating-linear-gradient(90deg,transparent 0 96px,rgba(182,255,46,.028) 96px 192px),
+          radial-gradient(90% 480px at 85% -120px,rgba(182,255,46,.13),transparent 60%),
+          var(--bg)}
+      .lp-wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+      .lp-nav{position:sticky;top:0;z-index:60;background:rgba(6,10,8,.88);backdrop-filter:blur(10px);
+        border-bottom:1px solid var(--line-soft)}
+      .lp-nav-in{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+      .lp-logo{font-weight:900;font-size:1.3rem;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+      .lp-logo .dot{color:var(--lime)}
+      .lp-logo small{display:block;font-size:.6875rem;font-weight:700;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--muted);margin-top:-3px}
+      .lp-links{display:none;gap:4px;margin-left:18px}
+      .lp-links a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.9rem;
+        padding:11px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+      .lp-links a:hover{color:var(--ink);background:var(--panel2)}
+      .lp-nav-cta{margin-left:auto;display:flex;align-items:center;gap:8px}
+      .age-badge{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;
+        border:2px solid var(--risky);border-radius:50%;color:#ff8a94;font-weight:900;font-size:.8rem}
+      .lp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;
+        padding:13px 22px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);
+        color:var(--ink);font-weight:800;font-size:.95rem;text-decoration:none;cursor:pointer;
+        transition:transform .15s,border-color .15s,background .15s;text-align:center}
+      .lp-btn:hover{border-color:rgba(182,255,46,.55);transform:translateY(-1px)}
+      .lp-btn.primary{background:var(--lime);border-color:var(--lime);color:#0a1405}
+      .lp-btn.primary:hover{background:#c8ff57}
+      .lp-btn.small{min-height:44px;padding:10px 16px;font-size:.875rem;border-radius:12px}
+      .lp-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;padding:38px 0 10px;animation:lpIn .5s ease both}
+      .lp-kicker{font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:700;letter-spacing:.13em;
+        text-transform:uppercase;color:var(--lime);margin:0 0 16px;line-height:1.7}
+      .lp-h1{margin:0;font-size:clamp(2.15rem,6.2vw,3.7rem);font-weight:900;line-height:1.04;letter-spacing:-.025em}
+      .lp-h1 .hl{color:var(--lime)}
+      .lp-sub{margin:20px 0 0;font-size:1.06rem;line-height:1.65;color:#cbd3ca;max-width:58ch}
+      .lp-cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+      .lp-cta-row .lp-btn{flex:1 1 240px}
+      .lp-micro{margin:14px 0 0;color:var(--muted);font-size:.875rem;line-height:1.6}
+      .lp-micro b{color:var(--ink)}
+      body .login-screen .login-card{width:100%;max-width:none;margin:0;align-self:start;
+        border-color:rgba(182,255,46,.35);background:linear-gradient(180deg,#0f1a12,#0b130d);
+        scroll-margin-top:96px}
+      .lp-section{padding:52px 0 6px;scroll-margin-top:84px}
+      .lp-h2{margin:0;font-size:clamp(1.6rem,4vw,2.3rem);font-weight:900;letter-spacing:-.02em;line-height:1.12}
+      .lp-h2sub{margin:12px 0 0;color:var(--muted);font-size:1rem;line-height:1.65;max-width:70ch}
+      .trust-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+      .trust-tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+      .trust-tile b{display:block;font-family:"IBM Plex Mono",monospace;font-size:1.55rem;font-weight:700;
+        color:var(--lime);letter-spacing:-.02em;line-height:1.15;overflow-wrap:break-word}
+      .trust-tile span{display:block;margin-top:6px;color:var(--muted);font-size:.875rem;line-height:1.5}
+      .trust-note{margin:16px 0 0;color:var(--muted);font-size:.875rem;line-height:1.65;max-width:88ch}
+      .feat-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:26px}
+      .feat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+      .feat .fnum{font-family:"IBM Plex Mono",monospace;color:var(--lime);font-weight:700;font-size:.8rem;letter-spacing:.1em}
+      .feat h3{margin:10px 0 8px;font-size:1.08rem;font-weight:800;line-height:1.3}
+      .feat p{margin:0;color:var(--muted);font-size:.9375rem;line-height:1.65}
+      .steps{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:26px;counter-reset:step}
+      .step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;position:relative}
+      .step:before{counter-increment:step;content:counter(step);display:inline-flex;align-items:center;justify-content:center;
+        width:38px;height:38px;border-radius:12px;background:var(--lime);color:#0a1405;font-weight:900;font-size:1.05rem}
+      .step h3{margin:14px 0 8px;font-size:1.08rem;font-weight:800}
+      .step p{margin:0;color:var(--muted);font-size:.9375rem;line-height:1.65}
+      .analysts-box{margin-top:14px;background:linear-gradient(180deg,#0f1a12,#0b130d);
+        border:1px solid rgba(182,255,46,.35);border-radius:20px;padding:22px}
+      .analysts-box h3{margin:0;font-size:1.25rem;font-weight:900}
+      .analysts-box p{margin:10px 0 0;color:#cbd3ca;line-height:1.65;font-size:.95rem;max-width:76ch}
+      .achips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+      .achip{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;color:#dff5ae;
+        border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:9px 13px}
+      .achip b{color:var(--lime)}
+      .ex-card{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:20px;
+        padding:20px;position:relative;max-width:760px}
+      .ex-badge{position:absolute;top:-13px;left:18px;background:var(--value);color:#1a1002;font-weight:900;
+        font-size:.72rem;letter-spacing:.1em;padding:5px 12px;border-radius:999px}
+      .ex-league{color:var(--faint);font-size:.8125rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+      .ex-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;
+        margin:14px 0;font-size:1.1rem;font-weight:800}
+      .ex-teams .tside{display:flex;align-items:center;gap:9px;min-width:0}
+      .ex-teams .tside.away{flex-direction:row-reverse;text-align:right}
+      .ex-teams .tname{min-width:0;overflow-wrap:break-word;line-height:1.25}
+      .ex-time{font-family:"IBM Plex Mono",monospace;color:#dff5ae;font-weight:700}
+      .ex-rows{display:grid;gap:8px;margin-top:14px;color:#cbd3ca;font-size:.9375rem;line-height:1.6}
+      .ex-rows .mono{color:var(--ink);font-weight:700}
+      .chip-legend-lp{margin:18px 0 0;color:var(--muted);font-size:.9rem;line-height:1.7;max-width:80ch}
+      .price-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:26px;align-items:stretch}
+      .price-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;
+        display:flex;flex-direction:column}
+      .price-card.pro{border-color:var(--lime);background:linear-gradient(180deg,#12200f,#0b130d);
+        box-shadow:0 24px 50px -30px rgba(182,255,46,.45)}
+      .price-card h3{margin:0;font-size:1.05rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+      .price-card .amount{margin:14px 0 2px;font-size:2.5rem;font-weight:900;letter-spacing:-.03em;line-height:1}
+      .price-card .amount small{font-size:.95rem;font-weight:700;color:var(--muted);letter-spacing:0}
+      .price-card .was{color:var(--muted);font-size:.9rem;margin:6px 0 0;line-height:1.55}
+      .price-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+      .price-badge{font-size:.72rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;
+        border-radius:999px;padding:6px 11px;background:var(--lime);color:#0a1405}
+      .price-badge.ghost{background:transparent;border:1px solid var(--value);color:#ffd27a}
+      .price-list{list-style:none;margin:18px 0 22px;padding:0;display:grid;gap:11px}
+      .price-list li{position:relative;padding-left:28px;color:#cbd3ca;font-size:.95rem;line-height:1.55}
+      .price-list li:before{content:"✓";position:absolute;left:0;top:0;color:var(--lime);font-weight:900}
+      .price-card .lp-btn{margin-top:auto;width:100%}
+      .price-micro{margin:12px 0 0;color:var(--muted);font-size:.8125rem;line-height:1.6}
+      .price-note{margin:18px 0 0;color:var(--muted);font-size:.9rem;line-height:1.65;max-width:84ch}
+      .faq{margin-top:24px;display:grid;gap:10px}
+      .faq details{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+      .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;
+        gap:12px;min-height:56px;padding:14px 18px;font-weight:800;font-size:1rem}
+      .faq summary::-webkit-details-marker{display:none}
+      .faq summary:after{content:"›";font-size:1.4rem;color:var(--lime);transition:transform .2s;flex:none}
+      .faq details[open] summary:after{transform:rotate(90deg)}
+      .faq .faq-body{padding:0 18px 18px;color:#cbd3ca;line-height:1.7;font-size:.95rem}
+      .lp-final{margin:56px 0 0;background:var(--lime);color:#0a1405;border-radius:24px;padding:30px 24px}
+      .lp-final h2{margin:0;font-size:clamp(1.6rem,4.5vw,2.4rem);font-weight:900;letter-spacing:-.02em;line-height:1.1}
+      .lp-final p{margin:14px 0 0;font-size:1rem;line-height:1.65;max-width:64ch;font-weight:600}
+      .lp-final .lp-cta-row .lp-btn{background:#0a1405;color:var(--lime);border-color:#0a1405}
+      .lp-final .lp-cta-row .lp-btn.ghost{background:transparent;color:#0a1405;border-color:rgba(10,20,5,.5)}
+      .lp-foot{margin:44px 0 0;padding:26px 0 110px;border-top:1px solid var(--line-soft);
+        color:var(--muted);font-size:.875rem;line-height:1.75}
+      .lp-foot b{color:var(--ink)}
+      .lp-sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;gap:10px;
+        padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+        background:rgba(6,10,8,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+      .lp-sticky-cta .lp-btn{flex:1;min-height:52px}
+      body.authed .lp-sticky-cta,body.must-reset .lp-sticky-cta{display:none}
+      html[data-hatch-view="widget"] .lp-sticky-cta{display:none}
+      @media(min-width:760px){
+        .lp-links{display:flex}
+        .lp-hero{grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:44px;padding-top:56px}
+        .trust-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+        .feat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+        .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+        .price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+        .lp-sticky-cta{display:none}
+        .lp-foot{padding-bottom:44px}
+      }
+      @media(min-width:1024px){
+        .trust-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+        .feat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+      }
+      @media(max-width:759px){
+        .lp-nav-cta .lp-btn.ghost-nav{display:none}
+        .lp-cta-row .lp-btn{flex-basis:100%}
+      }
+
+      /* ---------- DASHBOARD: status / mecz dnia / top value ---------- */
+      .dash-status{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:18px 0 4px;
+        padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);
+        font-family:"IBM Plex Mono",monospace;font-size:.8125rem;color:var(--muted);line-height:1.6}
+      .dash-status .dot{width:9px;height:9px;border-radius:50%;background:var(--safe);flex:none;
+        box-shadow:0 0 0 4px rgba(57,232,140,.15)}
+      .dash-status.stale .dot{background:var(--value);box-shadow:0 0 0 4px rgba(255,176,46,.15)}
+      .dash-status b{color:var(--ink)}
+      .dash-status .role-tag{margin-left:auto;color:var(--lime);font-weight:700}
+      .dash-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
+      @media(min-width:900px){.dash-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+      .dash-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;min-width:0}
+      .dash-card.mod{border-color:rgba(182,255,46,.5);background:linear-gradient(180deg,#101c11,#0b130d)}
+      .dash-card h3{margin:0;font-size:1.15rem;font-weight:900;letter-spacing:-.01em}
+      .dash-card .dash-sub{margin:6px 0 0;color:var(--muted);font-size:.875rem;line-height:1.55}
+      .mod-badge{display:inline-block;background:var(--lime);color:#0a1405;font-weight:900;font-size:.72rem;
+        letter-spacing:.09em;padding:5px 11px;border-radius:999px;margin-bottom:12px}
+      .mod-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;
+        margin:14px 0 4px;font-size:1.12rem;font-weight:800}
+      .mod-teams .tside{display:flex;align-items:center;gap:9px;min-width:0}
+      .mod-teams .tside.away{flex-direction:row-reverse;text-align:right}
+      .mod-teams .tname{min-width:0;overflow-wrap:break-word;line-height:1.25}
+      .mod-why{margin:12px 0 0;color:#cbd3ca;font-size:.92rem;line-height:1.65}
+      .mod-why .mono{color:var(--lime);font-weight:700}
+      .dash-card .lp-btn{margin-top:16px}
+      .tv-list{display:grid;gap:2px;margin-top:14px}
+      .tv-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;
+        border-top:1px solid var(--line-soft);padding:12px 2px;min-height:52px;color:var(--ink);cursor:pointer}
+      .tv-row:first-child{border-top:0}
+      .tv-row:hover{background:var(--panel2);border-radius:10px}
+      .tv-row .tv-time{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);flex:none}
+      .tv-row .tv-main{flex:1;min-width:0}
+      .tv-row .tv-teams{display:block;font-weight:800;font-size:.92rem;overflow-wrap:break-word;line-height:1.35}
+      .tv-row .tv-tip{display:block;color:var(--muted);font-size:.82rem;margin-top:2px;overflow-wrap:break-word}
+      .tv-row .tv-edge{font-family:"IBM Plex Mono",monospace;font-weight:700;color:var(--lime);
+        font-size:.85rem;white-space:nowrap;text-align:right}
+      .tv-row .tv-edge small{display:block;color:var(--muted);font-weight:600;font-size:.75rem}
+      .dash-empty{margin:14px 0 0;color:var(--muted);font-size:.92rem;line-height:1.65}
+      .onboarding{margin-top:14px;border:1px solid rgba(182,255,46,.45);border-radius:20px;
+        background:linear-gradient(180deg,#101c11,#0b130d);padding:20px}
+      .onboarding h3{margin:0;font-size:1.12rem;font-weight:900}
+      .onboarding ol{margin:14px 0 0;padding-left:22px;display:grid;gap:10px;color:#cbd3ca;
+        font-size:.95rem;line-height:1.6}
+      .onboarding .lp-btn{margin-top:16px}
+      .dash-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 4px}
+      .dash-tools label{font-weight:800;font-size:.875rem;color:var(--muted)}
+      .dash-tools select{min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);
+        color:var(--ink);font:inherit;font-weight:700;padding:10px 12px;max-width:100%}
+      .fav-toggle{min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);
+        color:var(--ink);font-weight:800;padding:10px 16px;cursor:pointer}
+      .fav-toggle[aria-pressed="true"]{background:rgba(255,176,46,.14);border-color:var(--value);color:#ffd27a}
+
+      /* ---------- karta meczu: odliczanie, pewność, ulubione, kopiowanie ---------- */
+      .m-count{font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:700;color:var(--muted);
+        white-space:nowrap}
+      .m-count.live-now{color:#ff8a94}
+      .confbar{display:block;height:6px;border-radius:99px;background:#242b26;overflow:hidden}
+      .confbar i{display:block;height:100%;border-radius:99px;background:var(--lime);
+        transition:width .5s ease}
+      .m-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+      .favbtn,.copytip{min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);
+        color:var(--muted);font-weight:700;font-size:.8125rem;padding:9px 14px;cursor:pointer;
+        max-width:100%;overflow-wrap:break-word;line-height:1.3}
+      .favbtn[aria-pressed="true"]{background:rgba(255,176,46,.14);border-color:var(--value);color:#ffd27a}
+      .copytip{margin-left:auto;color:var(--ink)}
+      .match.flash{border-color:var(--lime);box-shadow:0 0 0 3px rgba(182,255,46,.35)}
+
+      /* ---------- kupony jak bilety ---------- */
+      body .coupon{position:relative;border-radius:22px}
+      body .coupon .oddsrow{position:relative;padding-bottom:14px;border-bottom:2px dashed var(--line)}
+      body .coupon .oddsrow:before,body .coupon .oddsrow:after{content:"";position:absolute;bottom:-11px;
+        width:20px;height:20px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+      body .coupon .oddsrow:before{left:-28px}
+      body .coupon .oddsrow:after{right:-28px}
+      .chancebar{height:8px;border-radius:99px;background:#242b26;overflow:hidden;margin-top:12px}
+      .chancebar i{display:block;height:100%;border-radius:99px;background:var(--safe)}
+      .coupon.value .chancebar i{background:var(--value)}
+      .coupon.risky .chancebar i{background:var(--risky)}
+      .pro-checklist{list-style:none;margin:16px 0;padding:0;display:grid;gap:10px;text-align:left}
+      .pro-checklist li{position:relative;padding-left:28px;color:#cbd3ca;line-height:1.55;font-size:.95rem}
+      .pro-checklist li:before{content:"✓";position:absolute;left:0;color:var(--lime);font-weight:900}
+      .pro-mini-price{font-family:"IBM Plex Mono",monospace;color:var(--lime);font-weight:700}
+      .coupons-empty{border:1px dashed var(--line);border-radius:18px;padding:22px;color:var(--muted);
+        line-height:1.65;font-size:.95rem}
+
+      /* ---------- statystyka / admin: czytelność ---------- */
+      body .counter b{font-size:1.9rem}
+      .acc-search{width:100%;min-height:50px;margin:0 0 14px;padding:11px 14px;border:1px solid var(--line);
+        border-radius:14px;background:var(--panel3);color:var(--ink);font-size:1rem}
+      .fb-cta{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:10px 18px;
+        border:0;border-radius:12px;background:var(--lime);color:#0a1405;font-weight:900;cursor:pointer}
+
+      /* ---------- skeleton ładowania ---------- */
+      .auth-skeleton{display:none;margin-top:14px;gap:10px}
+      body.loading-content .auth-skeleton{display:grid}
+      .skl{height:16px;border-radius:8px;background:linear-gradient(90deg,#16241a 25%,#223528 50%,#16241a 75%);
+        background-size:800px 100%;animation:shimmer 1.4s infinite linear}
+      .skl.w60{width:60%}.skl.w85{width:85%}
     </style>
   </head>
   <body data-tab="analiza">
@@ -3218,10 +3497,50 @@
       <div class="wlock">Zaloguj się w aplikacji, aby zobaczyć kupony.</div>
     </section>
 
-    <section class="login-screen" id="login-screen" aria-label="Logowanie">
-      <div class="login-card">
+    <a class="skip-link" href="#auth-card">Przejdź do logowania</a>
+    <section class="login-screen" id="login-screen" aria-label="Analityk by haribo — analizy piłki i NBA">
+      <header class="lp-nav">
+        <div class="lp-nav-in">
+          <div class="lp-logo">Analityk<span class="dot">.</span><small>by haribo</small></div>
+          <nav class="lp-links" aria-label="Sekcje strony">
+            <a href="#lp-jak">Jak działa</a>
+            <a href="#lp-przyklad">Przykład</a>
+            <a href="#lp-cennik">Cennik</a>
+            <a href="#lp-faq">FAQ</a>
+          </nav>
+          <div class="lp-nav-cta">
+            <span class="age-badge" aria-label="Tylko dla osób pełnoletnich, 18 plus">18+</span>
+            <button class="lp-btn small ghost-nav" type="button" data-auth="login">Zaloguj się</button>
+            <button class="lp-btn small primary" type="button" data-auth="register">Załóż darmowe konto</button>
+          </div>
+        </div>
+      </header>
+      <div class="lp-wrap">
+      <div class="lp-hero">
+        <div class="lp-hero-copy">
+          <p class="lp-kicker">Piłka nożna + NBA · analizy aktualizowane co godzinę · 18+</p>
+          <h1 class="lp-h1">Każdy mecz rozebrany na czynniki pierwsze. <span class="hl">Ty decydujesz, czy grasz.</span></h1>
+          <p class="lp-sub">Analityk sprawdza formę, składy, kontuzje, xG, kursy i dziesięć innych kątów każdego meczu, a potem pokazuje typ, szacowaną szansę i to, czy kurs w ogóle się opłaca (Value czy Słaby kurs). Bez obietnic wygranej — z uzasadnieniem, które możesz sam zweryfikować.</p>
+          <div class="lp-cta-row">
+            <button class="lp-btn primary" type="button" data-auth="register">Załóż darmowe konto — zobacz 2 mecze</button>
+            <a class="lp-btn" href="#lp-przyklad">Zobacz przykładową analizę</a>
+          </div>
+          <p class="lp-micro">Konto darmowe: pełna analiza <b>2 meczów co 12 godzin</b>. Bez karty, bez zobowiązań. Tylko dla osób pełnoletnich (<b>18+</b>).</p>
+          <div class="ex-card" aria-label="Przykładowa karta meczu, dane ilustracyjne">
+            <span class="ex-badge">PRZYKŁAD — dane ilustracyjne</span>
+            <div class="ex-league">Liga przykładowa · <span class="ex-time">20:45</span></div>
+            <div class="ex-teams">
+              <span class="tside"><span class="crest ini" data-ini="A" style="background:#14532d;color:#fff" aria-hidden="true"></span><span class="tname">Drużyna A</span></span>
+              <span aria-hidden="true">–</span>
+              <span class="tside away"><span class="crest ini" data-ini="B" style="background:#1e3a5f;color:#fff" aria-hidden="true"></span><span class="tname">Drużyna B</span></span>
+            </div>
+            <span class="tip-chip value"><span class="tip-name">Drużyna A lub remis (1X)</span><span class="tip-odds">1,62 · 68%</span><span class="vpill value">Value</span></span>
+            <div class="ex-rows"><span>Tak wygląda każda analiza: typ, kurs, szansa i uzasadnienie w środku.</span></div>
+          </div>
+        </div>
+      <div class="login-card" id="auth-card">
       <form id="login-form" method="post" autocomplete="on">
-        <p class="login-kicker">Dostęp tylko dla zalogowanych</p>
+        <p class="login-kicker">Witaj z powrotem · 18+</p>
         <div class="brand login-brand">
           <h1 class="brand-name">Analityk<span class="brand-dot">.</span></h1>
           <p class="brand-by">by haribo</p>
@@ -3243,6 +3562,7 @@
         <button class="ghost-btn" type="button" id="show-forgot">Nie pamiętasz hasła?</button>
         <p class="auth-error" id="login-error" role="alert" hidden></p>
         <p class="auth-msg" id="content-status" role="status" hidden></p>
+        <div class="auth-skeleton" aria-hidden="true"><span class="skl w85"></span><span class="skl w60"></span><span class="skl"></span></div>
         <details class="auth-details">
           <summary>Jak działa konto i reset hasła</summary>
           <p class="login-foot remember-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Konto działa na każdej przeglądarce i telefonie — ten sam login i hasło wszędzie. Na tym urządzeniu strona zapamięta logowanie, więc następnym razem wejdziesz od razu, dopóki sam się nie wylogujesz.</span></p>
@@ -3276,7 +3596,7 @@
           <p class="brand-by">by haribo</p>
         </div>
         <h1 class="register-title">Załóż konto</h1>
-        <p class="login-sub">Wybierz własny login i hasło. Od razu zobaczysz pełną analizę 2 meczów łącznie wylosowanych na bieżące 12 godzin — najpierw z dzisiejszej piłki, a gdy piłki jest mniej niż 2, brakujące mecze dobierane są z NBA. Typ, kurs i szczegóły, ale tylko z tych 2 meczów. Te same 2 mecze widzi każdy darmowy użytkownik; o 00:00 i 12:00 czasu polskiego losowana jest kolejna para, a poprzednia znika. Kupony oraz cała analiza piłki i NBA na 4 dni są w dostępie PRO od admina.</p>
+        <p class="login-sub">Nick, e-mail i hasło — minuta i widzisz pełną analizę 2 meczów na bieżące 12 godzin (najpierw piłka, braki uzupełnia NBA; losowania o 00:00 i 12:00 czasu polskiego). Bez karty. Kupony i wszystkie mecze są w PRO.</p>
         <div class="auth-field">
           <label for="reg-login">Twój login (nick)</label>
           <input id="reg-login" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40" aria-describedby="reg-login-hint" required>
@@ -3302,6 +3622,7 @@
           </div>
         </div>
         <button class="auth-btn" type="submit">Załóż konto i zobacz 2 mecze</button>
+        <p class="auth-hint">Zakładając konto potwierdzasz, że masz ukończone 18 lat. Analizy są informacyjne i nie gwarantują wyniku — graj odpowiedzialnie.</p>
         <button class="ghost-btn" type="button" id="show-login">Mam już konto — zaloguj się</button>
         <p class="auth-error" id="register-error" role="alert" hidden></p>
         <details class="auth-details">
@@ -3309,6 +3630,149 @@
           <p class="login-foot">Konto zakładasz na swoim urządzeniu i działa ono wszędzie — na każdej przeglądarce i telefonie. Strona zapamięta logowanie tutaj, a login podaj adminowi, jeśli chcesz dostęp PRO — nada Ci go zdalnie, bez logowania na jego urządzeniu.</p>
         </details>
       </form>
+      </div>
+      </div>
+
+      <section class="lp-section" aria-label="Skuteczność w liczbach">
+        <div class="trust-grid">
+          <div class="trust-tile"><b>77/105 · 73,3%</b><span>skuteczność głównych typów (rozstrzygnięte mecze)</span></div>
+          <div class="trust-tile"><b>11/39</b><span>trafione kupony</span></div>
+          <div class="trust-tile"><b>64/93 · 68,8%</b><span>trafione zdarzenia kuponów</span></div>
+          <div class="trust-tile"><b>10</b><span>analityków na każdy mecz, zawsze</span></div>
+          <div class="trust-tile"><b>co 1 h</b><span>aktualizacje analiz i kursów</span></div>
+        </div>
+        <p class="trust-note">Liczby z 29.12.2026, liczone automatycznie z rozstrzygniętych meczów. Skuteczność typów to nie zysk — o wyniku decydują też kursy i stawki, a przeszłe wyniki nie gwarantują przyszłych. Kupony trafiają rzadziej niż pojedyncze typy, bo każde zdarzenie musi wejść. Pokazujemy obie liczby, nie tylko tę ładniejszą.</p>
+      </section>
+
+      <section class="lp-section" id="lp-co" aria-label="Co dostajesz">
+        <h2 class="lp-h2">Co dostajesz w środku</h2>
+        <p class="lp-h2sub">Wszystko na dziś, jutro i kolejne dni — piłka i NBA w jednym miejscu, odświeżane co godzinę.</p>
+        <div class="feat-grid">
+          <article class="feat"><span class="fnum">01</span><h3>Analizy każdego meczu</h3><p>Typ główny, szacowana szansa w procentach i przewidywany wynik. Na karcie widzisz tylko to, co najważniejsze — szczegóły rozwijasz jednym tapnięciem.</p></article>
+          <article class="feat"><span class="fnum">02</span><h3>Kupony: bezpieczny, valuebet, ryzykowny</h3><p>Trzy kupony dziennie o różnym poziomie ryzyka, każdy z łącznym kursem i szansą. Sam wybierasz, czy w ogóle grasz i za ile.</p></article>
+          <article class="feat"><span class="fnum">03</span><h3>Radar value — czy kurs się opłaca</h3><p>Porównujemy naszą szansę z szansą wynikającą z kursu. Różnica (edge) co najmniej 0,4 pkt = Value. Poniżej = Słaby kurs: typ może wejść, ale kurs go nie opłaca.</p></article>
+          <article class="feat"><span class="fnum">04</span><h3>„Dlaczego ten typ” z liczbami</h3><p>Każda analiza ma uzasadnienie: forma, Ostatnie 5 obu drużyn, mecze bezpośrednie (H2H), kontuzje i składy. Żaden typ nie bierze się znikąd.</p></article>
+          <article class="feat"><span class="fnum">05</span><h3>Strzelcy i zawodnicy — nazwiskami</h3><p>Szanse na gola, celny strzał czy kartkę konkretnych zawodników (nazwisko, nie „napastnik gospodarzy”), a w NBA punkty, zbiórki, asysty i double-/triple-double.</p></article>
+          <article class="feat"><span class="fnum">06</span><h3>Aktualizacje co godzinę</h3><p>Składy, kontuzje i kursy zmieniają się w ciągu dnia — analizy też. Zakończony mecz znika z Analizy, a jego wynik zostaje w historii skuteczności.</p></article>
+        </div>
+      </section>
+
+      <section class="lp-section" id="lp-jak" aria-label="Jak działa Analityk">
+        <h2 class="lp-h2">Jak działa Analityk</h2>
+        <div class="steps">
+          <article class="step"><h3>Zakładasz darmowe konto</h3><p>Nick, e-mail, hasło. Od razu widzisz pełną analizę 2 meczów wylosowanych na bieżące 12 godzin (najpierw piłka, braki uzupełnia NBA; losowania o 00:00 i 12:00 czasu polskiego).</p></article>
+          <article class="step"><h3>Czytasz analizę, nie tylko typ</h3><p>Szansa w %, chip kurs · %, plakietka Value/Słaby kurs i sekcja „Dlaczego ten typ”. Widzisz też rozrzut ocen analityków, więc wiesz, jak zgodna jest analiza.</p></article>
+          <article class="step"><h3>Decydujesz sam</h3><p>Grasz, nie grasz, grasz inaczej. Analityk nie przyjmuje zakładów i nie gwarantuje wyników. PRO odblokowuje wszystkie mecze i kupony.</p></article>
+        </div>
+        <div class="analysts-box">
+          <h3>10 analityków na każdy mecz. Zawsze.</h3>
+          <p>Każdy mecz — bez wyjątków — ocenia dziesięć niezależnych spojrzeń, każde z własną szansą w procentach. Końcowy procent to ich średnia, a rozrzut ocen pokazujemy na karcie.</p>
+          <div class="achips">
+            <span class="achip"><b>01</b> Forma</span><span class="achip"><b>02</b> Mecze bezpośrednie (H2H)</span>
+            <span class="achip"><b>03</b> Kontuzje i składy</span><span class="achip"><b>04</b> xG / jakość okazji</span>
+            <span class="achip"><b>05</b> Strzelcy (nazwiska)</span><span class="achip"><b>06</b> Kartki i sędzia</span>
+            <span class="achip"><b>07</b> Zmęczenie i terminarz</span><span class="achip"><b>08</b> Pogoda i tempo</span>
+            <span class="achip"><b>09</b> Kursy i value</span><span class="achip"><b>10</b> Adwokat diabła — co może pójść źle</span>
+          </div>
+          <p>W NBA te same role grają m.in. kontuzje, tempo, zbiórki i linie zawodników.</p>
+        </div>
+      </section>
+
+      <section class="lp-section" id="lp-przyklad" aria-label="Przykładowa analiza">
+        <h2 class="lp-h2">Tak wygląda analiza</h2>
+        <p class="lp-h2sub">Przykład ilustracyjny — drużyny i liczby wymyślone na potrzeby pokazu. Prawdziwe analizy zobaczysz po zalogowaniu.</p>
+        <div class="ex-card">
+          <span class="ex-badge">PRZYKŁAD</span>
+          <div class="ex-league">Liga przykładowa · <span class="ex-time">20:45</span></div>
+          <div class="ex-teams">
+            <span class="tside"><span class="crest ini" data-ini="A" style="background:#14532d;color:#fff" aria-hidden="true"></span><span class="tname">Drużyna A</span></span>
+            <span aria-hidden="true">–</span>
+            <span class="tside away"><span class="crest ini" data-ini="B" style="background:#1e3a5f;color:#fff" aria-hidden="true"></span><span class="tname">Drużyna B</span></span>
+          </div>
+          <span class="tip-chip value"><span class="tip-name">Typ: Drużyna A lub remis (1X)</span><span class="tip-odds">1,62 · 68%</span><span class="vpill value">Value</span></span>
+          <span class="confbar" role="img" aria-label="Szansa typu: 68%" style="margin-top:12px"><i style="width:68%"></i></span>
+          <div class="ex-rows">
+            <span>Przewidywany wynik: <span class="mono">2:1</span></span>
+            <span>Radar value: nasza szansa <span class="mono">68%</span> · szansa z kursu <span class="mono">61,7%</span> · edge <span class="mono">+6,3 pkt</span> → Value</span>
+            <span>Rozrzut analityków: <span class="mono">61–74%</span> (średnia 68%)</span>
+          </div>
+          <details class="subacc"><summary>Dlaczego ten typ</summary><div class="subacc-body"><p class="ctx">Drużyna A wygrała 4 z ostatnich 5 meczów u siebie i traci średnio 0,8 gola na mecz. Drużyna B gra bez dwóch podstawowych obrońców (Nazwisko, Nazwisko — kontuzje), a jej xG na wyjazdach to 1,1. Kurs 1,62 daje szansę 61,7%, my szacujemy 68% — stąd Value.</p></div></details>
+          <details class="subacc"><summary>Ostatnie 5 — Drużyna A / Drużyna B</summary><div class="subacc-body"><p class="ctx">A: W W R W P · B: P R W P R</p></div></details>
+          <details class="subacc"><summary>Mecze bezpośrednie (H2H)</summary><div class="subacc-body"><p class="ctx">Ostatnie 4 mecze: 2 wygrane A, 1 remis, 1 wygrana B. W 3 z 4 padły gole obu drużyn.</p></div></details>
+          <details class="subacc"><summary>Strzelcy i zawodnicy</summary><div class="subacc-body"><p class="ctx">Gol: Nazwisko (A) — ok. 38% [~2,63 · ok. 38%]; Nazwisko (B) — ok. 31%. Kurs z ~ to kurs sprawiedliwy z naszej szansy, nie oferta bukmachera.</p></div></details>
+          <details class="subacc"><summary>Ryzyko (adwokat diabła)</summary><div class="subacc-body"><p class="ctx">Drużyna A grała 3 dni temu w pucharze — zmęczenie może obniżyć tempo w drugiej połowie. Jeśli składy przed meczem się zmienią, analiza zaktualizuje się przy najbliższej godzinowej aktualizacji.</p></div></details>
+        </div>
+        <p class="chip-legend-lp">Chip przy typie: <b>kurs · szansa</b>. Limonkowy = Value, szary = Słaby kurs. Kurs z <b>~</b> to kurs sprawiedliwy policzony z naszej szansy (100 / %), nie oferta bukmachera. <b>ok. X%</b> = nasz szacunek z analizy.</p>
+        <div class="lp-cta-row"><button class="lp-btn primary" type="button" data-auth="register">Zobacz prawdziwe analizy — załóż darmowe konto</button></div>
+      </section>
+
+      <section class="lp-section" id="lp-cennik" aria-label="Cennik">
+        <h2 class="lp-h2">Cennik</h2>
+        <p class="lp-h2sub">Zacznij za darmo. PRO odblokowuje wszystko — płatności uruchamiamy wkrótce, cena startowa jest propozycją na start sprzedaży. 18+</p>
+        <div class="price-grid">
+          <article class="price-card">
+            <h3>Free</h3>
+            <p class="amount">0 zł</p>
+            <p class="was">Na zawsze, bez karty płatniczej.</p>
+            <ul class="price-list">
+              <li>Pełna analiza <b>2 meczów co 12 godzin</b> (losowania 00:00 i 12:00, czas polski; najpierw piłka, braki uzupełnia NBA; te same 2 mecze dla każdego konta Free)</li>
+              <li>Typ, kurs, szansa %, radar value i „Dlaczego ten typ” w tych 2 meczach</li>
+              <li>Aktualizacje co godzinę</li>
+              <li>Bez karty płatniczej</li>
+            </ul>
+            <button class="lp-btn" type="button" data-auth="register">Załóż darmowe konto</button>
+          </article>
+          <article class="price-card pro">
+            <h3>PRO</h3>
+            <p class="amount">49 zł <small>/ mies.</small></p>
+            <p class="was">Cena founding dla pierwszych 50 osób, potem 79 zł / mies.</p>
+            <div class="price-badges"><span class="price-badge">Cena startowa — pierwsze 50 osób</span><span class="price-badge ghost">Płatności wkrótce</span></div>
+            <ul class="price-list">
+              <li><b>Wszystkie analizy piłki i NBA</b> na dziś i kolejne dni (nie tylko 2 mecze)</li>
+              <li><b>3 kupony dziennie</b>: bezpieczny, valuebet, ryzykowny</li>
+              <li>Strzelcy i zawodnicy nazwiskami, propsy NBA (punkty/zbiórki/asysty, double-double)</li>
+              <li>Radar value/edge na każdej karcie, Ostatnie 5, H2H, „Dlaczego ten typ”</li>
+              <li>Aktualizacje co godzinę, alarm składów przed meczem</li>
+              <li>Anulujesz, kiedy chcesz — dostęp działa do końca opłaconego okresu</li>
+            </ul>
+            <button class="lp-btn primary" type="button" data-auth="register">Zapisz się na start PRO</button>
+            <p class="price-micro">Płatności (BLIK/karta) uruchamiamy wkrótce — dziś zakładasz darmowe konto, a PRO nadaje admin po Twoim loginie. Cena 49 zł/mies. dla pierwszych 50 osób, potem 79 zł/mies. — finalne warunki potwierdzi regulamin przed pierwszą płatnością. Nikt nie pobierze Ci pieniędzy bez Twojej zgody.</p>
+          </article>
+        </div>
+        <p class="price-note">PRO to dostęp do analiz, nie gwarancja wygranej. Nawet typ o szansie 90% przegrywa średnio raz na dziesięć. Graj tylko za kwoty, które możesz stracić. 18+</p>
+      </section>
+
+      <section class="lp-section" id="lp-faq" aria-label="Najczęstsze pytania">
+        <h2 class="lp-h2">FAQ</h2>
+        <div class="faq">
+          <details><summary>Czy gwarantujecie wygraną?</summary><div class="faq-body">Nie. Nikt uczciwie nie może. Pokazujemy szacowaną szansę w procentach i uzasadnienie — mecz nadal może ułożyć się inaczej. Jeśli ktoś obiecuje Ci „pewniaki”, uciekaj.</div></details>
+          <details><summary>Co to jest edge / Value / Słaby kurs?</summary><div class="faq-body">Edge to różnica między naszą szansą a szansą wynikającą z kursu (100 / kurs). Edge co najmniej +0,4 pkt oznaczamy jako Value — kurs płaci więcej, niż wynika z naszej szansy. Poniżej to Słaby kurs: typ może wejść, ale na dłuższą metę taki kurs się nie opłaca.</div></details>
+          <details><summary>Skąd bierze się procent przy typie?</summary><div class="faq-body">Każdy mecz ocenia 10 analityków (forma, H2H, kontuzje, xG, strzelcy, kartki, zmęczenie, pogoda/tempo, kursy, adwokat diabła). Końcowy procent to średnia ich ocen, a rozrzut pokazujemy na karcie.</div></details>
+          <details><summary>Jak często aktualizujecie analizy?</summary><div class="faq-body">Co godzinę — składy, kontuzje, kursy i typy. Zakończone mecze znikają z Analizy, a ich wyniki zostają w historii skuteczności.</div></details>
+          <details><summary>Co dokładnie dostaję za darmo?</summary><div class="faq-body">Pełną analizę 2 meczów co 12 godzin — tych samych dla każdego konta Free, losowanych o 00:00 i 12:00 czasu polskiego (najpierw piłka, braki uzupełnia NBA). Kupony i pozostałe mecze są w PRO.</div></details>
+          <details><summary>Czy mogę anulować PRO?</summary><div class="faq-body">Tak, w każdej chwili. Dostęp działa do końca opłaconego okresu i nie odnawia się po anulowaniu. Finalne zasady potwierdzi regulamin przed startem sprzedaży.</div></details>
+          <details><summary>Czy Analityk przyjmuje zakłady?</summary><div class="faq-body">Nie. To serwis informacyjny z analizami. Nie jesteśmy bukmacherem, nie przyjmujemy stawek i nie wypłacamy wygranych. Kursy na stronie są orientacyjne i mogą się zmienić u bukmachera.</div></details>
+          <details><summary>Kto może korzystać z Analityka?</summary><div class="faq-body">Tylko osoby pełnoletnie (18+). Graj odpowiedzialnie: ustal limit, nie odrabiaj strat i traktuj zakłady jako rozrywkę, nie sposób na zarobek. Jeśli gra przestaje być zabawą, zrób przerwę i poszukaj pomocy.</div></details>
+        </div>
+      </section>
+
+      <section class="lp-final" aria-label="Załóż darmowe konto">
+        <h2>Zobacz dzisiejsze analizy za darmo</h2>
+        <p>Załóż konto w minutę i sprawdź pełną analizę 2 meczów na najbliższe 12 godzin. Bez karty. Bez obietnic — z liczbami, które możesz zweryfikować.</p>
+        <div class="lp-cta-row">
+          <button class="lp-btn" type="button" data-auth="register">Załóż darmowe konto</button>
+          <button class="lp-btn ghost" type="button" data-auth="login">Mam konto — zaloguj się</button>
+        </div>
+      </section>
+
+      <footer class="lp-foot">
+        <p><b>18+ Graj odpowiedzialnie.</b> Analityk by haribo to serwis informacyjny — analizy i szacowane prawdopodobieństwa, bez gwarancji wyniku. Nie jesteśmy bukmacherem i nie przyjmujemy zakładów. Kursy są orientacyjne i mogą się zmienić. Graj tylko za kwoty, które możesz stracić, ustal własny limit i nigdy nie odrabiaj strat. Zakłady to rozrywka, nie sposób na zarobek. Przeszła skuteczność nie gwarantuje przyszłych wyników.</p>
+        <p>Regulamin · Prywatność · Kontakt — opublikujemy przed startem płatności PRO.</p>
+      </footer>
+      </div>
+      <div class="lp-sticky-cta">
+        <button class="lp-btn" type="button" data-auth="login">Zaloguj się</button>
+        <button class="lp-btn primary" type="button" data-auth="register">Załóż darmowe konto</button>
       </div>
     </section>
 
@@ -3406,8 +3870,16 @@
       <div class="pro-lock" id="kupony-lock">
         <p class="pl-kicker">Dostęp PRO</p>
         <h2>Kupony są tylko w PRO</h2>
-        <p>Na koncie darmowym widzisz pełną analizę tylko 2 meczów łącznie wylosowanych na bieżące 12 godzin — najpierw z dzisiejszej piłki, a gdy piłki jest mniej niż 2, brakujące mecze dobierane są z NBA. Te same 2 mecze widzi każdy darmowy użytkownik, a co 12 godzin (o 00:00 i 12:00 czasu polskiego) losowana jest kolejna para. Kupony oraz cała analiza piłki i NBA na 4 dni są w dostępie PRO.</p>
-        <p>Podaj adminowi swój login: <b id="pro-lock-login">—</b> — admin wpisze go w panelu i jednym kliknięciem da Ci dostęp PRO.</p>
+        <p>W PRO widzisz wszystkie mecze piłki i NBA na dziś i kolejne dni, 3 kupony dziennie (bezpieczny, valuebet, ryzykowny), strzelców nazwiskami i radar value na każdej karcie. Na koncie darmowym zostają Ci 2 wylosowane mecze co 12 godzin.</p>
+        <ul class="pro-checklist">
+          <li>Wszystkie analizy — nie tylko 2 mecze</li>
+          <li>3 kupony dziennie</li>
+          <li>Strzelcy i propsy NBA nazwiskami</li>
+          <li>Top value i Mecz dnia bez ograniczeń</li>
+          <li>Aktualizacje co godzinę + alarm składów</li>
+        </ul>
+        <p><span class="pro-mini-price">PRO 49 zł/mies.</span> dla pierwszych 50 osób, potem 79 zł/mies. Płatności (BLIK/karta) uruchamiamy wkrótce — dziś dostęp PRO nadaje admin po Twoim loginie: <b id="pro-lock-login">—</b>.</p>
+        <p>Bez gwarancji wygranej. Anulujesz, kiedy chcesz. 18+</p>
       </div>
       <h2 class="sec" id="kupony-title">Kupony na dziś</h2>
       <p class="secsub" id="kupony-sub"></p>
@@ -3468,9 +3940,33 @@
       </section>
 
       <section class="panel" id="panel-analiza" role="tabpanel" aria-labelledby="tab-analiza">
+      <div class="dash-status" id="dash-status" role="status" hidden></div>
+      <div class="onboarding" id="onboarding" hidden>
+        <h3>Witaj w Analityku — 3 rzeczy na start</h3>
+        <ol>
+          <li><b>Twoje mecze na dziś.</b> <span id="onboarding-free">Pełną analizę widzisz w meczach oznaczonych jako darmowe. Kolejne losowanie o 00:00 albo 12:00 czasu polskiego.</span></li>
+          <li><b>Czytaj chip: kurs · szansa.</b> Limonkowy Value = kurs opłaca się względem naszej szansy. Szary Słaby kurs = typ może wejść, ale kurs nie płaci.</li>
+          <li><b>Rozwiń „Dlaczego ten typ”.</b> Tam są liczby: forma, Ostatnie 5, H2H i kontuzje. Decyzja zawsze należy do Ciebie.</li>
+        </ol>
+        <button class="lp-btn primary small" type="button" id="onboarding-close">Rozumiem, pokaż mecze</button>
+      </div>
       <div class="free-banner" id="free-banner" role="status" hidden></div>
+      <div class="dash-grid" id="dash-grid" hidden>
+        <article class="dash-card mod" id="match-of-day" aria-label="Mecz dnia"></article>
+        <article class="dash-card" id="top-value" aria-label="Top value dziś"></article>
+      </div>
       <h2 class="sec">Analiza</h2>
       <p class="secsub" id="analiza-sub"></p>
+      <div class="dash-tools">
+        <label for="sort-select">Sortuj</label>
+        <select id="sort-select" aria-label="Sortowanie meczów">
+          <option value="default" selected>Liga i godzina</option>
+          <option value="time">Godzina</option>
+          <option value="prob">Szansa % (najwyższa)</option>
+          <option value="edge">Edge / value (najwyższy)</option>
+        </select>
+        <button class="fav-toggle" type="button" id="fav-toggle" aria-pressed="false">★ Tylko ulubione</button>
+      </div>
 
       <div class="filters">
         <div class="chips" id="chips" role="group" aria-label="Filtr lig"></div>
@@ -3588,6 +4084,7 @@
         <p>Daj PRO, usuń dostęp albo zresetuj hasło przy koncie.</p>
         
         <button class="logout-btn" id="refresh-accounts" type="button" style="margin-bottom:18px">Odśwież listę</button>
+        <input class="acc-search" id="acc-search" type="search" placeholder="Szukaj konta po loginie…" aria-label="Szukaj konta po loginie" autocomplete="off">
         <p class="auth-msg" id="acc-msg" role="status" hidden></p>
         <div class="temp-pass" id="temp-pass-box" role="status" hidden>
           <span class="tp-title">Hasło tymczasowe dla konta „<span id="temp-pass-login">—</span>”</span>
@@ -3780,6 +4277,7 @@
           '<div class="oddsrow"><div class="odds">'+fmt(c.odds)+'</div>'+
             '<div class="chance">'+(hasChance ? '<small>szansa</small><b>'+c.chance.replace("ok. ","")+'</b>' : '<b>'+(c.statusTxt || "Rozliczony")+'</b>')+
             '<small>'+c.legs.length+' zdarzenia</small></div></div>'+
+          (hasChance ? '<div class="chancebar" role="img" aria-label="Szansa kuponu: '+c.chance+'"><i style="width:'+Math.max(0,Math.min(100,parseNum(c.chance)))+'%"></i></div>' : '')+
           trackHTML(c)+
           '<ul class="legs legs-visible">'+legs+'</ul>'+
           '<button class="copybtn" type="button" data-copy="'+i+'">Kopiuj kupon</button>'+
@@ -4232,14 +4730,23 @@ var PROP_ODDS = {};
           '<span class="tip-odds">'+esc(oddsTxt)+' · '+esc(shortProbTxt(m))+'</span>'+
           '<span class="vpill '+(val ? "value" : "novalue")+'">'+(val ? "Value" : "Słaby kurs")+'</span></span>';
       }
+      function escAttr(s){ return esc(s).replace(/"/g, "&quot;"); }
       function matchSummary(m){
         var timeHtml = m.live
           ? '<span class="time live"><span class="livedot" aria-hidden="true"></span>'+esc(m.live)+'</span>'
           : '<span class="time">'+esc(m.t)+'</span>';
+        var probW = Math.max(0, Math.min(100, parseFloat(m.prob) || 0));
         return '<summary class="match-sum"><span class="m-top">'+timeHtml+
+          '<span class="m-count" data-countdown aria-label="Czas do meczu"></span>'+
           '<span class="m-details-label">Szczegóły<span class="chev" aria-hidden="true">›</span></span></span>'+
           '<span class="teams">'+esc(m.home)+' – '+esc(m.away)+'</span>'+
-          tipChip(m)+'</summary>';
+          tipChip(m)+
+          '<span class="confbar" role="img" aria-label="Szansa typu: '+escAttr(m.probTxt || (probW + "%"))+'"><i style="width:'+probW+'%"></i></span>'+
+          '<span class="m-actions">'+
+            '<button type="button" class="favbtn" data-fav="'+escAttr(m.home)+'" aria-pressed="false" aria-label="Ulubiona drużyna: '+escAttr(m.home)+'">★ '+esc(m.home)+'</button>'+
+            '<button type="button" class="favbtn" data-fav="'+escAttr(m.away)+'" aria-pressed="false" aria-label="Ulubiona drużyna: '+escAttr(m.away)+'">★ '+esc(m.away)+'</button>'+
+            '<button type="button" class="copytip" data-copy-tip aria-label="Kopiuj typ meczu '+escAttr(m.home)+' – '+escAttr(m.away)+'">Kopiuj typ</button>'+
+          '</span></summary>';
       }
       
       function bullets(html){
@@ -4266,20 +4773,31 @@ var PROP_ODDS = {};
         var out = "";
         if(e.lh && e.lh.length) out += '<details class="subacc"><summary>Ostatnie 5 — '+esc(m.home)+'</summary><div class="subacc-body">'+formRowsHTML(e.lh)+'</div></details>';
         if(e.la && e.la.length) out += '<details class="subacc"><summary>Ostatnie 5 — '+esc(m.away)+'</summary><div class="subacc-body">'+formRowsHTML(e.la)+'</div></details>';
-        if(e.h2h && e.h2h.length) out += '<details class="subacc"><summary>H2H — ostatnie bezpośrednie</summary><div class="subacc-body">'+
-          e.h2h.map(function(x){ return '<div class="form-row"><span class="fdate">'+esc(x.date||"")+'</span><span class="fopp">'+esc(x.home||"")+' – '+esc(x.away||"")+'</span><span class="fscore">'+esc(x.score||"")+'</span></div>'; }).join("")+'</div></details>';
+        if(e.h2h && e.h2h.length) out += '<details class="subacc"><summary>Mecze bezpośrednie (H2H)</summary><div class="subacc-body">'+
+          e.h2h.map(function(x){
+            var pair = (x.home || x.away) ? esc(x.home||"")+' – '+esc(x.away||"")
+              : esc(m.home)+' – '+esc(x.opp||"");
+            return '<div class="form-row"><span class="fdate">'+esc(x.date||"")+'</span><span class="fopp">'+pair+'</span><span class="fscore">'+esc(x.score||"")+'</span>'+
+              (x.res ? '<span class="res '+esc(x.res)+'">'+esc(x.res)+'</span>' : '')+'</div>';
+          }).join("")+'</div></details>';
         var why = "";
         if(e.analysts) why += '<p class="analysts-line">'+esc(e.analysts)+'</p>';
         if(e.why && e.why.length) why += '<ul class="why-list">'+e.why.map(function(w){ return '<li>'+esc(w)+'</li>'; }).join("")+'</ul>';
-        if(e.scorers && e.scorers.length) why += '<h4>Strzelcy — kto strzeli gola</h4>'+e.scorers.map(function(x){
-          return '<div class="scorer-row"><span class="sname"><b>'+esc(x.name)+'</b> <span class="steam">'+esc(x.team||"")+(x.note ? ' · '+esc(x.note) : '')+'</span></span>'+
-            '<span class="fscore">'+esc(String(x.prob))+'% · '+esc(String(x.odds))+'</span></div>';
-        }).join("");
         if(why) out += '<details class="subacc"><summary>Dlaczego ten typ</summary><div class="subacc-body">'+why+'</div></details>';
+        if(e.scorers && e.scorers.length) out += '<details class="subacc"><summary>Strzelcy — kto strzeli gola</summary><div class="subacc-body">'+
+          e.scorers.map(function(x){
+            return '<div class="scorer-row"><span class="sname"><b>'+esc(x.name)+'</b> <span class="steam">'+esc(x.team||"")+(x.note ? ' · '+esc(x.note) : '')+'</span></span>'+
+              '<span class="fscore">'+esc(String(x.prob))+'% · '+esc(String(x.odds))+'</span></div>';
+          }).join("")+'</div></details>';
         return out;
       }
+      function matchDataAttrs(m){
+        return ' data-home="'+escAttr(m.home)+'" data-away="'+escAttr(m.away)+
+          '" data-prob="'+escAttr(m.prob)+'" data-t="'+escAttr(m.t)+
+          '" data-tip="'+escAttr(m.tip)+'" data-odds="'+escAttr(m.odds)+'"';
+      }
       function nbaCard(m){
-        return '<details class="match" data-league="'+m.lg+'" data-search="'+esc(norm(m.home+" "+m.away+" "+m.tip))+'">'+
+        return '<details class="match" data-league="'+m.lg+'" data-search="'+esc(norm(m.home+" "+m.away+" "+m.tip))+'"'+matchDataAttrs(m)+'>'+
           matchSummary(m)+
           '<div class="match-body">'+
             '<div class="score-line"><span>Przewidywany wynik</span><b>'+m.score+'</b></div>'+
@@ -4300,7 +4818,7 @@ var PROP_ODDS = {};
               return '<a href="'+s[1]+'" target="_blank" rel="noopener noreferrer">Źródło: '+esc(s[0])+'</a>';
             }).join("")+'</div>'
           : "";
-        return '<details class="match" data-league="'+m.lg+'" data-search="'+esc(norm(m.home+" "+m.away+" "+m.tip))+'">'+
+        return '<details class="match" data-league="'+m.lg+'" data-search="'+esc(norm(m.home+" "+m.away+" "+m.tip))+'"'+matchDataAttrs(m)+'>'+
           matchSummary(m)+
           '<div class="match-body">'+
             '<div class="score-line"><span>Przewidywany wynik</span><b>'+m.score+'</b>'+
@@ -5820,7 +6338,8 @@ var STATS_HISTORY = [];
             'Te same 2 mecze widzi każdy darmowy użytkownik. Kolejne losowanie za <b>' +
             fmtLeft(win.end - Date.now()) + '</b> (o ' + fmtWhenWarsaw(win.end) +
             ' czasu polskiego) — wtedy pojawi się kolejna para meczów, a obecna zniknie. Kupony, cała analiza piłki i NBA oraz kolejne dni są w dostępie PRO — podaj adminowi swój login: <b>' +
-            escText(account.login) + '</b>, a da Ci PRO jednym kliknięciem.';
+            escText(account.login) + '</b>, a da Ci PRO jednym kliknięciem.' +
+            '<br><button type="button" class="fb-cta" data-goto-kupony>Zobacz, co daje PRO</button>';
         }
         function clearRestrictions(){
           document.body.classList.remove("role-free", "role-pro", "role-admin");
@@ -6866,9 +7385,14 @@ var STATS_HISTORY = [];
       function splitTeams(text){
         var t = text.trim();
         var m = t.split(/\s+–\s+|\s+-\s+|\s+@\s+|\s+vs\.?\s+/i);
-        if(m.length===2 && (CRESTS[m[0].trim()]||FALLBACK[m[0].trim()]) && (CRESTS[m[1].trim()]||FALLBACK[m[1].trim()]))
-          return [m[0].trim(), m[1].trim(), t.indexOf('@')!==-1 ? ' @ ' : ' – '];
-        return null;
+        if(m.length!==2) return null;
+        var a = m[0].trim(), b = m[1].trim();
+        /* Znana drużyna = herb z CDN; nieznana = inicjały w kolorach
+           (crestEl robi fallback). Odrzucamy tylko tekst, który nie
+           wygląda jak para drużyn (dwukropek, procent, kurs). */
+        if(!a || !b || a.length>42 || b.length>42) return null;
+        if(/[:%@]|\d+[.,]\d+/.test(a) || /[:%@]|\d+[.,]\d+/.test(b)) return null;
+        return [a, b, t.indexOf('@')!==-1 ? ' @ ' : ' – '];
       }
       function decoratePair(el){
         if(el.getAttribute('data-crested')) return;
@@ -6896,6 +7420,21 @@ var STATS_HISTORY = [];
       function decorateInline(el){
         if(el.getAttribute('data-crested')) return;
         el.setAttribute('data-crested','1');
+        /* Noga kuponu / historia: „Drużyna A–Drużyna B: typ…” — herby
+           obu drużyn także wtedy, gdy nie ma ich w mapie CRESTS. */
+        var first = el.firstChild;
+        if(first && first.nodeType === 3){
+          var pm = first.nodeValue.match(/^([^:–—-]{2,42}?)\s*[–—-]\s*([^:–—-]{2,42}?)(:.*)$/);
+          if(pm && !/[%@]|\d+[.,]\d+/.test(pm[1]) && !/[%@]|\d+[.,]\d+/.test(pm[2])){
+            var frag0 = document.createDocumentFragment();
+            frag0.appendChild(crestEl(pm[1].trim(), true));
+            frag0.appendChild(document.createTextNode(pm[1].trim() + ' – '));
+            frag0.appendChild(crestEl(pm[2].trim(), true));
+            frag0.appendChild(document.createTextNode(pm[2].trim() + pm[3]));
+            el.replaceChild(frag0, first);
+            return;
+          }
+        }
         var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
         var nodes = [];
         while(walker.nextNode()) nodes.push(walker.currentNode);
@@ -6924,7 +7463,7 @@ var STATS_HISTORY = [];
         });
       }
       function run(){
-        document.querySelectorAll('.match .teams, .ac-match').forEach(decoratePair);
+        document.querySelectorAll('.match .teams, .ac-match, .mod-teams').forEach(decoratePair);
         document.querySelectorAll('.legs .what, .g-row-match, .g-bl-match, .hist .name').forEach(decorateInline);
       }
       var scheduled = false;
@@ -6936,6 +7475,432 @@ var STATS_HISTORY = [];
       if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
       else run();
       new MutationObserver(schedule).observe(document.documentElement, {childList:true, subtree:true});
+    })();
+    </script>
+    <script>
+    /* Dopracowanie 29.12.2026: dashboard (status, Mecz dnia, Top value,
+       sortowanie, ulubione, odliczanie, kopiowanie typu, onboarding).
+       Czyta wyłącznie payload bieżącej roli (CONTENT/DAYS/NBA_DAYS) —
+       free widzi tylko swoje 2 mecze, nic nie jest dociągane spoza roli. */
+    (function(){
+      "use strict";
+      function $(id){ return document.getElementById(id); }
+      function storeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+      function storeSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+      function fmt1(n){ return n.toFixed(1).replace(".", ","); }
+      function isAuthed(){ return document.body.classList.contains("authed"); }
+      function role(){
+        if(document.body.classList.contains("role-admin")) return "admin";
+        if(document.body.classList.contains("role-pro")) return "pro";
+        if(document.body.classList.contains("role-free")) return "free";
+        return null;
+      }
+      function pool(){
+        if(typeof CONTENT === "undefined" || !CONTENT) return [];
+        var day = (currentSport === "nba" ? NBA_DAYS : DAYS)[slotISO(currentSport, currentDay)];
+        return ((day && day.matches) || []).filter(function(m){ return !isFinishedMatch(m); });
+      }
+      function edgeOf(m){
+        var odds = parseNum(m.odds);
+        if(!isFinite(odds) || odds <= 1) return -Infinity;
+        return parseFloat(m.prob) - 100 / odds;
+      }
+      function isValue(m){
+        return !/Słaby kurs/.test(String(m.odds)) && edgeOf(m) >= 0.4 && parseFloat(m.prob) >= 50;
+      }
+      function spreadOf(m){
+        var s = m.extra && m.extra.analysts;
+        if(!s) return null;
+        var mm = String(s).match(/(\d+(?:[.,]\d+)?)\s*[–-]\s*(\d+(?:[.,]\d+)?)\s*%/);
+        if(!mm) return null;
+        var lo = parseFloat(mm[1].replace(",", ".")), hi = parseFloat(mm[2].replace(",", "."));
+        return { lo: lo, hi: hi, width: hi - lo };
+      }
+      /* czas ścienny Europe/Warsaw -> timestamp */
+      function warsawTs(iso, h, min){
+        var p = iso.split("-"), y = +p[0], mo = +p[1], d = +p[2];
+        var guess = Date.UTC(y, mo - 1, d, h, min, 0);
+        try{
+          var parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Warsaw",
+            year: "numeric", month: "2-digit", day: "2-digit",
+            hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+          }).formatToParts(new Date(guess));
+          var w = {};
+          parts.forEach(function(x){ w[x.type] = +x.value; });
+          var wallAsUtc = Date.UTC(w.year, w.month - 1, w.day, w.hour % 24, w.minute, w.second);
+          return guess - (wallAsUtc - guess);
+        }catch(e){ return guess; }
+      }
+      function kickoffTs(m){
+        var t = String(m.t || "").match(/(\d{1,2}):(\d{2})/);
+        if(!t) return null;
+        var iso = slotISO(currentSport, currentDay);
+        if(currentSport === "nba" && +t[1] < 12) iso = addDaysISO(iso, 1);
+        return warsawTs(iso, +t[1], +t[2]);
+      }
+      function countdownText(ts){
+        if(!ts) return "";
+        var diff = ts - Date.now();
+        var dur = (currentSport === "nba" ? 165 : 135) * 60000;
+        if(diff > 0){
+          var mins = Math.ceil(diff / 60000);
+          if(mins >= 1440) return "za " + Math.floor(mins / 1440) + " d " + Math.floor((mins % 1440) / 60) + " h";
+          if(mins >= 60) return "za " + Math.floor(mins / 60) + " h " + (mins % 60) + " min";
+          return "za " + mins + " min";
+        }
+        if(diff > -dur) return "trwa / rozpoczęty";
+        return "zakończony";
+      }
+
+      /* ---------- pasek statusu ---------- */
+      function renderStatus(){
+        var box = $("dash-status");
+        if(!box) return;
+        if(!isAuthed() || typeof CONTENT === "undefined" || !CONTENT || !CONTENT.meta){
+          box.hidden = true; return;
+        }
+        var r = role();
+        var upd = CONTENT.meta.updated_at ? Date.parse(CONTENT.meta.updated_at) : NaN;
+        var stale = isFinite(upd) && (Date.now() - upd > 2 * 3600000);
+        var left;
+        if(isFinite(upd)){
+          var minsAgo = Math.max(0, Math.round((Date.now() - upd) / 60000));
+          var hhmm = new Date(upd).toLocaleTimeString("pl-PL",
+            { timeZone: "Europe/Warsaw", hour: "2-digit", minute: "2-digit" });
+          left = stale
+            ? "Aktualizacja opóźniona — pokazujemy ostatnie znane dane z <b>" + hhmm + "</b>."
+            : "Aktualizacja: <b>" + hhmm + "</b> · " +
+              (minsAgo < 1 ? "przed chwilą" : minsAgo + " min temu") + " · następna ok. co godzinę";
+        }else{
+          left = "Aktualizacja: <b>" + esc(CONTENT.meta.marker || "—") + "</b>";
+        }
+        var right = "";
+        if(r === "free"){
+          var parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Warsaw",
+            hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+          var w = {}; parts.forEach(function(x){ w[x.type] = +x.value; });
+          var boundary = (w.hour % 24) < 12 ? 12 : 24;
+          var minsLeft = (boundary - (w.hour % 24)) * 60 - w.minute;
+          right = "Nowe losowanie Free za <b>" + Math.floor(minsLeft / 60) + " h " +
+            (minsLeft % 60) + " min</b> (" + (boundary % 24 === 0 ? "00:00" : "12:00") + ")";
+        }else if(r === "pro"){ right = "PRO aktywne"; }
+        else if(r === "admin"){ right = "Admin"; }
+        box.className = "dash-status" + (stale ? " stale" : "");
+        box.innerHTML = '<span class="dot" aria-hidden="true"></span><span>' + left + "</span>" +
+          (right ? '<span class="role-tag">' + right + "</span>" : "");
+        box.hidden = false;
+      }
+
+      /* ---------- Mecz dnia + Top value ---------- */
+      function gotoBtn(m, label){
+        return '<button type="button" class="lp-btn small" data-goto-home="' + escAttr(m.home) +
+          '" data-goto-away="' + escAttr(m.away) + '">' + label + "</button>";
+      }
+      function renderDash(){
+        var grid = $("dash-grid"), mod = $("match-of-day"), tv = $("top-value");
+        if(!grid || !mod || !tv) return;
+        renderStatus();
+        if(!isAuthed() || typeof CONTENT === "undefined" || !CONTENT){ grid.hidden = true; return; }
+        grid.hidden = false;
+        var r = role(), list = pool();
+        var now = Date.now();
+        var upcoming = list.filter(function(m){
+          var ts = kickoffTs(m); return !ts || ts > now - 15 * 60000;
+        });
+        var cand = upcoming.length ? upcoming : list;
+        var tight = cand.filter(function(m){
+          var s = spreadOf(m); return !s || s.width <= 15;
+        });
+        if(tight.length) cand = tight;
+        var best = null, bestScore = -Infinity;
+        cand.forEach(function(m){
+          var score = parseFloat(m.prob) + Math.max(-5, Math.min(10, edgeOf(m)));
+          if(score > bestScore){ bestScore = score; best = m; }
+        });
+        if(!best){
+          mod.innerHTML = "<h3>Mecz dnia</h3><p class=\"dash-empty\">" +
+            (r === "free"
+              ? "Twoje 2 mecze na to okno już się zakończyły. Kolejne losowanie o 00:00 albo 12:00 czasu polskiego — albo odblokuj wszystko w PRO."
+              : "Dziś nie ma meczów w zakresie Analityka. Nowe analizy pojawią się przy najbliższej aktualizacji — sprawdź zakładkę Jutro.") +
+            "</p>";
+        }else{
+          var e = edgeOf(best), sp = spreadOf(best);
+          var why = "Szansa <span class=\"mono\">" + esc(String(best.prob)) + "%</span>" +
+            (isFinite(e) ? " · edge <span class=\"mono\">" + (e >= 0 ? "+" : "−") + fmt1(Math.abs(e)) + " pkt</span>" : "") +
+            (sp ? " · analitycy zgodni (rozrzut <span class=\"mono\">" + fmt1(sp.lo) + "–" + fmt1(sp.hi) + "%</span>)" : "") + ".";
+          mod.innerHTML =
+            '<span class="mod-badge">' + (r === "free" ? "TWOJE 2 MECZE" : "MECZ DNIA") + "</span>" +
+            "<h3>" + (r === "free" ? "Najmocniejsza z Twoich 2 meczów" : "Mecz dnia") + "</h3>" +
+            '<p class="dash-sub">' + (r === "free"
+              ? "Najwyższa ocena spośród Twojej darmowej pary. Pełny Mecz dnia ze wszystkich meczów jest w PRO."
+              : "Najmocniejsza analiza na dziś — nie obietnica, tylko najwyższa ocena (szansa + edge, maks. +10 pkt; rozrzut analityków ≤ 15 pkt).") + "</p>" +
+            '<div class="mod-teams">' + esc(best.home) + " – " + esc(best.away) + "</div>" +
+            tipChip(best) +
+            '<p class="mod-why">' + why + ' Start <span class="mono">' + esc(best.t) + "</span>" +
+              (kickoffTs(best) ? " · " + countdownText(kickoffTs(best)) : "") + ".</p>" +
+            gotoBtn(best, "Pokaż kartę meczu") +
+            (r === "free" ? ' <button type="button" class="lp-btn small primary" data-goto-kupony>Zobacz, co daje PRO</button>' : "");
+        }
+        var values = list.filter(isValue).sort(function(a, b){ return edgeOf(b) - edgeOf(a); }).slice(0, 5);
+        var tvHtml = "<h3>Top value dziś</h3>" +
+          '<p class="dash-sub">Największy edge: nasza szansa minus szansa z kursu (próg +0,4 pkt i szansa ≥ 50%).</p>';
+        if(values.length){
+          tvHtml += '<div class="tv-list">' + values.map(function(m){
+            var odds = parseNum(m.odds);
+            return '<button type="button" class="tv-row" data-goto-home="' + escAttr(m.home) +
+              '" data-goto-away="' + escAttr(m.away) + '" aria-label="Pokaż mecz ' +
+              escAttr(m.home) + " – " + escAttr(m.away) + '">' +
+              '<span class="tv-time">' + esc(m.t) + "</span>" +
+              '<span class="tv-main"><span class="tv-teams">' + esc(m.home) + " – " + esc(m.away) + "</span>" +
+              '<span class="tv-tip">' + esc(m.tip) + "</span></span>" +
+              '<span class="tv-edge">+' + fmt1(edgeOf(m)) + " pkt<small>" +
+              (isFinite(odds) ? fmt(odds) + " · " : "") + esc(String(m.prob)) + "%</small></span></button>";
+          }).join("") + "</div>";
+        }else{
+          tvHtml += '<p class="dash-empty">Dziś żaden typ nie ma edge co najmniej +0,4 pkt. To też jest informacja — czasem najlepsza decyzja to odpuścić ten dzień.</p>';
+        }
+        if(r === "free")
+          tvHtml += '<p class="dash-empty">Więcej meczów z Value zobaczysz w PRO.</p>';
+        tv.innerHTML = tvHtml;
+        /* onboarding raz na urządzenie */
+        var ob = $("onboarding");
+        if(ob && !storeGet("analityk-onboarding-v1")){
+          if(r !== "free"){
+            var f = $("onboarding-free");
+            if(f) f.textContent = "Wszystkie mecze piłki i NBA na dziś i kolejne dni masz w zakładkach powyżej; kupony w zakładce Kupony.";
+          }
+          ob.hidden = false;
+        }
+      }
+
+      /* ---------- ulubione drużyny (lokalnie) ---------- */
+      var favs = [];
+      try{ favs = JSON.parse(storeGet("analityk-favs-v1") || "[]"); }catch(e){ favs = []; }
+      if(!Array.isArray(favs)) favs = [];
+      var favOnly = false;
+      function saveFavs(){ storeSet("analityk-favs-v1", JSON.stringify(favs)); }
+      function stampCards(){
+        document.querySelectorAll(".match .favbtn").forEach(function(b){
+          b.setAttribute("aria-pressed", favs.indexOf(b.getAttribute("data-fav")) !== -1 ? "true" : "false");
+        });
+        updateCountdowns();
+      }
+      function applyFavFilter(){
+        if(!favOnly) return;
+        var visible = 0;
+        document.querySelectorAll("#leagues .match").forEach(function(card){
+          var show = favs.indexOf(card.getAttribute("data-home")) !== -1 ||
+                     favs.indexOf(card.getAttribute("data-away")) !== -1;
+          if(!show) card.style.display = "none";
+          else if(card.style.display !== "none") visible++;
+        });
+        var empty = $("empty");
+        if(empty && !visible){
+          empty.textContent = favs.length
+            ? "Żaden z meczów tego dnia nie ma Twojej ulubionej drużyny. Wyłącz filtr „Tylko ulubione” albo dodaj drużynę gwiazdką na karcie."
+            : "Nie masz jeszcze ulubionych drużyn — dodaj je gwiazdką ★ na karcie meczu.";
+          empty.className = "empty show";
+        }
+      }
+      function updateCountdowns(){
+        document.querySelectorAll("#leagues .match").forEach(function(card){
+          var el = card.querySelector("[data-countdown]");
+          if(!el) return;
+          var m = { t: card.getAttribute("data-t") };
+          var ts = kickoffTs(m);
+          var txt = countdownText(ts);
+          el.textContent = txt;
+          el.classList.toggle("live-now", txt.indexOf("trwa") === 0);
+        });
+      }
+
+      /* ---------- sortowanie ---------- */
+      var sortMode = "default";
+      function cardKey(card){
+        var prob = parseFloat(card.getAttribute("data-prob")) || 0;
+        var odds = parseNum(card.getAttribute("data-odds"));
+        var edge = (isFinite(odds) && odds > 1) ? prob - 100 / odds : -Infinity;
+        if(/Słaby kurs/.test(card.getAttribute("data-odds") || "")) edge = Math.min(edge, -0.01);
+        var t = String(card.getAttribute("data-t") || "").match(/(\d{1,2}):(\d{2})/);
+        var mins = t ? (+t[1]) * 60 + (+t[2]) : 9999;
+        if(currentSport === "nba" && t && +t[1] < 12) mins += 1440;
+        return { prob: prob, edge: edge, mins: mins };
+      }
+      function applySort(){
+        if(sortMode === "default") return;
+        var secs = Array.prototype.slice.call(document.querySelectorAll("#leagues .league-sec"));
+        var target = null;
+        secs.forEach(function(s){ if(!target && s.querySelector(".matches")) target = s; });
+        if(!target) return;
+        var cards = Array.prototype.slice.call(document.querySelectorAll("#leagues .match"));
+        if(!cards.length) return;
+        cards.sort(function(a, b){
+          var ka = cardKey(a), kb = cardKey(b);
+          if(sortMode === "prob") return kb.prob - ka.prob || ka.mins - kb.mins;
+          if(sortMode === "edge") return kb.edge - ka.edge || kb.prob - ka.prob;
+          return ka.mins - kb.mins;
+        });
+        var box = target.querySelector(".matches");
+        cards.forEach(function(c){ box.appendChild(c); });
+        secs.forEach(function(s){ if(s !== target) s.style.display = "none"; });
+        var head = target.querySelector(".league-head h3");
+        if(head) head.textContent = sortMode === "prob" ? "Wszystkie mecze — najwyższa szansa"
+          : sortMode === "edge" ? "Wszystkie mecze — najwyższy edge" : "Wszystkie mecze — godzina";
+        var sub = target.querySelector(".league-head span");
+        if(sub) sub.textContent = cards.length + " meczów";
+        target.style.display = "";
+        if(typeof applyFilter === "function") applyFilter();
+        applyFavFilter();
+      }
+
+      /* ---------- puste kupony / wyszukiwarka kont ---------- */
+      function couponEmpty(){
+        var box = $("coupons");
+        if(!box || !isAuthed() || role() === "free") return;
+        if(!box.children.length){
+          box.innerHTML = '<div class="coupons-empty">Kupony na dziś pojawią się po najbliższej aktualizacji (co godzinę).</div>';
+        }
+      }
+      var accSearch = $("acc-search");
+      if(accSearch) accSearch.addEventListener("input", function(){
+        var q = norm(accSearch.value.trim());
+        document.querySelectorAll("#acc-list li").forEach(function(li){
+          li.style.display = (!q || norm(li.textContent).indexOf(q) !== -1) ? "" : "none";
+        });
+      });
+
+      /* ---------- odświeżanie po renderach ---------- */
+      var scheduled = false;
+      function refresh(){
+        if(scheduled) return;
+        scheduled = true;
+        setTimeout(function(){
+          scheduled = false;
+          renderDash();
+          stampCards();
+          if(sortMode !== "default"){
+            var containers = 0;
+            document.querySelectorAll("#leagues .matches").forEach(function(b){
+              if(b.querySelector(".match")) containers++;
+            });
+            if(containers > 1) applySort();
+          }
+          applyFavFilter();
+          couponEmpty();
+        }, 80);
+      }
+      var leaguesEl = $("leagues"), couponsEl2 = $("coupons");
+      if(leaguesEl) new MutationObserver(refresh).observe(leaguesEl, { childList: true, subtree: true });
+      if(couponsEl2) new MutationObserver(refresh).observe(couponsEl2, { childList: true });
+      new MutationObserver(refresh).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+      setInterval(function(){ renderStatus(); updateCountdowns(); }, 30000);
+
+      /* skeleton podczas pobierania analiz */
+      var cs = $("content-status");
+      if(cs) new MutationObserver(function(){
+        document.body.classList.toggle("loading-content",
+          !cs.hidden && /Ładowanie/.test(cs.textContent || ""));
+      }).observe(cs, { attributes: true, childList: true, characterData: true, subtree: true });
+
+      /* ---------- zdarzenia ---------- */
+      var sortSel = $("sort-select");
+      if(sortSel) sortSel.addEventListener("change", function(){
+        sortMode = sortSel.value;
+        if(sortMode === "default"){ selectDay(currentDay); refresh(); }
+        else applySort();
+      });
+      var favToggle = $("fav-toggle");
+      if(favToggle) favToggle.addEventListener("click", function(){
+        favOnly = !favOnly;
+        favToggle.setAttribute("aria-pressed", favOnly ? "true" : "false");
+        if(typeof applyFilter === "function") applyFilter();
+        if(favOnly) applyFavFilter();
+        else { var e = $("empty"); if(e) e.textContent = "Brak meczów dla tego filtra. Wyczyść wyszukiwarkę albo wybierz inną ligę."; }
+      });
+      var searchEl2 = $("search");
+      if(searchEl2) searchEl2.addEventListener("input", function(){ setTimeout(applyFavFilter, 0); });
+      var chipsEl2 = $("chips");
+      if(chipsEl2) chipsEl2.addEventListener("click", function(){ setTimeout(applyFavFilter, 0); });
+      var obClose = $("onboarding-close");
+      if(obClose) obClose.addEventListener("click", function(){
+        storeSet("analityk-onboarding-v1", "1");
+        $("onboarding").hidden = true;
+      });
+
+      function copyText(text, btn, doneLabel){
+        function done(){
+          var old = btn.textContent;
+          btn.textContent = doneLabel;
+          setTimeout(function(){ btn.textContent = old; }, 1800);
+        }
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+        }else fallback();
+        function fallback(){
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try{ document.execCommand("copy"); done(); }catch(e){ btn.textContent = "Nie udało się skopiować"; }
+          document.body.removeChild(ta);
+        }
+      }
+      document.addEventListener("click", function(e){
+        var authBtn = e.target.closest("[data-auth]");
+        if(authBtn){
+          var forgot = $("forgot-form");
+          if(forgot && !forgot.hidden) $("forgot-back").click();
+          if(authBtn.getAttribute("data-auth") === "register") $("show-register").click();
+          else $("show-login").click();
+          var card = $("auth-card");
+          if(card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        var favBtn = e.target.closest("[data-fav]");
+        if(favBtn){
+          e.preventDefault(); e.stopPropagation();
+          var name = favBtn.getAttribute("data-fav");
+          var i = favs.indexOf(name);
+          if(i === -1) favs.push(name); else favs.splice(i, 1);
+          saveFavs(); stampCards();
+          if(favOnly){ if(typeof applyFilter === "function") applyFilter(); applyFavFilter(); }
+          return;
+        }
+        var copyBtn = e.target.closest("[data-copy-tip]");
+        if(copyBtn){
+          e.preventDefault(); e.stopPropagation();
+          var card2 = copyBtn.closest(".match");
+          if(card2){
+            var text = card2.getAttribute("data-home") + " – " + card2.getAttribute("data-away") +
+              " (" + card2.getAttribute("data-t") + ")\nTyp: " + card2.getAttribute("data-tip") +
+              " · " + String(card2.getAttribute("data-odds") || "").replace(/\s*·.*$/, "") +
+              " · " + card2.getAttribute("data-prob") + "%\nKurs orientacyjny, sprawdzić przed grą. 18+";
+            copyText(text, copyBtn, "Skopiowano ✓");
+          }
+          return;
+        }
+        var goto = e.target.closest("[data-goto-home]");
+        if(goto){
+          var home = goto.getAttribute("data-goto-home"), away = goto.getAttribute("data-goto-away");
+          var targetCard = null;
+          document.querySelectorAll("#leagues .match").forEach(function(c){
+            if(c.getAttribute("data-home") === home && c.getAttribute("data-away") === away) targetCard = c;
+          });
+          if(targetCard){
+            targetCard.style.display = "";
+            targetCard.open = true;
+            targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+            targetCard.classList.add("flash");
+            setTimeout(function(){ targetCard.classList.remove("flash"); }, 1600);
+          }
+          return;
+        }
+        if(e.target.closest("[data-goto-kupony]")){
+          if(typeof selectTab === "function") selectTab("kupony");
+          var tb = document.querySelector(".topbar");
+          if(tb) tb.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+      refresh();
     })();
     </script>
   </body>
