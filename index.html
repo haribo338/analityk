@@ -3278,6 +3278,9 @@
       .trust-tile b{display:block;font-family:"IBM Plex Mono",monospace;font-size:1.55rem;font-weight:700;
         color:var(--lime);letter-spacing:-.02em;line-height:1.15;overflow-wrap:break-word}
       .trust-tile span{display:block;margin-top:6px;color:var(--muted);font-size:.875rem;line-height:1.5}
+      .trust-tile.record{grid-column:1/-1;background:linear-gradient(135deg,#12200f,#0b130d);border-color:rgba(182,255,46,.45);padding:24px}
+      .trust-tile.record b{font-size:clamp(2rem,5vw,3rem)}
+      .trust-tile.record .record-date{display:block;margin-top:8px;color:var(--faint);font-size:.8rem}
       .trust-note{margin:16px 0 0;color:var(--muted);font-size:.875rem;line-height:1.65;max-width:88ch}
       .feat-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:26px}
       .feat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
@@ -3356,7 +3359,8 @@
       @media(min-width:760px){
         .lp-links{display:flex}
         .lp-hero{grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:44px;padding-top:56px}
-        .trust-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+        .trust-grid{grid-template-columns:2fr 1fr 1fr}
+        .trust-tile.record{grid-column:auto}
         .feat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
         .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
         .price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -3364,7 +3368,7 @@
         .lp-foot{padding-bottom:44px}
       }
       @media(min-width:1024px){
-        .trust-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+        .trust-grid{grid-template-columns:2fr 1fr 1fr}
         .feat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
       }
       @media(max-width:759px){
@@ -3711,13 +3715,11 @@
 
       <section class="lp-section" aria-label="Skuteczność w liczbach">
         <div class="trust-grid">
-          <div class="trust-tile"><b>77/105 · 73,3%</b><span>skuteczność głównych typów (rozstrzygnięte mecze)</span></div>
-          <div class="trust-tile"><b>11/39</b><span>trafione kupony</span></div>
-          <div class="trust-tile"><b>64/93 · 68,8%</b><span>trafione zdarzenia kuponów</span></div>
+          <div class="trust-tile record"><b id="lp-record-value">—</b><span>skuteczność głównych typów (rozstrzygnięte mecze)</span><span class="record-date" id="lp-record-date">wczytuję aktualny bilans…</span></div>
           <div class="trust-tile"><b>10</b><span>analityków na każdy mecz, zawsze</span></div>
           <div class="trust-tile"><b>co 1 h</b><span>aktualizacje analiz i kursów</span></div>
         </div>
-        <p class="trust-note">Liczby z 29.12.2026, liczone automatycznie z rozstrzygniętych meczów. Skuteczność typów to nie zysk — o wyniku decydują też kursy i stawki, a przeszłe wyniki nie gwarantują przyszłych. Kupony trafiają rzadziej niż pojedyncze typy, bo każde zdarzenie musi wejść. Pokazujemy obie liczby, nie tylko tę ładniejszą.</p>
+        <p class="trust-note">Bilans aktualizuje się automatycznie po rozliczeniu meczów. Skuteczność typów to nie zysk — o wyniku decydują też kursy i stawki, a przeszłe wyniki nie gwarantują przyszłych.</p>
       </section>
 
       <section class="lp-section" id="lp-co" aria-label="Co dostajesz">
@@ -7467,6 +7469,33 @@ var STATS_HISTORY = [];
           });
           return true;
         }
+
+        // Landing: skuteczność wyłącznie z agregatu public_record
+        // w publicznym teaserze Supabase — nigdy hardkodowana w HTML.
+        function loadLandingRecord(){
+          var val = $("lp-record-value"), dateEl = $("lp-record-date");
+          if(!val) return;
+          sbFetch("/rest/v1/content_payloads?select=payload&key=eq.teaser")
+            .then(function(rows){
+              var rec = rows && rows[0] && rows[0].payload && rows[0].payload.meta &&
+                        rows[0].payload.meta.public_record;
+              if(!rec || rec.hit == null || rec.settled == null || rec.pct == null)
+                throw new Error("brak bilansu");
+              val.textContent = rec.hit + "/" + rec.settled + " · " +
+                String(rec.pct).replace(".", ",") + "%";
+              if(dateEl){
+                var d = String(rec.date || "");
+                var m = d.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+                dateEl.textContent = m
+                  ? "bilans na " + m[3] + "." + m[2] + "." + m[1]
+                  : "aktualny bilans z historii typów";
+              }
+            }).catch(function(){
+              val.textContent = "—";
+              if(dateEl) dateEl.textContent = "bilans chwilowo niedostępny";
+            });
+        }
+        loadLandingRecord();
 
         prefillLastLogin();
         if(handleRecoveryHash()){ /* ekran ustawiania hasła */ }
