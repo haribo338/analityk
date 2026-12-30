@@ -4592,9 +4592,27 @@ var PROP_ODDS = {};
         return '<span class="odds-chip stack' + (est ? " est" : "") + '" title="' + title + '">~' +
           fmtOdds(100 / prob) + '<span class="pct">' + esc(probTxt || ((est ? "ok. " : "") + String(prob).replace(".", ",") + "%")) + '</span></span>';
       }
+      function nbaProbFrom(txt){
+        var range = String(txt).match(/(\d+(?:,\d+)?)\s*[–-]\s*(\d+(?:,\d+)?)%/);
+        if(range) return Math.round((parseFloat(range[1].replace(",",".")) + parseFloat(range[2].replace(",","."))) / 2);
+        var m = String(txt).match(/(?:~|ok\.\s*)?(\d+(?:,\d+)?)%/);
+        return m ? parseFloat(m[1].replace(",",".")) : NaN;
+      }
       function nbaDdEntries(dd){
         var entries = [];
-        dd.forEach(function(line){
+        (dd || []).forEach(function(line){
+          var txt = String(line);
+          var plain = txt.match(/^(.+?)\s+(double-double|triple-double)(?:\s*\(([^)]*)\))?\s*(?:—|-)?\s*(.*)$/i);
+          if(plain && txt.indexOf("<b>") === -1){
+            var prob = nbaProbFrom(plain[4]);
+            if(isFinite(prob)){
+              var noteParts = plain[4].split(/\s+—\s+|\s+-\s+|:\s+/);
+              entries.push({name:plain[1].trim(), kind:/triple/i.test(plain[2]) ? "TD" : "DD",
+                qual:plain[3] || "", prob:prob, below:false,
+                note:noteParts.length > 1 ? noteParts.slice(1).join(" — ").trim() : ""});
+              return;
+            }
+          }
           var re = /(DD|TD)(?:\s*\(([^)]*)\))?\s*(?:ok\.\s*)?(poniżej\s*)?(\d+(?:,\d+)?)%/g;
           var last = 0, name = "", match, found = false;
           while((match = re.exec(line)) !== null){
@@ -4622,10 +4640,44 @@ var PROP_ODDS = {};
         });
         return entries;
       }
+      function nbaPlainPlayer(x){
+        var txt = String(x).trim();
+        if(txt.indexOf("<b>") !== -1 || /·\s*typ:/.test(txt)) return null;
+        var catMap = {"pkt":"pkt","zb":"zb","zbiórek":"zb","zbiórki":"zb","as":"as","asyst":"as","asysty":"as"};
+        var m = txt.match(/^(.+?)\s+(over|under)\s+(\d+,\d+)\s+(pkt\+zbiórek|pkt|zbiórek|zbiórki|zb|asyst|asysty|as)\b(.*)$/i);
+        var name, dir, line, cat, rest;
+        if(m){ name=m[1]; dir=m[2].toLowerCase(); line=m[3]; cat=m[4].toLowerCase(); rest=m[5] || ""; }
+        else {
+          m = txt.match(/^(.+?)\s+(\d+)\+\s+(pkt|zbiórek|zbiórki|zb|asyst|asysty|as|bloki)\b(.*)$/i);
+          if(m){ name=m[1]; dir="over"; line=(parseInt(m[2],10)-0.5).toFixed(1).replace(".",","); cat=m[3].toLowerCase(); rest=m[4] || ""; }
+          else {
+            m = txt.match(/^(.+?)\s+(triple-double|double-double)\b(.*)$/i);
+            if(!m) return null;
+            var probTd = nbaProbFrom(m[3]);
+            return {name:m[1].trim(), note:(m[3]||"").replace(/^[^—]*—\s*/,"").trim(), avg:{}, typ:{},
+              extra:[], dd:/double/i.test(m[2]) && isFinite(probTd) ? {prob:probTd,below:false,qual:"",note:""} : null,
+              td:/triple/i.test(m[2]) && isFinite(probTd) ? {prob:probTd,below:false,qual:"",note:""} : null};
+          }
+        }
+        var prob = nbaProbFrom(rest);
+        var note = rest;
+        var dash = note.indexOf("—");
+        if(dash !== -1) note = note.slice(dash+1).trim();
+        else note = note.replace(/^[^:]*:\s*/,"").trim();
+        note = note.replace(/^(?:orient\.?|orientacyjnie)\s*:?\s*/i,"").trim();
+        var conditional = /tylko jeśli zagra|jeśli zagra/i.test(txt);
+        if(conditional && note.indexOf("jeśli zagra") === -1) note = "tylko jeśli zagra · " + note;
+        var row = {name:name.trim(), note:note, avg:{}, typ:{}, extra:[], dd:null, td:null};
+        var entry = {dir:dir, line:line, prob:isFinite(prob) ? prob : 54, est:!isFinite(prob)};
+        if(catMap[cat]) row.typ[catMap[cat]] = entry;
+        else row.extra.push({name:row.name, label:cat + " " + dir + " " + line, prob:entry.prob, est:entry.est});
+        return row;
+      }
       function nbaParsePlayers(players){
         var rows = [];
-        players.forEach(function(x){
-          
+        (players || []).forEach(function(x){
+          var plain = nbaPlainPlayer(x);
+          if(plain){ rows.push(plain); return; }
           var chunks = String(x).split(/(?=<b>)/).filter(function(c){ return c.trim(); });
           chunks.forEach(function(chunk){
             var m = chunk.match(/^(.*?)(?:\s*·\s*typ:\s*|\s*·\s*jeśli gra:\s*)(.*)$/);
@@ -4665,7 +4717,21 @@ var PROP_ODDS = {};
             rows.push({name:name, note:note, avg:avg, typ:typ, extra:extra, dd:null, td:null});
           });
         });
-        return rows;
+        var merged = [], byName = {};
+        rows.forEach(function(r){
+          var key = norm(r.name);
+          if(!byName[key]){ byName[key] = r; merged.push(r); return; }
+          var t = byName[key];
+          ["pkt","zb","as"].forEach(function(k){
+            if(r.typ[k] && !t.typ[k]) t.typ[k] = r.typ[k];
+            if(r.avg[k] && !t.avg[k]) t.avg[k] = r.avg[k];
+          });
+          t.extra = t.extra.concat(r.extra || []);
+          if(r.dd && !t.dd) t.dd = r.dd;
+          if(r.td && !t.td) t.td = r.td;
+          if(r.note && t.note.indexOf(r.note) === -1) t.note = t.note ? t.note + " · " + r.note : r.note;
+        });
+        return merged;
       }
       function nbaTableHTML(m){
         var rows = nbaParsePlayers(m.players);
