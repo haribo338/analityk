@@ -585,6 +585,9 @@
       .score-line span{color:var(--muted);font-size:.85rem;font-weight:600}
       .score-line b{font-family:"IBM Plex Mono",monospace;font-size:1.5rem;font-weight:700}
       .score-line .score-alt{font-size:.82rem}
+      .pred-score{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:.92rem;color:var(--muted)}
+      .pred-score b{font-family:"IBM Plex Mono",monospace;color:var(--ink);font-size:1.05rem}
+      .pred-score .pred-total{font-size:.82rem}
       .goals-line{color:var(--muted);font-size:.9rem;margin:6px 0 14px}
       .bar{height:4px;background:var(--bar-track)}
       .bar i{background:var(--lime);box-shadow:none}
@@ -4886,11 +4889,14 @@ var PROP_ODDS = {};
           ? '<span class="time live"><span class="livedot" aria-hidden="true"></span>'+esc(m.live)+'</span>'
           : '<span class="time">'+esc(m.t)+'</span>';
         var probW = Math.max(0, Math.min(100, parseFloat(m.prob) || 0));
+        var predHtml = (m.nba && /^\d+:\d+$/.test(String(m.score||"")))
+          ? '<span class="pred-score"><span>Przewidywany wynik:</span><span>'+esc(m.home)+'</span><b>'+esc(String(m.score).replace(":", " : "))+'</b><span>'+esc(m.away)+'</span>'+(m.scoreAlt ? '<span class="pred-total">'+esc(m.scoreAlt)+'</span>' : '')+'</span>'
+          : '';
         return '<summary class="match-sum"><span class="m-top">'+timeHtml+
           '<span class="m-count" data-countdown aria-label="Czas do meczu"></span>'+
           '<span class="m-details-label">Szczegóły<span class="chev" aria-hidden="true">›</span></span></span>'+
           '<span class="teams">'+esc(m.home)+' – '+esc(m.away)+'</span>'+
-          tipChip(m)+
+          tipChip(m)+predHtml+
           '<span class="confbar" role="img" aria-label="Szansa typu: '+escAttr(m.probTxt || (probW + "%"))+'"><i style="width:'+probW+'%"></i></span>'+
           '<span class="m-actions">'+
             '<button type="button" class="favbtn" data-fav="'+escAttr(m.home)+'" aria-pressed="false" aria-label="Ulubiona drużyna: '+escAttr(m.home)+'">★ '+esc(m.home)+'</button>'+
@@ -4950,7 +4956,7 @@ var PROP_ODDS = {};
         return '<details class="match" data-league="'+m.lg+'" data-search="'+esc(norm(m.home+" "+m.away+" "+m.tip))+'"'+matchDataAttrs(m)+'>'+
           matchSummary(m)+
           '<div class="match-body">'+
-            '<div class="score-line"><span>Przewidywany wynik</span><b>'+m.score+'</b></div>'+
+            '<div class="score-line"><span>Przewidywany wynik:</span><span>'+esc(m.home)+'</span><b>'+esc(String(m.score||"").replace(":", " : "))+'</b><span>'+esc(m.away)+'</span>'+(m.scoreAlt ? '<span class="score-alt">'+esc(m.scoreAlt)+'</span>' : '')+'</div>'+
             '<div class="goals-rows"><div class="goal-row"><span>'+esc(m.goals)+'</span>'+estChip(50, "przewidywana suma przy linii bukmachera — over/under ok. 50/50; kurs sprawiedliwy, nie oferta bukmachera")+'</div></div>'+
             '<div class="bar" role="img" aria-label="Szacunkowa szansa typu: '+esc(m.probTxt)+'"><i style="width:'+m.prob+'%"></i></div>'+
             matchRadar(m)+
