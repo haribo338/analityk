@@ -3647,7 +3647,7 @@
           <summary>Jak działa konto i reset hasła</summary>
           <p class="login-foot remember-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Konto działa na każdej przeglądarce i telefonie — ten sam login i hasło wszędzie. Na tym urządzeniu strona zapamięta logowanie, więc następnym razem wejdziesz od razu, dopóki sam się nie wylogujesz.</span></p>
           <p class="login-foot">Nie masz konta? Załóż je sam na swoim urządzeniu — konto darmowe widzi pełną analizę tylko 2 meczów łącznie, losowanych co 12 godzin (losowania o 00:00 i 12:00 czasu polskiego) — najpierw z dzisiejszej piłki, a gdy piłki jest mniej niż 2, brakujące mecze dobierane są z NBA. W danym oknie te same 2 mecze dla każdego darmowego użytkownika, a po 12 godzinach losowana jest kolejna para i poprzednia znika. Pełny dostęp PRO daje admin po Twoim loginie, z dowolnego miejsca.</p>
-          <p class="login-foot">Zapomniałeś hasła? Kliknij „Nie pamiętasz hasła?” — wyślemy link do ustawienia nowego hasła na Twój e-mail. Starsze konto bez e-maila: dodaj go po zalogowaniu w ustawieniach konta albo poproś admina o reset tymczasowy.</p>
+          <p class="login-foot">Zapomniałeś hasła? Kliknij „Nie pamiętasz hasła?” — wyślemy link do ustawienia nowego hasła na e-mail przypisany do konta. Starsze konto bez e-maila: dodaj go po zalogowaniu w ustawieniach konta albo poproś admina o reset tymczasowy.</p>
         </details>
       </form>
 
@@ -3659,7 +3659,7 @@
           <p class="brand-by">by haribo</p>
         </div>
         <h1 class="register-title">Nie pamiętasz hasła?</h1>
-        <p class="login-sub">Podaj e-mail konta — wyślemy link do ustawienia nowego hasła.</p>
+        <p class="login-sub">Podaj e-mail przypisany do konta — wyślemy na niego link do ustawienia nowego hasła.</p>
         <div class="auth-field">
           <label for="forgot-email">E-mail</label>
           <input id="forgot-email" name="email" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" required>
@@ -3685,7 +3685,7 @@
         <div class="auth-field">
           <label for="reg-email">Twój e-mail</label>
           <input id="reg-email" name="email" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" required>
-          <p class="auth-hint">Prawdziwy adres — na niego wyślemy link, gdy zapomnisz hasła. Logować możesz się nickiem albo e-mailem.</p>
+          <p class="auth-hint">Prawdziwy adres — na niego wyślemy link resetu, gdy zapomnisz hasła. Logować możesz się nickiem albo e-mailem.</p>
         </div>
         <div class="auth-field">
           <label for="reg-pass">Twoje hasło</label>
@@ -3897,17 +3897,23 @@
         <details class="acc-menu" id="acc-menu">
           <summary aria-label="Menu konta">Konto<span class="chev" aria-hidden="true">›</span></summary>
           <div class="acc-menu-panel">
-            <button class="logout-btn" id="add-email-btn" type="button" hidden>Dodaj e-mail do resetu hasła</button>
+            <button class="logout-btn" id="add-email-btn" type="button">Dodaj e-mail do resetu hasła</button>
             <button class="logout-btn" id="logout-btn" type="button">Wyloguj</button>
           </div>
         </details>
       </div>
       <form class="aform" id="add-email-form" method="post" autocomplete="on" hidden>
+        <p class="auth-hint" id="add-email-current"></p>
         <div class="auth-field">
-          <label for="add-email-input">Prawdziwy e-mail do resetu hasła</label>
+          <label for="add-email-input">Nowy e-mail do resetu hasła</label>
           <input id="add-email-input" name="email" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+          <p class="auth-hint">Wyślemy link potwierdzający na nowy adres. Dopiero po kliknięciu go link resetu hasła będzie wysyłany na nowy e-mail.</p>
         </div>
-        <button class="auth-btn" type="submit">Wyślij link potwierdzający</button>
+        <div class="auth-field">
+          <label for="add-email-pass">Obecne hasło</label>
+          <input id="add-email-pass" name="current-password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="auth-btn" type="submit">Wyślij potwierdzenie na nowy e-mail</button>
         <button class="logout-btn" type="button" id="add-email-cancel">Anuluj</button>
       </form>
       <p class="auth-msg" id="add-email-msg" role="status" hidden></p>
@@ -6297,7 +6303,20 @@ var STATS_HISTORY = [];
         // rejestracja przerwana w połowie), zakładamy go jako darmowy.
         function ensureProfile(loginHint){
           return fetchProfileById(session.user.id).then(function(profile){
-            if(profile) return profile;
+            if(profile){
+              var authEmail = (session.user.email && !/@analityk\.app$/i.test(session.user.email))
+                ? String(session.user.email).toLowerCase() : null;
+              // Profil synchronizujemy dopiero z potwierdzonym adresem
+              // z Auth — nie z adresem oczekującym na potwierdzenie.
+              if(authEmail && profile.email !== authEmail){
+                return profilesFetch("/rest/v1/profiles?id=eq." + encodeURIComponent(profile.id), {
+                  method: "PATCH", prefer: "return=representation", body: { email: authEmail }
+                }).then(function(rows){
+                  return normalizeProfile(rows && rows[0]) || profile;
+                }).catch(function(){ return profile; });
+              }
+              return profile;
+            }
             var login = normalizeLogin(loginHint ||
               String(session.user.email || "").split("@")[0] || "");
             return profilesFetch("/rest/v1/profiles", {
@@ -6806,7 +6825,8 @@ var STATS_HISTORY = [];
           var av = $("acc-avatar");
           if(av) av.textContent = String(account.login || "A").charAt(0).toUpperCase();
           var am = $("acc-menu"); if(am) am.open = false;
-          $("add-email-btn").hidden = !!account.email;
+          $("add-email-btn").hidden = false;
+          $("add-email-btn").textContent = account.email ? "Zmień e-mail do resetu hasła" : "Dodaj e-mail do resetu hasła";
           $("change-pass-username").value = account.login;
           var roleEl = $("acc-role");
           roleEl.textContent = isAdmin ? "Admin" : (isFree ? "Darmowe" : "PRO");
@@ -7383,7 +7403,7 @@ var STATS_HISTORY = [];
             method: "POST",
             body: { email: email, redirect_to: "https://haribo338.github.io/analityk/" }
           }).catch(function(){}).then(function(){
-            msg.textContent = "Jeśli konto z tym adresem istnieje, wysłaliśmy link do ustawienia nowego hasła. Sprawdź skrzynkę (także spam) — link działa przez godzinę.";
+            msg.textContent = "Jeśli konto z tym adresem istnieje, wysłaliśmy na niego link do ustawienia nowego hasła. Sprawdź skrzynkę (także spam) — link działa przez godzinę.";
             msg.className = "auth-msg";
             msg.hidden = false;
             setBusy(form, false);
@@ -7393,6 +7413,9 @@ var STATS_HISTORY = [];
           var am = $("acc-menu"); if(am) am.open = false;
           if(!current || !session) return;
           $("add-email-msg").hidden = true;
+          $("add-email-current").textContent = current.email
+            ? "Obecny e-mail resetu: " + current.email + ". Link resetu trafia na ten adres, dopóki nie potwierdzisz nowego."
+            : "Konto nie ma jeszcze prawdziwego e-maila resetu. Dodaj go i potwierdź linkiem z nowej skrzynki.";
           $("add-email-form").hidden = false;
           $("add-email-input").focus();
         });
@@ -7410,29 +7433,42 @@ var STATS_HISTORY = [];
             showMsg(msg, "To nie wygląda na prawidłowy adres e-mail.", true);
             return;
           }
+          var pass = String($("add-email-pass").value || "");
+          if(!pass){
+            showMsg(msg, "Podaj obecne hasło, żeby potwierdzić zmianę e-maila.", true);
+            return;
+          }
+          if(current.email && email === String(current.email).toLowerCase()){
+            showMsg(msg, "To jest obecny e-mail resetu — link już trafia na ten adres.", false);
+            return;
+          }
           setBusy(form, true, "Wysyłam…");
           ensureFreshToken().then(function(){
+            // Zmiana adresu resetu wymaga obecnego hasła, nie samej sesji.
+            return sbFetch("/auth/v1/token?grant_type=password", {
+              method: "POST",
+              body: { email: session.user.email, password: pass }
+            });
+          }).then(function(){
             return sbFetch("/auth/v1/user", {
               method: "PUT", token: session.access_token,
-              body: { email: email }
+              body: { email: email, email_redirect_to: "https://haribo338.github.io/analityk/" }
             });
           }).then(function(){
-            return profilesFetch("/rest/v1/profiles?id=eq." + encodeURIComponent(current.id), {
-              method: "PATCH", prefer: "return=representation", body: { email: email }
-            });
-          }).then(function(){
-            current.email = email;
-            $("add-email-btn").hidden = true;
+            // NIE zapisujemy nowego adresu w profilu przed potwierdzeniem.
+            // Po kliknięciu linku Auth zmieni adres, a ensureProfile
+            // zsynchronizuje profil przy wejściu na stronę.
             $("add-email-form").hidden = true;
-            showMsg(msg, "Wysłaliśmy link potwierdzający na " + email + ". Kliknij go, żeby dokończyć dodawanie adresu — po kliknięciu reset hasła będzie działał samoobsługowo.", false);
+            form.reset();
+            showMsg(msg, "Wysłaliśmy link potwierdzający na nowy adres: " + email + ". Kliknij go — dopiero wtedy link resetu hasła będzie wysyłany na ten nowy e-mail. Do tego czasu działa obecny adres.", false);
           }).catch(function(){
-            showMsg(msg, "Nie udało się dodać e-maila — adres może być już zajęty albo połączenie padło. Spróbuj jeszcze raz.", true);
+            showMsg(msg, "Nie udało się zmienić e-maila — sprawdź obecne hasło i czy nowy adres nie jest już zajęty, potem spróbuj jeszcze raz.", true);
           }).then(function(){ setBusy(form, false); });
         });
-        // Link z maila resetującego: #access_token=...&type=recovery
+        // Link z maila: #access_token=...&type=recovery albo type=email_change
         function handleRecoveryHash(){
           var hash = String(window.location.hash || "");
-          if(hash.indexOf("type=recovery") === -1 && hash.indexOf("error") === -1) return false;
+          if(hash.indexOf("type=recovery") === -1 && hash.indexOf("type=email_change") === -1 && hash.indexOf("error") === -1) return false;
           var params = {};
           hash.replace(/^#/, "").split("&").forEach(function(kv){
             var i = kv.indexOf("=");
@@ -7441,10 +7477,13 @@ var STATS_HISTORY = [];
           try{ history.replaceState(null, "", window.location.pathname + window.location.search); }catch(e){}
           if(params.error || !params.access_token){
             var e2 = $("login-error");
-            e2.textContent = "Link resetujący wygasł albo został już użyty. Kliknij „Nie pamiętasz hasła?” i wyślij nowy.";
+            e2.textContent = params.type === "email_change"
+              ? "Link potwierdzający nowy e-mail wygasł albo został już użyty. Zaloguj się i wyślij potwierdzenie jeszcze raz."
+              : "Link resetujący wygasł albo został już użyty. Kliknij „Nie pamiętasz hasła?” i wyślij nowy kod.";
             e2.hidden = false;
             return true;
           }
+          var hashType = params.type || "";
           session = {
             access_token: params.access_token,
             refresh_token: params.refresh_token || "",
@@ -7457,6 +7496,15 @@ var STATS_HISTORY = [];
             return ensureProfile(null);
           }).then(function(profile){
             if(!profile) throw new Error("Brak profilu");
+            if(hashType === "email_change"){
+              // Nowy adres potwierdzony w Auth; ensureProfile zapisał go
+              // w profilu, więc link resetu trafia już na nowy e-mail.
+              applyRole(profile);
+              showMsg($("add-email-msg"),
+                "Nowy e-mail potwierdzony: " + (profile.email || session.user.email || "") +
+                ". Od teraz link resetu hasła będzie wysyłany na ten adres.", false);
+              return;
+            }
             tempPassHint = null;
             showMustReset(profile);
             var sub = document.querySelector("#reset-screen .login-sub");
@@ -7464,7 +7512,7 @@ var STATS_HISTORY = [];
           }).catch(function(){
             session = null; saveSession();
             var e2 = $("login-error");
-            e2.textContent = "Link resetujący wygasł albo został już użyty. Kliknij „Nie pamiętasz hasła?” i wyślij nowy.";
+            e2.textContent = "Link wygasł albo został już użyty. Zaloguj się albo kliknij „Nie pamiętasz hasła?” i wyślij nowy link.";
             e2.hidden = false;
           });
           return true;
