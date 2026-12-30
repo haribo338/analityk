@@ -1584,13 +1584,6 @@
         display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
         margin:0;color:#cbd3ca;font-size:.91rem;line-height:1.48;
       }
-      .design-marker{
-        display:inline-flex;align-items:center;gap:7px;margin:13px 0 2px;padding:6px 10px;
-        border:1px solid rgba(198,255,61,.34);border-radius:999px;background:rgba(198,255,61,.07);
-        color:#d9f7ae;font-family:"IBM Plex Mono",ui-monospace,monospace;
-        font-size:.68rem;font-weight:700;letter-spacing:.02em;line-height:1.3;
-      }
-      .design-marker:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime);flex:none}
       .day-details{margin-top:12px;border-top:1px solid var(--line-soft)}
       .day-details summary{min-height:46px;padding:11px 0;font-size:.9rem;color:var(--ink)}
       .day-details-body{padding:0 0 16px}
@@ -2224,8 +2217,6 @@
       .auth-field input{min-width:0}
       .auth-btn,.ghost-btn{white-space:normal;overflow-wrap:break-word;line-height:1.35}
       .accountbar .who{min-width:0;overflow-wrap:anywhere}
-      /* --- znacznik aktualizacji: długi tekst łamie się w pigułce --- */
-      .design-marker{max-width:100%;overflow-wrap:break-word}
       @media(max-width:560px){
         .legs .lo{max-width:128px}
         .hist .mark{max-width:38%}
@@ -2457,12 +2448,6 @@
       body .day-sub{
         display:block;margin:0;color:var(--muted);font-size:.875rem;line-height:1.45;
         white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-      body .design-marker{
-        display:inline-flex;align-items:center;gap:7px;margin:12px 0 0;padding:6px 10px;
-        border:1px solid var(--line);border-radius:999px;background:var(--panel3);
-        color:var(--muted);font-family:"IBM Plex Mono",monospace;
-        font-size:.75rem;font-weight:600;line-height:1.3;max-width:100%}
-      body .design-marker:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime);flex:none}
       body .day-details{margin-top:8px;border-top:1px solid var(--line-soft)}
       body .day-details summary{
         display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -3395,15 +3380,7 @@
       #auth-card{scroll-margin-bottom:120px}
 
       /* ---------- DASHBOARD: status / mecz dnia / top value ---------- */
-      .dash-status[hidden],.dash-grid[hidden],.onboarding[hidden]{display:none!important}
-      .dash-status{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:18px 0 4px;
-        padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);
-        font-family:"IBM Plex Mono",monospace;font-size:.8125rem;color:var(--muted);line-height:1.6}
-      .dash-status .dot{width:9px;height:9px;border-radius:50%;background:var(--safe);flex:none;
-        box-shadow:0 0 0 4px rgba(57,232,140,.15)}
-      .dash-status.stale .dot{background:var(--value);box-shadow:0 0 0 4px rgba(255,176,46,.15)}
-      .dash-status b{color:var(--ink)}
-      .dash-status .role-tag{margin-left:auto;color:var(--lime);font-weight:700}
+      .dash-grid[hidden],.onboarding[hidden]{display:none!important}
       .dash-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
       @media(min-width:900px){.dash-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
       .dash-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;min-width:0}
@@ -3494,6 +3471,90 @@
       .skl{height:16px;border-radius:8px;background:linear-gradient(90deg,#16241a 25%,#223528 50%,#16241a 75%);
         background-size:800px 100%;animation:shimmer 1.4s infinite linear}
       .skl.w60{width:60%}.skl.w85{width:85%}
+
+      /* ============================================================
+         KOMPAKTOWA GÓRA 30.12.2026 (screen iPad admin, NBA)
+         Żółte: konto + hero przeorganizowane. Zielone bez zmian:
+         nawigacja Piłka/NBA + dni, zakładki, karta Mecz dnia.
+         Czerwony pasek aktualizacji usunięty z kodu i renderu.
+         Kolejność: konto, hero, nawigacja, Mecz dnia, Top value,
+         mecze. Landing wylogowanych bez zmian.
+         ============================================================ */
+      /* --- mały pasek konta + menu konta --- */
+      body .accountbar{margin:10px 2px 10px;font-size:.875rem;gap:10px;flex-wrap:nowrap}
+      body .accountbar .who{gap:8px;flex-wrap:nowrap;min-width:0}
+      body .acc-avatar{flex:none;width:30px;height:30px;border-radius:50%;
+        display:inline-flex;align-items:center;justify-content:center;
+        background:rgba(198,255,61,.12);border:1px solid rgba(198,255,61,.45);
+        color:var(--lime);font-weight:900;font-size:.82rem;text-transform:uppercase}
+      body .accountbar .who b{font-size:.9375rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      body .acc-menu{position:relative;flex:none;margin-left:auto}
+      body .acc-menu>summary{list-style:none;cursor:pointer;min-height:44px;
+        display:inline-flex;align-items:center;gap:7px;padding:9px 15px;
+        border:1px solid var(--line);border-radius:999px;background:var(--panel);
+        color:var(--ink);font-weight:800;font-size:.875rem}
+      body .acc-menu>summary::-webkit-details-marker{display:none}
+      body .acc-menu>summary .chev{color:var(--muted);font-size:1rem;line-height:1;transition:transform .2s}
+      body .acc-menu[open]>summary{border-color:rgba(198,255,61,.5)}
+      body .acc-menu[open]>summary .chev{transform:rotate(90deg);color:var(--lime)}
+      body .acc-menu-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:90;
+        width:min(288px,calc(100vw - 32px));padding:8px;border:1px solid var(--line);
+        border-radius:16px;background:#141916;box-shadow:0 24px 48px -20px rgba(0,0,0,.9)}
+      body .acc-menu-panel .logout-btn{display:block;width:100%;min-height:48px;
+        padding:11px 14px;border:0;border-radius:11px;background:transparent;
+        color:var(--ink);font-weight:750;font-size:.9375rem;text-align:left}
+      body .acc-menu-panel .logout-btn:hover,body .acc-menu-panel .logout-btn:focus-visible{background:var(--panel2)}
+      body .acc-menu-panel .logout-btn[hidden]{display:none}
+      body #add-email-form{margin:0 0 12px}
+      /* --- hero: dzień, dyscyplina, liczby od razu --- */
+      body .dayhead{margin:0;padding:18px;border-radius:24px;
+        background:radial-gradient(520px 220px at 92% -90px,rgba(198,255,61,.16),transparent 62%),
+          linear-gradient(155deg,#151c16,#0e1210 64%,#0a0d0b)}
+      body .hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+      body .hero-brand{display:flex;align-items:baseline;gap:8px;min-width:0;white-space:nowrap}
+      body .dayhead .hero-brand .brand-name{font-size:1.08rem;font-weight:900;letter-spacing:-.02em;line-height:1}
+      body .dayhead .hero-brand .brand-by{margin:0;font-size:.66rem;font-weight:700;
+        letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+      body .dayhead .hero-brand .brand-by:before{content:none}
+      body .dayhead .date{font-size:.72rem;letter-spacing:.1em;text-align:right;overflow-wrap:break-word}
+      body .hero-main{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:14px;align-items:start}
+      body .hero-kicker{margin:0;color:var(--lime);font-family:"IBM Plex Mono",monospace;
+        font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;line-height:1.5}
+      body .dayhead h1{margin:3px 0 5px;font-size:1.9rem;font-weight:900;line-height:1.05;letter-spacing:-.03em}
+      body .day-sub{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+        overflow:hidden;white-space:normal;margin:0;color:#cbd3ca;font-size:.9375rem;line-height:1.5}
+      body .hero-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;min-width:0}
+      body .hero-stats:empty{display:none}
+      body .hero-stat{min-width:0;padding:12px 13px;border:1px solid var(--line-soft);
+        border-radius:16px;background:rgba(0,0,0,.28)}
+      body .hero-stat small{display:block;color:var(--faint);font-size:.66rem;font-weight:850;
+        letter-spacing:.1em;text-transform:uppercase;line-height:1.35}
+      body .hero-stat b{display:block;margin-top:4px;font-family:"IBM Plex Mono",monospace;
+        font-size:1.42rem;font-weight:700;line-height:1.1;color:var(--ink);overflow-wrap:break-word}
+      body .hero-stat b .lime{color:var(--lime)}
+      body .hero-stat span{display:block;margin-top:4px;color:var(--muted);font-size:.78rem;
+        line-height:1.42;overflow-wrap:break-word}
+      body .dayhead .day-details{margin-top:14px}
+      body .dayhead .day-details summary{min-height:44px;padding:9px 0;font-size:.875rem;color:#cbd3ca}
+      @media(min-width:680px){
+        body .dayhead{padding:22px 24px 14px}
+        body .hero-main{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:22px;margin-top:16px}
+        body .dayhead h1{font-size:2.15rem}
+      }
+      @media(min-width:1100px){
+        body .hero-main{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+        body .hero-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+        body .hero-stats.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+      }
+      @media(max-width:430px){
+        body .dayhead{padding:16px}
+        body .dayhead h1{font-size:1.66rem}
+        body .hero-stat b{font-size:1.24rem}
+        body .dayhead .date{font-size:.66rem}
+      }
+      @media (prefers-reduced-motion: reduce){
+        body .acc-menu>summary .chev{transition:none}
+      }
     </style>
   </head>
   <body data-tab="analiza">
@@ -3827,9 +3888,14 @@
         <button type="button" id="reset-success-close">Zamknij</button>
       </div>
       <div class="accountbar">
-        <span class="who">Zalogowany: <b id="acc-login">—</b><span class="role-pill" id="acc-role">—</span></span>
-        <span class="acc-actions"><button class="logout-btn" id="add-email-btn" type="button" hidden>Dodaj e-mail do resetu hasła</button>
-        <button class="logout-btn" id="logout-btn" type="button">Wyloguj</button></span>
+        <span class="who"><span class="acc-avatar" id="acc-avatar" aria-hidden="true">A</span><b id="acc-login">—</b><span class="role-pill" id="acc-role">—</span></span>
+        <details class="acc-menu" id="acc-menu">
+          <summary aria-label="Menu konta">Konto<span class="chev" aria-hidden="true">›</span></summary>
+          <div class="acc-menu-panel">
+            <button class="logout-btn" id="add-email-btn" type="button" hidden>Dodaj e-mail do resetu hasła</button>
+            <button class="logout-btn" id="logout-btn" type="button">Wyloguj</button>
+          </div>
+        </details>
       </div>
       <form class="aform" id="add-email-form" method="post" autocomplete="on" hidden>
         <div class="auth-field">
@@ -3841,14 +3907,21 @@
       </form>
       <p class="auth-msg" id="add-email-msg" role="status" hidden></p>
       <header class="dayhead">
-        <div class="brand day-brand">
-          <div class="brand-name">Analityk<span class="brand-dot">.</span></div>
-          <p class="brand-by">by haribo</p>
+        <div class="hero-top">
+          <div class="brand hero-brand">
+            <span class="brand-name">Analityk<span class="brand-dot">.</span></span>
+            <span class="brand-by">by haribo</span>
+          </div>
+          <div class="date" id="day-date"></div>
         </div>
-        <div class="date" id="day-date"></div>
-        <h1 id="day-title">Mecze na dziś</h1>
-        <p class="day-sub" id="day-sub"></p>
-        <p class="design-marker"></p>
+        <div class="hero-main">
+          <div class="hero-copy">
+            <p class="hero-kicker" id="hero-kicker"></p>
+            <h1 id="day-title">Mecze na dziś</h1>
+            <p class="day-sub" id="day-sub"></p>
+          </div>
+          <div class="hero-stats" id="hero-stats" aria-label="Najważniejsze liczby"></div>
+        </div>
         <details class="day-details">
           <summary id="day-details-summary">O dzisiejszej analizie</summary>
           <div class="day-details-body" id="day-details-body"></div>
@@ -3952,7 +4025,10 @@
       </section>
 
       <section class="panel" id="panel-analiza" role="tabpanel" aria-labelledby="tab-analiza">
-      <div class="dash-status" id="dash-status" role="status" hidden></div>
+      <div class="dash-grid" id="dash-grid" hidden>
+        <article class="dash-card mod" id="match-of-day" aria-label="Mecz dnia"></article>
+        <article class="dash-card" id="top-value" aria-label="Top value dziś"></article>
+      </div>
       <div class="onboarding" id="onboarding" hidden>
         <h3>Witaj w Analityku — 3 rzeczy na start</h3>
         <ol>
@@ -3963,10 +4039,6 @@
         <button class="lp-btn primary small" type="button" id="onboarding-close">Rozumiem, pokaż mecze</button>
       </div>
       <div class="free-banner" id="free-banner" role="status" hidden></div>
-      <div class="dash-grid" id="dash-grid" hidden>
-        <article class="dash-card mod" id="match-of-day" aria-label="Mecz dnia"></article>
-        <article class="dash-card" id="top-value" aria-label="Top value dziś"></article>
-      </div>
       <h2 class="sec">Analiza</h2>
       <p class="secsub" id="analiza-sub"></p>
       <div class="dash-tools">
@@ -5909,7 +5981,7 @@ var STATS_HISTORY = [];
         cHit=cMiss=cPend=lHit=lMiss=cSettled=lSettled=cPct=lPct=0;
         ["leagues","chips","coupons","alarm-rows","k-presets","reserve-list","live-rows",
          "day-details-body","counters","main-pick-breakdown","break-league","break-market",
-         "history","admin-main-eff","free-banner","match-of-day","top-value","dash-status"].forEach(function(id){
+         "history","admin-main-eff","free-banner","match-of-day","top-value","hero-stats"].forEach(function(id){
           var e=document.getElementById(id); if(e) e.innerHTML="";
         });
         var ac=document.querySelector("#admin-coupon .admin-coupon-legs"); if(ac) ac.innerHTML="";
@@ -5925,7 +5997,7 @@ var STATS_HISTORY = [];
         ["day-date","day-sub","kupony-sub","analiza-sub","live-hint","live-note","alarm-note"].forEach(function(id){
           var e=document.getElementById(id); if(e)e.textContent="";
         });
-        var dm=document.querySelector(".design-marker"); if(dm)dm.textContent="";
+        var hk=document.getElementById("hero-kicker"); if(hk)hk.textContent="";
         var fm=document.getElementById("foot-marker"); if(fm)fm.textContent="";
       }
     </script>
@@ -6169,8 +6241,6 @@ var STATS_HISTORY = [];
             NBA_MATCHES_20 = arch.nba_matches_20 || [];
             renderStats(); renderMainPickBreakdown(); renderAdminCoupon();
           }
-          var dm = document.querySelector(".design-marker");
-          if(dm) dm.textContent = payload.meta.marker || "";
           var fm = document.getElementById("foot-marker");
           if(fm) fm.innerHTML = "<b>" + escText(payload.meta.marker || "") + ".</b> Kursy orientacyjne, bez gwarancji wygranej.";
         }
@@ -6725,6 +6795,9 @@ var STATS_HISTORY = [];
           var isFree = account.role === "free";
           document.body.classList.add("authed");
           $("acc-login").textContent = account.login;
+          var av = $("acc-avatar");
+          if(av) av.textContent = String(account.login || "A").charAt(0).toUpperCase();
+          var am = $("acc-menu"); if(am) am.open = false;
           $("add-email-btn").hidden = !!account.email;
           $("change-pass-username").value = account.login;
           var roleEl = $("acc-role");
@@ -6820,13 +6893,7 @@ var STATS_HISTORY = [];
           $("login-form").hidden = false;
           if(lastLogin) $("login-name").value = lastLogin;
           prefillLastLogin();
-        sbFetch("/rest/v1/content_payloads?select=payload&key=eq.teaser").then(function(rows){
-          var p = rows && rows[0] && rows[0].payload;
-          if(p && p.meta){
-            var dm = document.querySelector(".design-marker");
-            if(dm && !CONTENT) dm.textContent = p.meta.marker || "";
-          }
-        }).catch(function(){});
+
           if($("login-name").value) $("login-pass").focus();
           else $("login-name").focus();
         }
@@ -7315,6 +7382,7 @@ var STATS_HISTORY = [];
           });
         });
         $("add-email-btn").addEventListener("click", function(){
+          var am = $("acc-menu"); if(am) am.open = false;
           if(!current || !session) return;
           $("add-email-msg").hidden = true;
           $("add-email-form").hidden = false;
@@ -7631,50 +7699,80 @@ var STATS_HISTORY = [];
         return "zakończony";
       }
 
-      /* ---------- pasek statusu ---------- */
-      var lastStatusHtml = null;
-      function renderStatus(){
-        var box = $("dash-status");
+      /* ---------- hero: liczby z payloadu bieżącej roli ----------
+         Tylko dane, które rola już ma w payloadzie: mecze tego
+         dnia/dyscypliny, najlepszy typ i top value z tej samej
+         puli co Mecz dnia. Skuteczność tylko, gdy payload ją
+         niesie (meta.public_record) albo — wyłącznie admin —
+         z policzonej już skuteczności głównych typów. PRO i
+         free nie dostają statystyk admina. Nic płatnego w HTML. */
+      var lastHeroHtml = null;
+      function heroRecord(){
+        var meta = (CONTENT && CONTENT.meta) || {};
+        var rec = meta.public_record || meta.record || null;
+        if(rec){
+          if(typeof rec === "string" && rec.trim())
+            return { value: rec.trim(), sub: "skuteczność głównych typów" };
+          var pct = rec.pct != null ? rec.pct : rec.percent;
+          if(pct != null && isFinite(parseFloat(pct))){
+            var sub = (rec.hit != null && rec.settled != null)
+              ? rec.hit + "/" + rec.settled + " głównych typów"
+              : "skuteczność głównych typów";
+            return { value: String(pct).replace(".", ",") + "%", sub: sub };
+          }
+        }
+        if(role() === "admin"){
+          var pctEl = document.querySelector("#admin-main-eff .admin-eff-pct");
+          var fracEl = document.querySelector("#admin-main-eff .admin-eff-total .frac");
+          if(pctEl && pctEl.textContent.trim() && pctEl.textContent.trim() !== "—"){
+            return { value: pctEl.textContent.trim(),
+                     sub: fracEl ? fracEl.textContent.trim() : "skuteczność głównych typów" };
+          }
+        }
+        return null;
+      }
+      function renderHero(list, best, values){
+        var box = $("hero-stats"), kick = $("hero-kicker");
         if(!box) return;
-        if(!isAuthed() || typeof CONTENT === "undefined" || !CONTENT || !CONTENT.meta){
-          if(!box.hidden) box.hidden = true;
-          lastStatusHtml = null; return;
+        if(!isAuthed() || typeof CONTENT === "undefined" || !CONTENT){
+          if(lastHeroHtml !== ""){ lastHeroHtml = ""; box.innerHTML = ""; }
+          if(kick && kick.textContent) kick.textContent = "";
+          return;
         }
         var r = role();
-        var upd = CONTENT.meta.updated_at ? Date.parse(CONTENT.meta.updated_at) : NaN;
-        var stale = isFinite(upd) && (Date.now() - upd > 2 * 3600000);
-        var left;
-        if(isFinite(upd)){
-          var minsAgo = Math.max(0, Math.round((Date.now() - upd) / 60000));
-          var hhmm = new Date(upd).toLocaleTimeString("pl-PL",
-            { timeZone: "Europe/Warsaw", hour: "2-digit", minute: "2-digit" });
-          left = stale
-            ? "Aktualizacja opóźniona — pokazujemy ostatnie znane dane z <b>" + hhmm + "</b>."
-            : "Aktualizacja: <b>" + hhmm + "</b> · " +
-              (minsAgo < 1 ? "przed chwilą" : minsAgo + " min temu") + " · następna ok. co godzinę";
+        var iso = slotISO(currentSport, currentDay);
+        var rel = diffDaysISO(iso, warsawTodayISO());
+        var kickTxt = (currentSport === "nba" ? "NBA · noc " + nightLabel(iso)
+                                              : "Piłka · " + relDayLabel(rel).toLowerCase());
+        if(kick && kick.textContent !== kickTxt) kick.textContent = kickTxt;
+        var tiles = [];
+        tiles.push({ label: r === "free" ? "Twoje mecze" : "Mecze",
+          value: String(list.length),
+          sub: currentSport === "nba" ? "w analizie na tę noc" : "w analizie na ten dzień" });
+        if(best){
+          tiles.push({ label: r === "free" ? "Najlepszy z Twoich" : "Najlepszy typ",
+            value: esc(String(best.prob)) + "%",
+            sub: esc(best.home) + " – " + esc(best.away) + " · " + esc(best.tip) });
+        }
+        if(values && values.length){
+          var v = values[0], vo = parseNum(v.odds);
+          tiles.push({ label: "Top value",
+            value: "+" + fmt1(edgeOf(v)) + " pkt",
+            sub: esc(v.home) + " – " + esc(v.away) +
+                 (isFinite(vo) ? " · kurs " + fmt(vo) : "") });
         }else{
-          left = "Aktualizacja: <b>" + esc(CONTENT.meta.marker || "—") + "</b>";
+          tiles.push({ label: "Top value", value: "—",
+            sub: "dziś bez wyraźnej przewagi nad kursem" });
         }
-        var right = "";
-        if(r === "free"){
-          var parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Warsaw",
-            hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
-          var w = {}; parts.forEach(function(x){ w[x.type] = +x.value; });
-          var boundary = (w.hour % 24) < 12 ? 12 : 24;
-          var minsLeft = (boundary - (w.hour % 24)) * 60 - w.minute;
-          right = "Nowe losowanie Free za <b>" + Math.floor(minsLeft / 60) + " h " +
-            (minsLeft % 60) + " min</b> (" + (boundary % 24 === 0 ? "00:00" : "12:00") + ")";
-        }else if(r === "pro"){ right = "PRO aktywne"; }
-        else if(r === "admin"){ right = "Admin"; }
-        var html = '<span class="dot" aria-hidden="true"></span><span>' + left + "</span>" +
-          (right ? '<span class="role-tag">' + right + "</span>" : "");
-        var cls = "dash-status" + (stale ? " stale" : "");
-        if(html !== lastStatusHtml){
-          lastStatusHtml = html;
-          box.innerHTML = html;
-        }
+        var rec = heroRecord();
+        if(rec) tiles.push({ label: "Skuteczność", value: esc(rec.value), sub: esc(rec.sub) });
+        var html = tiles.map(function(t){
+          return '<div class="hero-stat"><small>' + t.label + "</small><b>" +
+            t.value + "</b><span>" + t.sub + "</span></div>";
+        }).join("");
+        var cls = "hero-stats" + (tiles.length === 3 ? " cols-3" : "");
         if(box.className !== cls) box.className = cls;
-        if(box.hidden) box.hidden = false;
+        if(html !== lastHeroHtml){ lastHeroHtml = html; box.innerHTML = html; }
       }
 
       /* ---------- Mecz dnia + Top value ---------- */
@@ -7690,10 +7788,11 @@ var STATS_HISTORY = [];
       function renderDash(){
         var grid = $("dash-grid"), mod = $("match-of-day"), tv = $("top-value");
         if(!grid || !mod || !tv) return;
-        renderStatus();
         if(!isAuthed() || typeof CONTENT === "undefined" || !CONTENT){
           if(!grid.hidden) grid.hidden = true;
-          lastModHtml = lastTvHtml = null; return;
+          lastModHtml = lastTvHtml = null;
+          renderHero([], null, []);
+          return;
         }
         if(grid.hidden) grid.hidden = false;
         var r = role(), list = pool();
@@ -7719,15 +7818,15 @@ var STATS_HISTORY = [];
             "</p>";
         }else{
           var e = edgeOf(best), sp = spreadOf(best);
-          var why = "Szansa <span class=\"mono\">" + esc(String(best.prob)) + "%</span>" +
-            (isFinite(e) ? " · edge <span class=\"mono\">" + (e >= 0 ? "+" : "−") + fmt1(Math.abs(e)) + " pkt</span>" : "") +
-            (sp ? " · analitycy zgodni (rozrzut <span class=\"mono\">" + fmt1(sp.lo) + "–" + fmt1(sp.hi) + "%</span>)" : "") + ".";
+          var why = "Nasza szansa <span class=\"mono\">" + esc(String(best.prob)) + "%</span>" +
+            (isFinite(e) ? " · przewaga nad kursem <span class=\"mono\">" + (e >= 0 ? "+" : "−") + fmt1(Math.abs(e)) + " pkt</span>" : "") +
+            (sp ? " · analitycy byli zgodni (<span class=\"mono\">" + fmt1(sp.lo) + "–" + fmt1(sp.hi) + "%</span>)" : "") + ".";
           var modHtml =
             '<span class="mod-badge">' + (r === "free" ? "TWOJE 2 MECZE" : "MECZ DNIA") + "</span>" +
-            "<h3>" + (r === "free" ? "Najmocniejsza z Twoich 2 meczów" : "Mecz dnia") + "</h3>" +
+            "<h3>" + (r === "free" ? "Najmocniejszy z Twoich 2 meczów" : "Mecz dnia") + "</h3>" +
             '<p class="dash-sub">' + (r === "free"
-              ? "Najwyższa ocena spośród Twojej darmowej pary. Pełny Mecz dnia ze wszystkich meczów jest w PRO."
-              : "Najmocniejsza analiza na dziś — nie obietnica, tylko najwyższa ocena (szansa + edge, maks. +10 pkt; rozrzut analityków ≤ 15 pkt).") + "</p>" +
+              ? "Najmocniejszy typ z Twojej darmowej pary. Mecz dnia ze wszystkich meczów jest w PRO."
+              : "Najmocniejszy typ z dzisiejszych analiz — wysoka szansa i dobry kurs. To nie pewniak.") + "</p>" +
             '<div class="mod-teams">' + esc(best.home) + " – " + esc(best.away) + "</div>" +
             tipChip(best) +
             '<p class="mod-why">' + why + ' Start <span class="mono">' + esc(best.t) + "</span>" +
@@ -7757,6 +7856,7 @@ var STATS_HISTORY = [];
         if(r === "free")
           tvHtml += '<p class="dash-empty">Więcej meczów z Value zobaczysz w PRO.</p>';
         if(tvHtml !== lastTvHtml){ lastTvHtml = tvHtml; tv.innerHTML = tvHtml; }
+        renderHero(list, best, values);
         /* onboarding raz na urządzenie */
         var ob = $("onboarding");
         if(ob && !obClosed && !storeGet("analityk-onboarding-v1")){
@@ -7897,7 +7997,7 @@ var STATS_HISTORY = [];
       if(leaguesEl) new MutationObserver(refresh).observe(leaguesEl, { childList: true, subtree: true });
       if(couponsEl2) new MutationObserver(refresh).observe(couponsEl2, { childList: true });
       new MutationObserver(refresh).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-      setInterval(function(){ renderStatus(); updateCountdowns(); }, 30000);
+      setInterval(function(){ updateCountdowns(); }, 30000);
 
       /* skeleton podczas pobierania analiz */
       var cs = $("content-status");
@@ -8009,6 +8109,24 @@ var STATS_HISTORY = [];
         }
       });
       refresh();
+    })();
+    </script>
+
+    <script>
+    /* Menu konta: zamknij klikiem poza menu albo Esc. Bez observerów. */
+    (function(){
+      var menu = document.getElementById("acc-menu");
+      if(!menu) return;
+      document.addEventListener("click", function(e){
+        if(menu.open && !menu.contains(e.target)) menu.open = false;
+      });
+      document.addEventListener("keydown", function(e){
+        if(e.key === "Escape" && menu.open){
+          menu.open = false;
+          var sum = menu.querySelector("summary");
+          if(sum) sum.focus();
+        }
+      });
     })();
     </script>
   </body>
