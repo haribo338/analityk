@@ -3465,6 +3465,66 @@
       .coupons-empty{border:1px dashed var(--line);border-radius:18px;padding:22px;color:var(--muted);
         line-height:1.65;font-size:.95rem}
 
+      /* ---------- płatności PRO: pakiety, modal zgody, status ---------- */
+      @media(min-width:1024px){.price-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+      @media(min-width:760px) and (max-width:1023px){
+        .price-card.pro-month{grid-column:1/-1}
+        .price-card.pro-month .price-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+      }
+      .pay-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+      .pay-actions .lp-btn{flex:1 1 200px}
+      .pay-actions .fb-cta{margin-top:0;flex:1 1 200px}
+      .pay-options{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:16px 0 14px}
+      @media(min-width:560px){.pay-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      .pay-option{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(255,255,255,.03);
+        display:flex;flex-direction:column;gap:6px}
+      .pay-option.best{border-color:rgba(182,255,46,.6);background:linear-gradient(180deg,#12200f,#0b130d)}
+      .pay-option h3{margin:0;font-size:1rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
+      .pay-option .pay-price{font-size:1.7rem;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+      .pay-option .pay-price small{font-size:.9rem;color:var(--muted);font-weight:700}
+      .pay-option p{margin:0;color:var(--muted);font-size:.875rem;line-height:1.55}
+      .pay-option .lp-btn{margin-top:auto;width:100%}
+      .fb-cta.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+      .pro-until{flex:none;font-size:.72rem;font-weight:800;color:var(--lime);white-space:nowrap;
+        border:1px solid rgba(182,255,46,.45);border-radius:999px;padding:4px 9px}
+      .pro-until.expired{color:#ffd27a;border-color:rgba(255,176,46,.55)}
+      .pro-until[hidden]{display:none}
+      .pay-dialog{border:1px solid rgba(182,255,46,.45);border-radius:22px;background:#0e1510;color:var(--ink);
+        width:min(560px,calc(100vw - 28px));max-height:calc(100dvh - 40px);overflow:auto;padding:24px}
+      .pay-dialog::backdrop{background:rgba(3,6,4,.78);backdrop-filter:blur(4px)}
+      .pay-dialog h2{margin:0 0 8px;font-size:1.45rem;font-weight:900;letter-spacing:-.02em}
+      .pay-dialog .pay-sub{margin:0;color:#cbd3ca;line-height:1.6;font-size:.95rem}
+      .pay-pick{display:grid;gap:10px;margin:18px 0}
+      .pay-pick label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;
+        padding:14px 16px;cursor:pointer;background:rgba(255,255,255,.03)}
+      .pay-pick label:has(input:checked){border-color:var(--lime);background:rgba(182,255,46,.07)}
+      .pay-pick input{margin-top:4px;width:20px;height:20px;accent-color:var(--lime);flex:none}
+      .pay-pick b{display:block;font-size:1rem;color:var(--ink)}
+      .pay-pick span{display:block;color:var(--muted);font-size:.875rem;line-height:1.55;margin-top:2px}
+      .pay-pick .pay-amt{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-weight:700;
+        color:var(--lime);white-space:nowrap}
+      .pay-consent{display:grid;gap:12px;margin:16px 0}
+      .pay-consent label{display:flex;gap:11px;align-items:flex-start;color:#cbd3ca;
+        font-size:.9rem;line-height:1.55;cursor:pointer}
+      .pay-consent input{margin-top:2px;width:20px;height:20px;accent-color:var(--lime);flex:none}
+      .pay-terms{border:1px solid var(--line);border-radius:14px;margin:0 0 16px}
+      .pay-terms summary{cursor:pointer;padding:13px 16px;font-weight:800;min-height:48px;
+        display:flex;align-items:center}
+      .pay-terms .pay-terms-body{padding:0 16px 16px;color:#cbd3ca;font-size:.9rem;line-height:1.65}
+      .pay-terms .pay-terms-body p{margin:0 0 10px}
+      .pay-status{margin:14px 0 0;border:1px solid rgba(255,176,46,.55);background:rgba(255,176,46,.08);
+        border-radius:14px;padding:13px 15px;color:#ffe1a8;font-size:.92rem;line-height:1.6;font-weight:600}
+      .pay-status[hidden]{display:none}
+      .pay-dialog .pay-actions .lp-btn{flex:1 1 180px}
+      .pay-dialog .lp-btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+      .pay-current{margin:12px 0 0;color:var(--lime);font-weight:800;font-size:.92rem}
+      .pay-current[hidden]{display:none}
+      .terms-note{margin:16px 0 0;color:var(--muted);font-size:.9rem;line-height:1.65;max-width:84ch}
+      .terms-note a,.lp-foot a{color:var(--lime)}
+      .faq .faq-body p{margin:0 0 10px}
+      .faq .faq-body a{color:var(--lime)}
+      .faq .faq-body p:last-child{margin-bottom:0}
+
       /* ---------- statystyka / admin: czytelność ---------- */
       body .counter b{font-size:1.9rem}
       .acc-search{width:100%;min-height:50px;margin:0 0 14px;padding:11px 14px;border:1px solid var(--line);
@@ -3587,6 +3647,7 @@
             <a href="#lp-przyklad">Przykład</a>
             <a href="#lp-cennik">Cennik</a>
             <a href="#lp-faq">FAQ</a>
+            <a href="#lp-regulamin">Regulamin</a>
           </nav>
           <div class="lp-nav-cta">
             <span class="age-badge" aria-label="Tylko dla osób pełnoletnich, 18 plus">18+</span>
@@ -3619,6 +3680,7 @@
           </div>
         </div>
       <div class="login-card" id="auth-card">
+      <p class="auth-msg" id="auth-buy-note" role="status" hidden></p>
       <form id="login-form" method="post" autocomplete="on">
         <p class="login-kicker">Witaj z powrotem · 18+</p>
         <div class="brand login-brand">
@@ -3646,7 +3708,7 @@
         <details class="auth-details">
           <summary>Jak działa konto i reset hasła</summary>
           <p class="login-foot remember-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Konto działa na każdej przeglądarce i telefonie — ten sam login i hasło wszędzie. Na tym urządzeniu strona zapamięta logowanie, więc następnym razem wejdziesz od razu, dopóki sam się nie wylogujesz.</span></p>
-          <p class="login-foot">Nie masz konta? Załóż je sam na swoim urządzeniu — konto darmowe widzi pełną analizę tylko 2 meczów łącznie, losowanych co 12 godzin (losowania o 00:00 i 12:00 czasu polskiego) — najpierw z dzisiejszej piłki, a gdy piłki jest mniej niż 2, brakujące mecze dobierane są z NBA. W danym oknie te same 2 mecze dla każdego darmowego użytkownika, a po 12 godzinach losowana jest kolejna para i poprzednia znika. Pełny dostęp PRO daje admin po Twoim loginie, z dowolnego miejsca.</p>
+          <p class="login-foot">Nie masz konta? Załóż je sam na swoim urządzeniu — konto darmowe widzi pełną analizę tylko 2 meczów łącznie, losowanych co 12 godzin (losowania o 00:00 i 12:00 czasu polskiego) — najpierw z dzisiejszej piłki, a gdy piłki jest mniej niż 2, brakujące mecze dobierane są z NBA. W danym oknie te same 2 mecze dla każdego darmowego użytkownika, a po 12 godzinach losowana jest kolejna para i poprzednia znika. Pełny dostęp PRO kupisz po zalogowaniu jednorazowo (BLIK/karta): próba 29,99 zł za 14 dni albo miesiąc 49,99 zł za 30 dni, bez auto-odnowienia.</p>
           <p class="login-foot">Zapomniałeś hasła? Kliknij „Nie pamiętasz hasła?” — wyślemy link do ustawienia nowego hasła na e-mail przypisany do konta. Starsze konto bez e-maila: dodaj go po zalogowaniu w ustawieniach konta albo poproś admina o reset tymczasowy.</p>
         </details>
       </form>
@@ -3707,7 +3769,7 @@
         <p class="auth-error" id="register-error" role="alert" hidden></p>
         <details class="auth-details">
           <summary>Jak działa nowe konto</summary>
-          <p class="login-foot">Konto zakładasz na swoim urządzeniu i działa ono wszędzie — na każdej przeglądarce i telefonie. Strona zapamięta logowanie tutaj, a login podaj adminowi, jeśli chcesz dostęp PRO — nada Ci go zdalnie, bez logowania na jego urządzeniu.</p>
+          <p class="login-foot">Konto zakładasz na swoim urządzeniu i działa ono wszędzie — na każdej przeglądarce i telefonie. Strona zapamięta logowanie tutaj, a dostęp PRO kupisz po zalogowaniu jednorazowo (BLIK/karta), bez auto-odnowienia: próba 29,99 zł/14 dni albo miesiąc 49,99 zł/30 dni.</p>
         </details>
       </form>
       </div>
@@ -3786,7 +3848,7 @@
 
       <section class="lp-section" id="lp-cennik" aria-label="Cennik">
         <h2 class="lp-h2">Cennik</h2>
-        <p class="lp-h2sub">Zacznij za darmo. PRO odblokowuje wszystko — płatności uruchamiamy wkrótce, cena startowa jest propozycją na start sprzedaży. 18+</p>
+        <p class="lp-h2sub">Zacznij za darmo. PRO kupujesz jednorazowo — BLIK albo karta, <b>bez auto-odnowienia</b> i bez zobowiązań: po zakończeniu pakietu konto samo wraca do Free. 18+</p>
         <div class="price-grid">
           <article class="price-card">
             <h3>Free</h3>
@@ -3800,24 +3862,40 @@
             </ul>
             <button class="lp-btn" type="button" data-auth="register">Załóż darmowe konto</button>
           </article>
-          <article class="price-card pro">
-            <h3>PRO</h3>
-            <p class="amount">49 zł <small>/ mies.</small></p>
-            <p class="was">Cena founding dla pierwszych 50 osób, potem 79 zł / mies.</p>
-            <div class="price-badges"><span class="price-badge">Cena startowa — pierwsze 50 osób</span><span class="price-badge ghost">Płatności wkrótce</span></div>
+          <article class="price-card">
+            <h3>PRO próba</h3>
+            <p class="amount">29,99 zł <small>/ 14 dni</small></p>
+            <p class="was">Pełne PRO na 14 dni — sprawdź, czy Ci pasuje, zanim kupisz miesiąc.</p>
+            <div class="price-badges"><span class="price-badge ghost">Na próbę — 14 dni</span></div>
             <ul class="price-list">
               <li><b>Wszystkie analizy piłki i NBA</b> na dziś i kolejne dni (nie tylko 2 mecze)</li>
               <li><b>3 kupony dziennie</b>: bezpieczny, valuebet, ryzykowny</li>
               <li>Strzelcy i zawodnicy nazwiskami, propsy NBA (punkty/zbiórki/asysty, double-double)</li>
               <li>Radar value/edge na każdej karcie, Ostatnie 5, H2H, „Dlaczego ten typ”</li>
               <li>Aktualizacje co godzinę, alarm składów przed meczem</li>
-              <li>Anulujesz, kiedy chcesz — dostęp działa do końca opłaconego okresu</li>
             </ul>
-            <button class="lp-btn primary" type="button" data-auth="register">Zapisz się na start PRO</button>
-            <p class="price-micro">Płatności (BLIK/karta) uruchamiamy wkrótce — dziś zakładasz darmowe konto, a PRO nadaje admin po Twoim loginie. Cena 49 zł/mies. dla pierwszych 50 osób, potem 79 zł/mies. — finalne warunki potwierdzi regulamin przed pierwszą płatnością. Nikt nie pobierze Ci pieniędzy bez Twojej zgody.</p>
+            <button class="lp-btn primary" type="button" data-buy="trial14">Kup PRO próba — 29,99 zł</button>
+            <p class="price-micro">Płatność jednorazowa BLIK/karta, bez auto-odnowienia — po 14 dniach dostęp sam się kończy i nic więcej nie pobieramy. Zakup wymaga konta: darmowe założysz w minutę, a po zalogowaniu wrócisz prosto do zakupu.</p>
+          </article>
+          <article class="price-card pro pro-month">
+            <h3>PRO miesiąc</h3>
+            <p class="amount">49,99 zł <small>/ 30 dni</small></p>
+            <p class="was">Pełne PRO na 30 dni — ok. 1,67 zł za dzień.</p>
+            <div class="price-badges"><span class="price-badge">Najlepsza cena za dzień</span></div>
+            <ul class="price-list">
+              <li><b>Wszystkie analizy piłki i NBA</b> na dziś i kolejne dni (nie tylko 2 mecze)</li>
+              <li><b>3 kupony dziennie</b>: bezpieczny, valuebet, ryzykowny</li>
+              <li>Strzelcy i zawodnicy nazwiskami, propsy NBA (punkty/zbiórki/asysty, double-double)</li>
+              <li>Radar value/edge na każdej karcie, Ostatnie 5, H2H, „Dlaczego ten typ”</li>
+              <li>Aktualizacje co godzinę, alarm składów przed meczem</li>
+              <li>Najniższa cena za dzień ze wszystkich pakietów</li>
+            </ul>
+            <button class="lp-btn primary" type="button" data-buy="month30">Kup PRO miesiąc — 49,99 zł</button>
+            <p class="price-micro">Płatność jednorazowa BLIK/karta, bez auto-odnowienia — po 30 dniach dostęp sam się kończy i nic więcej nie pobieramy. Zakup wymaga konta: darmowe założysz w minutę, a po zalogowaniu wrócisz prosto do zakupu.</p>
           </article>
         </div>
         <p class="price-note">PRO to dostęp do analiz, nie gwarancja wygranej. Nawet typ o szansie 90% przegrywa średnio raz na dziesięć. Graj tylko za kwoty, które możesz stracić. 18+</p>
+        <p class="terms-note">Kupując PRO potwierdzasz, że masz ukończone 18 lat, i akceptujesz <a href="#lp-regulamin">regulamin zakupu, zasady zwrotów i brak gwarancji wyniku</a>. Zgody zaznaczysz przed płatnością — nic nie pobieramy bez Twojej wyraźnej zgody.</p>
       </section>
 
       <section class="lp-section" id="lp-faq" aria-label="Najczęstsze pytania">
@@ -3828,9 +3906,40 @@
           <details><summary>Skąd bierze się procent przy typie?</summary><div class="faq-body">Każdy mecz ocenia 10 analityków (forma, H2H, kontuzje, xG, strzelcy, kartki, zmęczenie, pogoda/tempo, kursy, adwokat diabła). Końcowy procent to średnia ich ocen, a rozrzut pokazujemy na karcie.</div></details>
           <details><summary>Jak często aktualizujecie analizy?</summary><div class="faq-body">Co godzinę — składy, kontuzje, kursy i typy. Zakończone mecze znikają z Analizy, a ich wyniki zostają w historii skuteczności.</div></details>
           <details><summary>Co dokładnie dostaję za darmo?</summary><div class="faq-body">Pełną analizę 2 meczów co 12 godzin — tych samych dla każdego konta Free, losowanych o 00:00 i 12:00 czasu polskiego (najpierw piłka, braki uzupełnia NBA). Kupony i pozostałe mecze są w PRO.</div></details>
-          <details><summary>Czy mogę anulować PRO?</summary><div class="faq-body">Tak, w każdej chwili. Dostęp działa do końca opłaconego okresu i nie odnawia się po anulowaniu. Finalne zasady potwierdzi regulamin przed startem sprzedaży.</div></details>
+          <details><summary>Czy PRO odnawia się automatycznie?</summary><div class="faq-body">Nie. Każdy pakiet kupujesz jednorazowo: PRO próba 29,99 zł za 14 dni albo PRO miesiąc 49,99 zł za 30 dni. Po zakończeniu pakietu konto samo wraca do Free — nie pobieramy nic więcej i nie musisz niczego anulować. Kolejny pakiet kupujesz tylko, jeśli sam chcesz.</div></details>
+          <details><summary>Jak zapłacę za PRO?</summary><div class="faq-body">BLIK-iem albo kartą, jednorazowo, po zalogowaniu na konto. Przed płatnością zobaczysz podsumowanie pakietu, regulamin i zgody do zaznaczenia. Dane płatności obsługuje operator płatności — nie przechowujemy danych Twojej karty.</div></details>
+          <details><summary>Czy mogę zwrócić zakup PRO?</summary><div class="faq-body">Jeśli płatność pójdzie podwójnie, PRO nie aktywuje się mimo zapłaty albo popełnimy inny błąd — zwracamy pełną kwotę tą samą metodą płatności. Szczegóły, w tym zgoda na natychmiastową aktywację i jej wpływ na prawo odstąpienia, są w <a href="#lp-regulamin">regulaminie i zasadach zwrotów</a>. Nie zwracamy za niewykorzystane dni ani za wyniki typów.</div></details>
           <details><summary>Czy Analityk przyjmuje zakłady?</summary><div class="faq-body">Nie. To serwis informacyjny z analizami. Nie jesteśmy bukmacherem, nie przyjmujemy stawek i nie wypłacamy wygranych. Kursy na stronie są orientacyjne i mogą się zmienić u bukmachera.</div></details>
           <details><summary>Kto może korzystać z Analityka?</summary><div class="faq-body">Tylko osoby pełnoletnie (18+). Graj odpowiedzialnie: ustal limit, nie odrabiaj strat i traktuj zakłady jako rozrywkę, nie sposób na zarobek. Jeśli gra przestaje być zabawą, zrób przerwę i poszukaj pomocy.</div></details>
+        </div>
+      </section>
+
+      <section class="lp-section" id="lp-regulamin" aria-label="Regulamin, zwroty i zasady PRO">
+        <h2 class="lp-h2">Regulamin, zwroty i zasady PRO</h2>
+        <p class="lp-h2sub">Krótko i po ludzku — te zasady akceptujesz przed zakupem PRO. 18+</p>
+        <div class="faq">
+          <details><summary>Regulamin zakupu PRO</summary><div class="faq-body">
+            <p><b>Sprzedawca:</b> [imię i nazwisko / nazwa firmy, adres i e-mail kontaktowy — do uzupełnienia przed startem sprzedaży].</p>
+            <p><b>Usługa:</b> dostęp PRO do analiz piłki nożnej i NBA oraz 3 kuponów dziennie w serwisie Analityk by haribo. Konto darmowe (Free) widzi pełną analizę 2 meczów co 12 godzin; PRO odblokowuje wszystkie mecze, kupony i kolejne dni.</p>
+            <p><b>Pakiety i ceny:</b> PRO próba — 29,99 zł za 14 dni; PRO miesiąc — 49,99 zł za 30 dni. Ceny są cenami brutto za cały okres. Zakup jest jednorazowy: płatność BLIK albo karta, <b>bez auto-odnowienia</b> i bez zobowiązania do kolejnych zakupów. Dostęp aktywujemy po potwierdzeniu płatności; po zakończeniu pakietu konto samo wraca do Free.</p>
+            <p><b>Konto:</b> PRO przypisane jest do Twojego konta i przeznaczone do użytku osobistego. Nie udostępniaj loginu innym osobom — przy nadużyciach (np. odsprzedaży dostępu) możemy ograniczyć konto.</p>
+            <p><b>Dostępność:</b> analizy aktualizujemy co godzinę, ale nie gwarantujemy nieprzerwanej dostępności serwisu (np. awarie, prace techniczne). Jeśli PRO będzie niedostępne z naszej winy przez dłuższy czas, przedłużymy dostęp albo zwrócimy proporcjonalną część ceny.</p>
+          </div></details>
+          <details><summary>Zwroty i reklamacje</summary><div class="faq-body">
+            <p><b>Pełny zwrot</b> należy Ci się, gdy: płatność została pobrana podwójnie, PRO nie aktywowało się mimo zapłaty, albo wystąpił inny błąd po naszej stronie. Zwracamy tą samą metodą płatności, którą zapłaciłeś, najpóźniej w 14 dni od uznania reklamacji.</p>
+            <p><b>Odstąpienie od umowy:</b> jako konsument masz co do zasady 14 dni na odstąpienie od umowy zawartej na odległość. PRO to treść/usługa cyfrowa aktywowana od razu po płatności — przed zakupem zaznaczasz zgodę na natychmiastowe rozpoczęcie świadczenia i przyjmujesz do wiadomości, że po jego rozpoczęciu tracisz prawo odstąpienia. Bez tej zgody nie przejdziesz do płatności.</p>
+            <p><b>Czego nie zwracamy:</b> niewykorzystanych dni pakietu, jeśli usługa działała prawidłowo, oraz kwot postawionych u bukmachera — Analityk nie przyjmuje zakładów i nie odpowiada za wyniki typów.</p>
+            <p><b>Reklamacje:</b> zgłoś na adres e-mail sprzedawcy podany powyżej [do uzupełnienia przed startem sprzedaży], podając login konta i datę płatności. Odpowiadamy w terminie 14 dni.</p>
+          </div></details>
+          <details><summary>18+, brak gwarancji i odpowiedzialna gra</summary><div class="faq-body">
+            <p>Serwis jest wyłącznie dla osób pełnoletnich (18+). Kupując PRO potwierdzasz, że masz ukończone 18 lat.</p>
+            <p>Analizy, typy i procenty to szacunki prawdopodobieństwa oparte na danych — <b>nie gwarantujemy wygranej ani zysku</b>. Nawet typ o szansie 90% przegrywa średnio raz na dziesięć, a przeszła skuteczność nie gwarantuje przyszłych wyników. Kursy na stronie są orientacyjne i mogą się zmienić u bukmachera.</p>
+            <p>Analityk by haribo nie jest bukmacherem, nie przyjmuje zakładów i nie wypłaca wygranych. Graj odpowiedzialnie: tylko za kwoty, które możesz stracić, z własnym limitem i bez odrabiania strat. Zakłady to rozrywka, nie sposób na zarobek.</p>
+          </div></details>
+          <details><summary>Prywatność w skrócie</summary><div class="faq-body">
+            <p>Na koncie przechowujemy login, adres e-mail (do logowania i resetu hasła) oraz status i termin PRO. Dane płatności (BLIK/karta) obsługuje operator płatności — nie widzimy i nie przechowujemy danych Twojej karty.</p>
+            <p>Sesję logowania zapisujemy lokalnie w Twojej przeglądarce, żebyś nie musiał logować się przy każdej wizycie. Nie sprzedajemy danych osobowych. W sprawie dostępu do danych, poprawienia ich albo usunięcia konta napisz na adres e-mail sprzedawcy podany powyżej [do uzupełnienia przed startem sprzedaży].</p>
+          </div></details>
         </div>
       </section>
 
@@ -3845,7 +3954,7 @@
 
       <footer class="lp-foot">
         <p><b>18+ Graj odpowiedzialnie.</b> Analityk by haribo to serwis informacyjny — analizy i szacowane prawdopodobieństwa, bez gwarancji wyniku. Nie jesteśmy bukmacherem i nie przyjmujemy zakładów. Kursy są orientacyjne i mogą się zmienić. Graj tylko za kwoty, które możesz stracić, ustal własny limit i nigdy nie odrabiaj strat. Zakłady to rozrywka, nie sposób na zarobek. Przeszła skuteczność nie gwarantuje przyszłych wyników.</p>
-        <p>Regulamin · Prywatność · Kontakt — opublikujemy przed startem płatności PRO.</p>
+        <p><a href="#lp-regulamin">Regulamin zakupu PRO</a> · <a href="#lp-regulamin">Zwroty i reklamacje</a> · <a href="#lp-regulamin">Prywatność</a> · <a href="#lp-cennik">Cennik</a></p>
       </footer>
       </div>
       <div class="lp-sticky-cta">
@@ -3893,15 +4002,17 @@
         <button type="button" id="reset-success-close">Zamknij</button>
       </div>
       <div class="accountbar">
-        <span class="who"><span class="acc-avatar" id="acc-avatar" aria-hidden="true">A</span><b id="acc-login">—</b><span class="role-pill" id="acc-role">—</span></span>
+        <span class="who"><span class="acc-avatar" id="acc-avatar" aria-hidden="true">A</span><b id="acc-login">—</b><span class="role-pill" id="acc-role">—</span><span class="pro-until" id="acc-pro-until" hidden></span></span>
         <details class="acc-menu" id="acc-menu">
           <summary aria-label="Menu konta">Konto<span class="chev" aria-hidden="true">›</span></summary>
           <div class="acc-menu-panel">
+            <button class="logout-btn" id="acc-buy-pro" type="button" data-buy="month30" hidden>Kup PRO</button>
             <button class="logout-btn" id="add-email-btn" type="button">Dodaj e-mail do resetu hasła</button>
             <button class="logout-btn" id="logout-btn" type="button">Wyloguj</button>
           </div>
         </details>
       </div>
+      <p class="auth-msg" id="pay-return-msg" role="status" hidden></p>
       <form class="aform" id="add-email-form" method="post" autocomplete="on" hidden>
         <p class="auth-hint" id="add-email-current"></p>
         <div class="auth-field">
@@ -3974,8 +4085,21 @@
           <li>Top value i Mecz dnia bez ograniczeń</li>
           <li>Aktualizacje co godzinę + alarm składów</li>
         </ul>
-        <p><span class="pro-mini-price">PRO 49 zł/mies.</span> dla pierwszych 50 osób, potem 79 zł/mies. Płatności (BLIK/karta) uruchamiamy wkrótce — dziś dostęp PRO nadaje admin po Twoim loginie: <b id="pro-lock-login">—</b>.</p>
-        <p>Bez gwarancji wygranej. Anulujesz, kiedy chcesz. 18+</p>
+        <div class="pay-options">
+          <div class="pay-option">
+            <h3>PRO próba</h3>
+            <p class="pay-price">29,99 zł <small>/ 14 dni</small></p>
+            <p>Pełne PRO na próbę. Jednorazowo, bez auto-odnowienia.</p>
+            <button class="lp-btn primary" type="button" data-buy="trial14">Kup PRO próba</button>
+          </div>
+          <div class="pay-option best">
+            <h3>PRO miesiąc</h3>
+            <p class="pay-price">49,99 zł <small>/ 30 dni</small></p>
+            <p>Pełne PRO na 30 dni — najniższa cena za dzień. Jednorazowo, bez auto-odnowienia.</p>
+            <button class="lp-btn primary" type="button" data-buy="month30">Kup PRO miesiąc</button>
+          </div>
+        </div>
+        <p>Płatność BLIK albo karta. Bez gwarancji wygranej — analizy to szacunki, nie pewniaki. Tylko 18+. Przed płatnością pokażemy regulamin, zasady zwrotów i zgody do zaznaczenia.</p>
       </div>
       <h2 class="sec" id="kupony-title">Kupony na dziś</h2>
       <p class="secsub" id="kupony-sub"></p>
@@ -4285,6 +4409,31 @@
         <p class="foot-note">Kursy orientacyjne, mogą się zmienić. Analiza informacyjna, bez gwarancji wyniku — graj odpowiedzialnie, tylko za kwoty, które możesz stracić, i nie odrabiaj strat. 18+</p>
       </footer>
     </main>
+
+    <dialog class="pay-dialog" id="pay-dialog" aria-labelledby="pay-title">
+      <h2 id="pay-title">Kup dostęp PRO</h2>
+      <p class="pay-sub">Płatność jednorazowa BLIK albo karta. <b>Bez auto-odnowienia</b> — po zakończeniu pakietu konto samo wraca do Free i nic więcej nie pobieramy.</p>
+      <p class="pay-current" id="pay-current" hidden></p>
+      <div class="pay-pick" role="radiogroup" aria-label="Wybór pakietu PRO">
+        <label><input type="radio" name="pay-package" value="trial14"><span><b>PRO próba — 14 dni</b><span>Pełne PRO na próbę: wszystkie analizy i 3 kupony dziennie.</span></span><span class="pay-amt">29,99 zł</span></label>
+        <label><input type="radio" name="pay-package" value="month30" checked><span><b>PRO miesiąc — 30 dni</b><span>Pełne PRO na 30 dni, najniższa cena za dzień.</span></span><span class="pay-amt">49,99 zł</span></label>
+      </div>
+      <details class="pay-terms"><summary>Regulamin, zwroty i zasady PRO</summary><div class="pay-terms-body">
+        <p><b>Co kupujesz:</b> dostęp PRO do analiz piłki i NBA oraz 3 kuponów dziennie na 14 albo 30 dni od aktywacji. Zakup jednorazowy, bez auto-odnowienia i bez zobowiązań. Po zakończeniu pakietu konto samo wraca do Free.</p>
+        <p><b>18+ i brak gwarancji:</b> tylko osoby pełnoletnie. Analizy to szacunki prawdopodobieństwa, nie gwarancja wygranej. Analityk nie jest bukmacherem i nie przyjmuje zakładów.</p>
+        <p><b>Zwroty i reklamacje:</b> podwójne obciążenie, płatność bez aktywacji PRO albo inny błąd po naszej stronie = pełny zwrot tą samą metodą płatności. Reklamację zgłoś na adres e-mail sprzedawcy z regulaminu na stronie głównej; odpowiadamy w 14 dni. Nie zwracamy za niewykorzystane dni ani za wyniki typów.</p>
+        <p><b>Prywatność:</b> dane płatności (BLIK/karta) obsługuje operator płatności — nie przechowujemy ich. Na koncie trzymamy login, e-mail i status PRO.</p>
+      </div></details>
+      <div class="pay-consent">
+        <label><input type="checkbox" id="pay-consent-terms"><span>Mam ukończone 18 lat i akceptuję regulamin zakupu PRO oraz zasady zwrotów. Rozumiem, że analizy nie gwarantują wygranej.</span></label>
+        <label><input type="checkbox" id="pay-consent-immediate"><span>Wyrażam zgodę na natychmiastowe rozpoczęcie świadczenia usługi cyfrowej (aktywację PRO od razu po płatności) i przyjmuję do wiadomości, że po jej rozpoczęciu tracę prawo odstąpienia od umowy w terminie 14 dni.</span></label>
+      </div>
+      <p class="pay-status" id="pay-status" role="status" aria-live="polite" hidden></p>
+      <div class="pay-actions">
+        <button class="lp-btn" type="button" id="pay-cancel">Anuluj</button>
+        <button class="lp-btn primary" type="button" id="pay-confirm" disabled>Zapłać 49,99 zł — BLIK / karta</button>
+      </div>
+    </dialog>
 
     <script>
       
@@ -6032,6 +6181,7 @@ var STATS_HISTORY = [];
         var accounts = [];       
         var previewTimer = null;
         var roleTimer = null;
+        var proUntilColumnMissing = false;
 
         function $(id){ return document.getElementById(id); }
         function storeGet(key){ try{ return localStorage.getItem(key); }catch(e){ return null; } }
@@ -6290,13 +6440,23 @@ var STATS_HISTORY = [];
             role: role,
             mustReset: row.must_reset === true,
             email: row.email || null,
+            proUntil: row.pro_until || null,
             createdAt: row.created_at ? Date.parse(row.created_at) : Date.now()
           };
         }
         function fetchProfileById(id){
-          return profilesFetch("/rest/v1/profiles?select=id,login,role,created_at,must_reset,email&id=eq." +
-            encodeURIComponent(id)).then(function(rows){
-            return rows && rows.length ? normalizeProfile(rows[0]) : null;
+          var base = "/rest/v1/profiles?select=id,login,role,created_at,must_reset,email";
+          var suffix = "&id=eq." + encodeURIComponent(id);
+          function pick(rows){ return rows && rows.length ? normalizeProfile(rows[0]) : null; }
+          if(proUntilColumnMissing) return profilesFetch(base + suffix).then(pick);
+          return profilesFetch(base + ",pro_until" + suffix).then(pick).catch(function(err){
+            // Kolumna pro_until może jeszcze nie istnieć (backend płatności
+            // w budowie) — wtedy pobieramy profil bez niej, logowanie działa.
+            if(err && (err.status === 400 || err.status === 404)){
+              proUntilColumnMissing = true;
+              return profilesFetch(base + suffix).then(pick);
+            }
+            throw err;
           });
         }
         // Profil zalogowanego użytkownika; gdyby wiersza brakowało (np.
@@ -6512,9 +6672,11 @@ var STATS_HISTORY = [];
             'Widzisz pełną analizę tylko 2 meczów łącznie wylosowanych na bieżące 12 godzin — najpierw z dzisiejszej piłki, a gdy piłki jest mniej niż 2, brakujące mecze dobierane są z NBA. Typ, kurs i szczegóły, ale tylko z tych 2 meczów. ' +
             'Te same 2 mecze widzi każdy darmowy użytkownik. Kolejne losowanie za <b>' +
             fmtLeft(win.end - Date.now()) + '</b> (o ' + fmtWhenWarsaw(win.end) +
-            ' czasu polskiego) — wtedy pojawi się kolejna para meczów, a obecna zniknie. Kupony, cała analiza piłki i NBA oraz kolejne dni są w dostępie PRO — podaj adminowi swój login: <b>' +
-            escText(account.login) + '</b>, a da Ci PRO jednym kliknięciem.' +
-            '<br><button type="button" class="fb-cta" data-goto-kupony>Zobacz, co daje PRO</button>';
+            ' czasu polskiego) — wtedy pojawi się kolejna para meczów, a obecna zniknie. Kupony, cała analiza piłki i NBA oraz kolejne dni są w dostępie PRO — jednorazowo, bez auto-odnowienia: <b>PRO próba 29,99 zł/14 dni</b> albo <b>PRO miesiąc 49,99 zł/30 dni</b> (BLIK/karta).' +
+            '<span class="pay-actions">' +
+            '<button type="button" class="fb-cta" data-buy="trial14">Kup PRO próba — 29,99 zł</button>' +
+            '<button type="button" class="fb-cta" data-buy="month30">Kup PRO miesiąc — 49,99 zł</button>' +
+            '<button type="button" class="fb-cta ghost" data-goto-kupony>Zobacz, co daje PRO</button></span>';
         }
         function clearRestrictions(){
           document.body.classList.remove("role-free", "role-pro", "role-admin");
@@ -6572,7 +6734,6 @@ var STATS_HISTORY = [];
           var filters = document.querySelector(".filters");
           if(filters) filters.hidden = true;
           $("panel-kupony").classList.add("locked-panel");
-          $("pro-lock-login").textContent = account.login;
           var win = freeWindow();
           var banner = $("free-banner");
           banner.className = "free-banner";
@@ -6831,6 +6992,7 @@ var STATS_HISTORY = [];
           var roleEl = $("acc-role");
           roleEl.textContent = isAdmin ? "Admin" : (isFree ? "Darmowe" : "PRO");
           roleEl.className = "role-pill" + (isAdmin ? "" : " " + account.role);
+          updateProStatusUI(account);
           $("tab-statystyka").hidden = !isAdmin;
           $("tab-admin").hidden = !isAdmin;
           // „Kupon tylko dla mnie” — wyłącznie konto admina; free i PRO
@@ -6856,6 +7018,8 @@ var STATS_HISTORY = [];
           }
           selectTab("analiza");
           startRoleWatch();
+          maybeShowPaymentReturn();
+          maybeConsumePendingPackage();
         }
 
         // Co minutę sprawdzamy rolę w bazie: gdy admin da/usunie PRO,
@@ -6880,9 +7044,280 @@ var STATS_HISTORY = [];
                 if(onKupony && fresh.role !== "free") selectTab("kupony");
               }else{
                 current = fresh;
+                updateProStatusUI(fresh);
               }
             }).catch(function(){});
           }, 60000);
+        }
+
+        // ---------- płatności PRO: jednorazowe, bez auto-odnowienia ----------
+        // Pakiety: trial14 = PRO próba 29,99 zł/14 dni,
+        // month30 = PRO miesiąc 49,99 zł/30 dni. Checkout tworzy
+        // Supabase Edge Function create-checkout (JWT użytkownika +
+        // package); zwraca adres płatności operatora (BLIK/karta).
+        // Gdy backend nie jest jeszcze skonfigurowany
+        // (payments_not_configured), pokazujemy uczciwy komunikat —
+        // żadnego udawanego checkoutu.
+        var PAY_PACKAGES = {
+          trial14: { name: "PRO próba", price: "29,99 zł", days: 14 },
+          month30: { name: "PRO miesiąc", price: "49,99 zł", days: 30 }
+        };
+        var PENDING_PACKAGE_KEY = "analityk.pendingPackage";
+        var payBusy = false;
+
+        function proUntilTs(account){
+          if(!account || !account.proUntil) return null;
+          var ts = Date.parse(account.proUntil);
+          return isFinite(ts) ? ts : null;
+        }
+        function fmtProUntil(ts, withTime){
+          try{
+            var d = new Date(ts).toLocaleDateString("pl-PL",
+              { timeZone: "Europe/Warsaw", day: "2-digit", month: "2-digit", year: "numeric" });
+            if(!withTime) return d;
+            var t = new Date(ts).toLocaleTimeString("pl-PL",
+              { timeZone: "Europe/Warsaw", hour: "2-digit", minute: "2-digit" });
+            return d + ", " + t;
+          }catch(e){ return new Date(ts).toLocaleDateString("pl-PL"); }
+        }
+        // Status PRO w pasku konta: „PRO do 14.01.2027” / „PRO wygasło …”,
+        // tylko gdy profiles.pro_until jest dostępne. Przycisk Kup/Przedłuż
+        // PRO w menu konta (admin nie kupuje — ma pełny dostęp).
+        function updateProStatusUI(account){
+          var el = $("acc-pro-until"), buy = $("acc-buy-pro");
+          if(!account || account.role === "admin"){
+            if(el) el.hidden = true;
+            if(buy) buy.hidden = true;
+            return;
+          }
+          if(buy){
+            buy.hidden = false;
+            buy.textContent = account.role === "pro" ? "Przedłuż PRO" : "Kup PRO";
+          }
+          if(!el) return;
+          var ts = proUntilTs(account);
+          if(!ts){ el.hidden = true; return; }
+          var expired = ts <= Date.now();
+          el.hidden = false;
+          el.className = "pro-until" + (expired ? " expired" : "");
+          el.textContent = (expired ? "PRO wygasło " : "PRO do ") + fmtProUntil(ts, false);
+          el.title = (expired ? "Dostęp PRO wygasł " : "Dostęp PRO aktywny do ") +
+            fmtProUntil(ts, true) + " (czas polski)";
+        }
+
+        function payStatus(text){
+          var el = $("pay-status");
+          if(!el) return;
+          el.textContent = text || "";
+          el.hidden = !text;
+        }
+        function selectedPackage(){
+          var r = document.querySelector('input[name="pay-package"]:checked');
+          return r && PAY_PACKAGES[r.value] ? r.value : "month30";
+        }
+        function refreshPayModal(){
+          var pkg = PAY_PACKAGES[selectedPackage()];
+          var consent = $("pay-consent-terms").checked &&
+                        $("pay-consent-immediate").checked;
+          var btn = $("pay-confirm");
+          btn.disabled = payBusy || !consent;
+          btn.textContent = payBusy ? "Łączę z płatnościami…"
+            : ("Zapłać " + pkg.price + " — BLIK / karta");
+          var cur = $("pay-current"), ts = proUntilTs(current);
+          if(current && current.role === "pro" && ts && ts > Date.now()){
+            cur.hidden = false;
+            cur.textContent = "Masz aktywne PRO do " + fmtProUntil(ts, true) +
+              " (czas polski).";
+          }else if(current && current.role === "pro"){
+            cur.hidden = false;
+            cur.textContent = "Masz już aktywne PRO.";
+          }else{
+            cur.hidden = true;
+          }
+        }
+        function openPayModal(pkg){
+          if(!PAY_PACKAGES[pkg]) pkg = "month30";
+          var radio = document.querySelector(
+            'input[name="pay-package"][value="' + pkg + '"]');
+          if(radio) radio.checked = true;
+          // Zgody zawsze od zera — świadome zaznaczenie przed zakupem.
+          $("pay-consent-terms").checked = false;
+          $("pay-consent-immediate").checked = false;
+          payStatus("");
+          refreshPayModal();
+          var dlg = $("pay-dialog");
+          if(!dlg || dlg.open) return;
+          if(typeof dlg.showModal === "function") dlg.showModal();
+          else dlg.setAttribute("open", "");
+        }
+        function closePayModal(){
+          var dlg = $("pay-dialog");
+          if(!dlg) return;
+          if(dlg.open && typeof dlg.close === "function") dlg.close();
+          else dlg.removeAttribute("open");
+        }
+        // Niezalogowany klika Kup: najpierw konto, po zalogowaniu
+        // wracamy prosto do zakupu wybranego pakietu.
+        function goToAuthForPackage(pkg){
+          try{ sessionStorage.setItem(PENDING_PACKAGE_KEY, pkg); }catch(e){}
+          var note = $("auth-buy-note"), p = PAY_PACKAGES[pkg];
+          if(note && p){
+            note.textContent = "Aby kupić " + p.name + " (" + p.price + " / " +
+              p.days + " dni), załóż darmowe konto albo zaloguj się — po " +
+              "zalogowaniu wrócimy prosto do zakupu. Płatność jednorazowa, " +
+              "bez auto-odnowienia.";
+            note.hidden = false;
+          }
+          var forgot = $("forgot-form");
+          if(forgot && !forgot.hidden) $("forgot-back").click();
+          $("show-register").click();
+          var card = $("auth-card");
+          if(card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        function startBuy(pkg){
+          if(!PAY_PACKAGES[pkg]) pkg = "month30";
+          var menu = $("acc-menu"); if(menu) menu.open = false;
+          if(document.body.classList.contains("must-reset")) return;
+          if(current && current.role === "admin") return;
+          if(!session || !current){ goToAuthForPackage(pkg); return; }
+          openPayModal(pkg);
+        }
+        function maybeConsumePendingPackage(){
+          var pkg = null;
+          try{ pkg = sessionStorage.getItem(PENDING_PACKAGE_KEY); }catch(e){}
+          if(!pkg) return;
+          try{ sessionStorage.removeItem(PENDING_PACKAGE_KEY); }catch(e){}
+          var note = $("auth-buy-note"); if(note) note.hidden = true;
+          if(current && current.role !== "admin" && PAY_PACKAGES[pkg]){
+            setTimeout(function(){
+              if(current && session) openPayModal(pkg);
+            }, 400);
+          }
+        }
+        // Powrót z płatności operatora (?payment=success / ?payment=cancel).
+        var paymentReturn = (function(){
+          try{
+            var q = new URLSearchParams(location.search);
+            var v = (q.get("payment") || q.get("checkout") ||
+                     q.get("pro") || "").toLowerCase();
+            if(v === "success" || v === "paid" || v === "ok") return "success";
+            if(v === "cancel" || v === "cancelled" || v === "canceled")
+              return "cancel";
+          }catch(e){}
+          return null;
+        })();
+        function maybeShowPaymentReturn(){
+          if(!paymentReturn || !current) return;
+          var kind = paymentReturn;
+          paymentReturn = null;
+          try{ sessionStorage.removeItem(PENDING_PACKAGE_KEY); }catch(e){}
+          try{ history.replaceState(null, "", location.pathname + location.hash); }catch(e){}
+          var el = $("pay-return-msg");
+          if(!el) return;
+          if(kind === "cancel"){
+            el.textContent = "Płatność anulowana — nie pobraliśmy żadnych " +
+              "pieniędzy. PRO możesz kupić w każdej chwili przyciskiem Kup PRO.";
+            el.hidden = false;
+            return;
+          }
+          var ts = proUntilTs(current);
+          el.textContent = current.role === "pro"
+            ? "Płatność przyjęta — PRO jest aktywne" +
+              (ts ? " do " + fmtProUntil(ts, true) + " (czas polski)" : "") +
+              ". Miłego korzystania!"
+            : "Płatność przyjęta — aktywujemy PRO na Twoim koncie. Jeśli " +
+              "dostęp nie pojawi się w ciągu minuty, odśwież stronę.";
+          el.hidden = false;
+          if(current.role === "free"){
+            // Webhook operatora może dojść z opóźnieniem — sprawdzamy
+            // profil kilka razy, potem działa minutowy role-watch.
+            [3000, 8000, 20000].forEach(function(ms){
+              setTimeout(function(){
+                if(!current || current.role !== "free" || !session) return;
+                fetchProfileById(current.id).then(function(fresh){
+                  if(fresh && fresh.role !== "free") applyRole(fresh);
+                  else if(fresh){ current = fresh; updateProStatusUI(fresh); }
+                }).catch(function(){});
+              }, ms);
+            });
+          }
+        }
+        function createCheckout(){
+          if(payBusy) return;
+          if(!session || !current){
+            closePayModal();
+            goToAuthForPackage(selectedPackage());
+            return;
+          }
+          if(!($("pay-consent-terms").checked &&
+               $("pay-consent-immediate").checked)){
+            payStatus("Zaznacz obie zgody, żeby przejść do płatności.");
+            return;
+          }
+          var pkg = selectedPackage();
+          var tokenReady = false;
+          payBusy = true;
+          payStatus("");
+          refreshPayModal();
+          ensureFreshToken().then(function(){
+            tokenReady = true;
+            return sbFetch("/functions/v1/create-checkout", {
+              method: "POST",
+              token: session.access_token,
+              body: { package: pkg === "trial14" ? "pro14" : "pro30" }
+            });
+          }).then(function(data){
+            var url = data && (data.url || data.checkout_url ||
+                               data.checkoutUrl || data.session_url);
+            if(url && /^https:\/\//i.test(url)){
+              location.href = url;
+              return;
+            }
+            throw new Error("Brak adresu płatności w odpowiedzi serwera");
+          }).catch(function(err){
+            payBusy = false;
+            refreshPayModal();
+            var raw = String((err && (err.code || err.raw ||
+                                      err.message)) || "").toLowerCase();
+            if(raw.indexOf("payments_not_configured") !== -1 ||
+               (err && err.status === 404)){
+              payStatus("Płatności są jeszcze uruchamiane — nie pobraliśmy " +
+                "żadnych pieniędzy i nie utworzyliśmy zamówienia. Spróbuj " +
+                "ponownie później; konto darmowe działa dalej.");
+            }else if(!tokenReady || (err && (err.status === 401 || err.status === 403))){
+              payStatus("Sesja wygasła — zamknij to okno, zaloguj się " +
+                "ponownie i spróbuj jeszcze raz. Nie pobraliśmy żadnych pieniędzy.");
+            }else if(err && err.network){
+              payStatus(err.message + " Nie pobraliśmy żadnych pieniędzy.");
+            }else{
+              payStatus("Nie udało się rozpocząć płatności. Nie pobraliśmy " +
+                "żadnych pieniędzy — spróbuj jeszcze raz za chwilę.");
+            }
+          });
+        }
+        document.addEventListener("click", function(e){
+          var btn = e.target && e.target.closest
+            ? e.target.closest("[data-buy]") : null;
+          if(btn){
+            e.preventDefault();
+            startBuy(btn.getAttribute("data-buy"));
+          }
+        });
+        ["pay-consent-terms", "pay-consent-immediate"].forEach(function(id){
+          var el = $(id);
+          if(el) el.addEventListener("change", refreshPayModal);
+        });
+        document.querySelectorAll('input[name="pay-package"]').forEach(function(r){
+          r.addEventListener("change", refreshPayModal);
+        });
+        if($("pay-confirm"))
+          $("pay-confirm").addEventListener("click", createCheckout);
+        if($("pay-cancel"))
+          $("pay-cancel").addEventListener("click", closePayModal);
+        if($("pay-dialog")){
+          $("pay-dialog").addEventListener("click", function(e){
+            if(e.target === this) closePayModal();
+          });
         }
 
         function logout(){
@@ -6899,6 +7334,11 @@ var STATS_HISTORY = [];
           }
           if(previewTimer){ clearInterval(previewTimer); previewTimer = null; }
           if(roleTimer){ clearInterval(roleTimer); roleTimer = null; }
+          updateProStatusUI(null);
+          try{ sessionStorage.removeItem(PENDING_PACKAGE_KEY); }catch(e){}
+          var buyNote = $("auth-buy-note"); if(buyNote) buyNote.hidden = true;
+          var retMsg = $("pay-return-msg"); if(retMsg) retMsg.hidden = true;
+          closePayModal();
           clearRestrictions();
           hideMustReset();
           hideTempPass();
