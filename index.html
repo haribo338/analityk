@@ -3666,6 +3666,9 @@
       .admin-eff-pills button.pend[aria-pressed="true"] b,
       .admin-eff-pills button.pend[aria-pressed="true"] .pill-chev{color:#1a1002}
       .admin-picks{scroll-margin-top:118px}
+      .admin-picks[hidden]{display:none!important}
+      .admin-eff-pills button,.ap-tab,button.counter,.coupon-group>summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+      .admin-eff-pills button[aria-expanded="true"] .pill-chev{transform:rotate(90deg)}
       .ap-tab{cursor:pointer}
       .ap-tab:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 
@@ -5742,9 +5745,9 @@ var STATS_HISTORY = [];
               '<div class="admin-eff-total">'+
                 '<div class="frac">'+tHit+' / '+aSettled+' <small>rozstrzygniętych głównych typów</small></div>'+
                 '<div class="admin-eff-pills" role="group" aria-label="Rozwiń listę głównych typów">'+
-                  '<button type="button" data-ap-jump="hit" aria-pressed="true" aria-label="Rozwiń listę: trafione główne typy, '+tHit+'">Trafione <b>'+tHit+'</b><span class="pill-chev" aria-hidden="true">›</span></button>'+
-                  '<button type="button" class="miss" data-ap-jump="miss" aria-pressed="false" aria-label="Rozwiń listę: nietrafione główne typy, '+tMiss+'">Nietrafione <b>'+tMiss+'</b><span class="pill-chev" aria-hidden="true">›</span></button>'+
-                  '<button type="button" class="pend" data-ap-jump="pend" aria-pressed="false" aria-label="Rozwiń listę: oczekujące główne typy, '+tPend+'">Oczekujące <b>'+tPend+'</b><span class="pill-chev" aria-hidden="true">›</span></button>'+
+                  '<button type="button" data-ap-jump="hit" aria-pressed="false" aria-expanded="false" aria-controls="admin-picks" aria-label="Rozwiń listę: trafione główne typy, '+tHit+'">Trafione <b>'+tHit+'</b><span class="pill-chev" aria-hidden="true">›</span></button>'+
+                  '<button type="button" class="miss" data-ap-jump="miss" aria-pressed="false" aria-expanded="false" aria-controls="admin-picks" aria-label="Rozwiń listę: nietrafione główne typy, '+tMiss+'">Nietrafione <b>'+tMiss+'</b><span class="pill-chev" aria-hidden="true">›</span></button>'+
+                  '<button type="button" class="pend" data-ap-jump="pend" aria-pressed="false" aria-expanded="false" aria-controls="admin-picks" aria-label="Rozwiń listę: oczekujące główne typy, '+tPend+'">Oczekujące <b>'+tPend+'</b><span class="pill-chev" aria-hidden="true">›</span></button>'+
                 '</div>'+
               '</div>'+
             '</div>'+
@@ -5756,14 +5759,14 @@ var STATS_HISTORY = [];
             '<div class="admin-eff-leagues"><h4>Per liga</h4>'+
               '<div class="admin-eff-league-rows">'+leagueRows+'</div>'+
             '</div>'+
-            '<div class="admin-picks" id="admin-picks">'+
+            '<div class="admin-picks" id="admin-picks" hidden>'+
               '<h4>Rozwinięcie: co trafione, co nie, co oczekuje</h4>'+
               '<p class="ap-sub">Każdy główny typ z osobna — mecz, liga, typ, kurs, nasza szansa i wynik końcowy, jeśli znany. Trafione i nietrafione od najnowszych, oczekujące od najbliższych.</p>'+
               '<div class="ap-streak" id="admin-pick-streak"></div>'+
               '<div class="ap-tabs" role="group" aria-label="Filtr głównych typów">'+
-                '<button type="button" class="ap-tab" data-status="hit" aria-pressed="true">✓ Trafione <span class="n">'+tHit+'</span></button>'+
-                '<button type="button" class="ap-tab" data-status="miss" aria-pressed="false">✗ Nietrafione <span class="n">'+tMiss+'</span></button>'+
-                '<button type="button" class="ap-tab" data-status="pend" aria-pressed="false">Oczekujące <span class="n">'+tPend+'</span></button>'+
+                '<button type="button" class="ap-tab" data-status="hit" aria-pressed="false" aria-expanded="false" aria-controls="admin-picks">✓ Trafione <span class="n">'+tHit+'</span></button>'+
+                '<button type="button" class="ap-tab" data-status="miss" aria-pressed="false" aria-expanded="false" aria-controls="admin-picks">✗ Nietrafione <span class="n">'+tMiss+'</span></button>'+
+                '<button type="button" class="ap-tab" data-status="pend" aria-pressed="false" aria-expanded="false" aria-controls="admin-picks">Oczekujące <span class="n">'+tPend+'</span></button>'+
               '</div>'+
               '<input class="ap-search" id="admin-pick-search" type="search" placeholder="Szukaj drużyny, ligi albo typu…" aria-label="Szukaj w głównych typach" autocomplete="off">'+
               '<div id="admin-pick-list"></div>'+
@@ -5830,7 +5833,7 @@ var STATS_HISTORY = [];
               (pick.ft ? '<span class="ap-ft"><small>FT</small>'+esc(pick.ft)+'</span>' : "")+
             '</div>';
           }
-          var apState = {status:"hit", query:""};
+          var apState = {status:"hit", query:"", open:false};
           function apRender(){
             var list = document.getElementById("admin-pick-list");
             if(!list) return;
@@ -5903,23 +5906,40 @@ var STATS_HISTORY = [];
           var apTabs = adminBox.querySelectorAll(".ap-tab");
           var apPills = adminBox.querySelectorAll("[data-ap-jump]");
           function apSelect(status, scrollToList){
+            var picksBox = document.getElementById("admin-picks");
+            // prawdziwy toggle: klik w aktywną kategorię zwija listę,
+            // klik w inną rozwija ją z tą kategorią
+            if(apState.open && apState.status === status){
+              apState.open = false;
+              if(picksBox) picksBox.hidden = true;
+              apTabs.forEach(function(b){
+                b.setAttribute("aria-pressed", "false");
+                b.setAttribute("aria-expanded", "false");
+              });
+              apPills.forEach(function(b){
+                b.setAttribute("aria-pressed", "false");
+                b.setAttribute("aria-expanded", "false");
+              });
+              return;
+            }
             apState.status = status;
+            apState.open = true;
+            if(picksBox) picksBox.hidden = false;
             apTabs.forEach(function(b){
-              b.setAttribute("aria-pressed",
-                b.getAttribute("data-status") === status ? "true" : "false");
+              var on = b.getAttribute("data-status") === status;
+              b.setAttribute("aria-pressed", on ? "true" : "false");
+              b.setAttribute("aria-expanded", on ? "true" : "false");
             });
             apPills.forEach(function(b){
-              b.setAttribute("aria-pressed",
-                b.getAttribute("data-ap-jump") === status ? "true" : "false");
+              var on = b.getAttribute("data-ap-jump") === status;
+              b.setAttribute("aria-pressed", on ? "true" : "false");
+              b.setAttribute("aria-expanded", on ? "true" : "false");
             });
             apRender();
-            if(scrollToList){
-              var picksBox = document.getElementById("admin-picks");
-              if(picksBox){
-                var reduce = false;
-                try{ reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
-                picksBox.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
-              }
+            if(scrollToList && picksBox){
+              var reduce = false;
+              try{ reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+              picksBox.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
             }
           }
           apTabs.forEach(function(btn){
@@ -6296,17 +6316,28 @@ var STATS_HISTORY = [];
         }
         // liczniki otwierają odpowiednią sekcję i przewijają do niej
         document.querySelectorAll("#counters [data-coupon-jump]").forEach(function(btn){
+          btn.setAttribute("aria-expanded","false");
           btn.addEventListener("click", function(){
             var target=btn.getAttribute("data-coupon-jump");
             var sec=document.getElementById(target==="events"
               ? "coupon-events-breakdown" : "coupons-"+target);
             if(!sec) return;
-            sec.open=true;
+            // toggle: drugi klik w ten sam licznik zwija sekcję
+            sec.open=!sec.open;
+            btn.setAttribute("aria-expanded", sec.open ? "true" : "false");
+            if(!sec.open) return;
             var reduce=false;
             try{ reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
             sec.scrollIntoView({behavior:reduce?"auto":"smooth", block:"start"});
-            var sum=sec.querySelector("summary");
-            if(sum) sum.focus({preventScroll:true});
+          });
+        });
+        // nagłówki sekcji: jawny toggle zamiast polegania tylko na
+        // natywnym details/summary (iPad Safari)
+        document.querySelectorAll("#coupon-status-groups .coupon-group>summary, #coupon-events-breakdown>summary").forEach(function(sum){
+          sum.addEventListener("click", function(e){
+            e.preventDefault();
+            var det=sum.parentElement;
+            if(det) det.open=!det.open;
           });
         });
         document.getElementById("break-league").innerHTML = breakdown("league");
