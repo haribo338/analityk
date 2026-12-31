@@ -3634,6 +3634,91 @@
       @media (prefers-reduced-motion: reduce){
         body .acc-menu>summary .chev{transition:none}
       }
+
+      /* ============================================================
+         ROZWIJANE TRAFIONE / NIETRAFIONE / OCZEKUJĄCE (31.12.2026)
+         Admin: pigułki skuteczności to przyciski do listy typów.
+         Statystyka: liczniki kuponów otwierają rozwijane sekcje
+         Trafione / Nietrafione / Oczekujące kupony.
+         ============================================================ */
+      /* --- admin: klikalne pigułki --- */
+      .admin-eff-pills button{border:1px solid var(--line);border-radius:999px;
+        padding:8px 14px;min-height:44px;font:inherit;font-size:.9rem;font-weight:700;
+        color:#c8cec6;background:rgba(0,0,0,.28);cursor:pointer;
+        display:inline-flex;align-items:center;gap:7px;
+        transition:border-color .18s,background .18s,color .18s}
+      .admin-eff-pills button b{font-family:"IBM Plex Mono",ui-monospace,monospace;color:var(--lime)}
+      .admin-eff-pills button.miss b{color:#ff9a9a}
+      .admin-eff-pills button.pend b{color:#ffd27a}
+      .admin-eff-pills button .pill-chev{border:0;padding:0;background:transparent;
+        color:var(--muted);font-size:1.05rem;line-height:1;
+        transition:transform .18s,color .18s}
+      .admin-eff-pills button:hover{border-color:rgba(182,255,46,.65);color:var(--ink)}
+      .admin-eff-pills button:hover .pill-chev{color:var(--lime);transform:translateY(2px) rotate(90deg)}
+      .admin-eff-pills button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+      .admin-eff-pills button[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:#0a1405}
+      .admin-eff-pills button[aria-pressed="true"] b{color:#0a1405}
+      .admin-eff-pills button[aria-pressed="true"] .pill-chev{color:#0a1405;transform:rotate(90deg)}
+      .admin-eff-pills button.miss[aria-pressed="true"]{background:#ff8a8a;border-color:#ff8a8a;color:#2a0505}
+      .admin-eff-pills button.miss[aria-pressed="true"] b,
+      .admin-eff-pills button.miss[aria-pressed="true"] .pill-chev{color:#2a0505}
+      .admin-eff-pills button.pend[aria-pressed="true"]{background:#ffb02e;border-color:#ffb02e;color:#1a1002}
+      .admin-eff-pills button.pend[aria-pressed="true"] b,
+      .admin-eff-pills button.pend[aria-pressed="true"] .pill-chev{color:#1a1002}
+      .admin-picks{scroll-margin-top:118px}
+      .ap-tab{cursor:pointer}
+      .ap-tab:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+
+      /* --- statystyka: klikalne liczniki --- */
+      button.counter{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;
+        transition:border-color .18s,transform .18s}
+      button.counter:hover{border-color:rgba(182,255,46,.6)}
+      button.counter:active{transform:translateY(1px)}
+      button.counter:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+      button.counter .bar{display:block}
+      button.counter small,button.counter .sub{display:block}
+      button.counter .expand-hint{display:flex;align-items:center;gap:6px;margin-top:12px;
+        color:var(--lime);font-size:.84rem;font-weight:800}
+      button.counter .expand-hint .chev{font-size:1.05rem;line-height:1;transition:transform .18s}
+      button.counter:hover .expand-hint .chev{transform:rotate(90deg)}
+      button.counter[data-coupon-jump="miss"] .expand-hint{color:#ff9a9a}
+      button.counter[data-coupon-jump="pending"] .expand-hint{color:#ffd27a}
+
+      /* --- statystyka: rozwijane sekcje kuponów --- */
+      .coupon-groups{margin:2px 0 26px}
+      .coupon-group{scroll-margin-top:118px}
+      .coupon-group>summary{cursor:pointer;min-height:60px}
+      .coupon-group>summary:focus-visible{outline:2px solid var(--lime);outline-offset:2px;border-radius:10px}
+      .coupon-group .cg-ico{flex:none;width:32px;height:32px;border-radius:50%;
+        display:inline-flex;align-items:center;justify-content:center;
+        font-size:.95rem;font-weight:900}
+      .coupon-group.hit .cg-ico{background:rgba(182,255,46,.14);color:var(--lime);
+        border:1px solid rgba(182,255,46,.55)}
+      .coupon-group.miss .cg-ico{background:rgba(255,107,107,.12);color:#ff9a9a;
+        border:1px solid rgba(255,107,107,.5)}
+      .coupon-group.pending .cg-ico{background:rgba(255,176,46,.12);color:#ffd27a;
+        border:1px solid rgba(255,176,46,.5)}
+      .coupon-group .cg-count{flex:none;font-family:"IBM Plex Mono",ui-monospace,monospace;
+        font-size:.85rem;font-weight:700;border:1px solid var(--line);border-radius:999px;
+        padding:2px 10px;color:#c8cec6}
+      .coupon-group.hit .cg-count{color:var(--lime);border-color:rgba(182,255,46,.5)}
+      .coupon-group.miss .cg-count{color:#ff9a9a;border-color:rgba(255,107,107,.45)}
+      .coupon-group.pending .cg-count{color:#ffd27a;border-color:rgba(255,176,46,.45)}
+      .coupon-group .cat-hint{display:block}
+      .coupon-group .cat-body{padding-top:4px}
+      .coupon-group .history{margin-top:0}
+      .coupon-group .cg-empty{margin:6px 0 10px;color:var(--muted);font-size:.94rem;line-height:1.6}
+      .coupon-group .hist-sum{cursor:pointer}
+      .coupon-group .hist-sum:focus-visible{outline:2px solid var(--lime);outline-offset:2px;border-radius:10px}
+      @media(max-width:560px){
+        .coupon-group .cat-hint{display:none}
+        .admin-eff-pills button{padding:8px 12px;font-size:.88rem}
+      }
+      @media (prefers-reduced-motion: reduce){
+        .admin-eff-pills button,.admin-eff-pills button .pill-chev,
+        button.counter,button.counter .expand-hint .chev{transition:none}
+        button.counter:active{transform:none}
+      }
     </style>
   </head>
   <body data-tab="analiza">
@@ -4232,11 +4317,12 @@
         <p id="loss-banner-detail"></p>
       </div>
       <div class="counters" id="counters"></div>
+      <div class="coupon-groups" id="coupon-status-groups"></div>
 
       <h3 class="stats-h3">Główne typy — per liga</h3>
       <div id="main-pick-breakdown"></div>
 
-      <details class="catalog">
+      <details class="catalog coupon-group" id="coupon-events-breakdown">
         <summary><span class="cat-title">Zdarzenia kuponów — per liga i per rynek</span><span class="cat-hint">skuteczność zdarzeń kuponów</span></summary>
         <div class="cat-body">
         <p class="cat-note">Tylko zdarzenia z kuponów, każde osobno.</p>
@@ -5655,10 +5741,10 @@ var STATS_HISTORY = [];
               '<div class="admin-eff-pct" aria-label="Ogólna skuteczność głównych typów: '+fmtPct(tHit, aSettled)+'">'+fmtPct(tHit, aSettled)+'</div>'+
               '<div class="admin-eff-total">'+
                 '<div class="frac">'+tHit+' / '+aSettled+' <small>rozstrzygniętych głównych typów</small></div>'+
-                '<div class="admin-eff-pills">'+
-                  '<span>Trafione <b>'+tHit+'</b></span>'+
-                  '<span class="miss">Nietrafione <b>'+tMiss+'</b></span>'+
-                  '<span>Oczekujące <b>'+tPend+'</b></span>'+
+                '<div class="admin-eff-pills" role="group" aria-label="Rozwiń listę głównych typów">'+
+                  '<button type="button" data-ap-jump="hit" aria-pressed="true" aria-label="Rozwiń listę: trafione główne typy, '+tHit+'">Trafione <b>'+tHit+'</b><span class="pill-chev" aria-hidden="true">›</span></button>'+
+                  '<button type="button" class="miss" data-ap-jump="miss" aria-pressed="false" aria-label="Rozwiń listę: nietrafione główne typy, '+tMiss+'">Nietrafione <b>'+tMiss+'</b><span class="pill-chev" aria-hidden="true">›</span></button>'+
+                  '<button type="button" class="pend" data-ap-jump="pend" aria-pressed="false" aria-label="Rozwiń listę: oczekujące główne typy, '+tPend+'">Oczekujące <b>'+tPend+'</b><span class="pill-chev" aria-hidden="true">›</span></button>'+
                 '</div>'+
               '</div>'+
             '</div>'+
@@ -5670,7 +5756,7 @@ var STATS_HISTORY = [];
             '<div class="admin-eff-leagues"><h4>Per liga</h4>'+
               '<div class="admin-eff-league-rows">'+leagueRows+'</div>'+
             '</div>'+
-            '<div class="admin-picks">'+
+            '<div class="admin-picks" id="admin-picks">'+
               '<h4>Rozwinięcie: co trafione, co nie, co oczekuje</h4>'+
               '<p class="ap-sub">Każdy główny typ z osobna — mecz, liga, typ, kurs, nasza szansa i wynik końcowy, jeśli znany. Trafione i nietrafione od najnowszych, oczekujące od najbliższych.</p>'+
               '<div class="ap-streak" id="admin-pick-streak"></div>'+
@@ -5815,13 +5901,35 @@ var STATS_HISTORY = [];
             }
           }
           var apTabs = adminBox.querySelectorAll(".ap-tab");
+          var apPills = adminBox.querySelectorAll("[data-ap-jump]");
+          function apSelect(status, scrollToList){
+            apState.status = status;
+            apTabs.forEach(function(b){
+              b.setAttribute("aria-pressed",
+                b.getAttribute("data-status") === status ? "true" : "false");
+            });
+            apPills.forEach(function(b){
+              b.setAttribute("aria-pressed",
+                b.getAttribute("data-ap-jump") === status ? "true" : "false");
+            });
+            apRender();
+            if(scrollToList){
+              var picksBox = document.getElementById("admin-picks");
+              if(picksBox){
+                var reduce = false;
+                try{ reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+                picksBox.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
+              }
+            }
+          }
           apTabs.forEach(function(btn){
             btn.addEventListener("click", function(){
-              apState.status = btn.getAttribute("data-status");
-              apTabs.forEach(function(b){
-                b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-              });
-              apRender();
+              apSelect(btn.getAttribute("data-status"), false);
+            });
+          });
+          apPills.forEach(function(btn){
+            btn.addEventListener("click", function(){
+              apSelect(btn.getAttribute("data-ap-jump"), true);
             });
           });
           var apSearch = document.getElementById("admin-pick-search");
@@ -6111,30 +6219,96 @@ var STATS_HISTORY = [];
         if(banner.kind==="win") document.getElementById("win-banner-detail").innerHTML=banner.detail||"";
         if(banner.kind==="loss") document.getElementById("loss-banner-detail").innerHTML=banner.detail||"";
         document.getElementById("counters").innerHTML =
-          '<div class="counter"><small>Kupony trafione</small><b>'+cHit+' / '+cSettled+'</b>'+
+          '<button type="button" class="counter" data-coupon-jump="hit" aria-label="Rozwiń listę trafionych kuponów, '+cHit+'">'+
+          '<small>Kupony trafione</small><b>'+cHit+' / '+cSettled+'</b>'+
           '<span class="sub">rozliczonych · '+cMiss+' nietrafiony · '+cPend+' oczekujące</span>'+
-          '<div class="bar" role="img" aria-label="Skuteczność kuponów: '+cPct+'%"><i style="width:'+cPct+'%"></i></div>'+
-          '<span class="sub">skuteczność kuponów: <b style="display:inline;font-size:.95rem">'+cPct+'%</b></span></div>'+
-          '<div class="counter"><small>Zdarzenia trafione</small><b>'+lHit+' / '+lSettled+'</b>'+
+          '<span class="bar" role="img" aria-label="Skuteczność kuponów: '+cPct+'%"><i style="width:'+cPct+'%"></i></span>'+
+          '<span class="sub">skuteczność kuponów: <b style="display:inline;font-size:.95rem">'+cPct+'%</b></span>'+
+          '<span class="expand-hint">Rozwiń trafione kupony <span class="chev" aria-hidden="true">›</span></span></button>'+
+          '<button type="button" class="counter" data-coupon-jump="events" aria-label="Rozwiń skuteczność zdarzeń kuponów per liga i rynek">'+
+          '<small>Zdarzenia trafione</small><b>'+lHit+' / '+lSettled+'</b>'+
           '<span class="sub">rozliczonych · '+lMiss+' nietrafione</span>'+
-          '<div class="bar" role="img" aria-label="Skuteczność zdarzeń: '+lPct+'%"><i style="width:'+lPct+'%"></i></div>'+
-          '<span class="sub">skuteczność zdarzeń: <b style="display:inline;font-size:.95rem">'+lPct+'%</b></span></div>'+
-          '<div class="counter"><small>Kupony oczekujące</small><b>'+cPend+'</b>'+
-          '<span class="sub">'+esc(note.pending||"")+'</span></div>'+
+          '<span class="bar" role="img" aria-label="Skuteczność zdarzeń: '+lPct+'%"><i style="width:'+lPct+'%"></i></span>'+
+          '<span class="sub">skuteczność zdarzeń: <b style="display:inline;font-size:.95rem">'+lPct+'%</b></span>'+
+          '<span class="expand-hint">Rozwiń per liga i rynek <span class="chev" aria-hidden="true">›</span></span></button>'+
+          '<button type="button" class="counter" data-coupon-jump="pending" aria-label="Rozwiń listę oczekujących kuponów, '+cPend+'">'+
+          '<small>Kupony oczekujące</small><b>'+cPend+'</b>'+
+          '<span class="sub">'+esc(note.pending||"")+'</span>'+
+          '<span class="expand-hint">Rozwiń oczekujące kupony <span class="chev" aria-hidden="true">›</span></span></button>'+
           '<div class="counter"><small>Ostatnie rozliczenie</small><b style="font-size:1.35rem;padding-top:6px">'+esc(note.last||"")+'</b>'+
           '<span class="sub">'+esc(note.last_detail||"")+'</span></div>';
-        document.getElementById("history").innerHTML = HISTORY.map(function(h){
+        function legWord(n){
+          return n === 1 ? "zdarzenie" : (n >= 2 && n <= 4 ? "zdarzenia" : "zdarzeń");
+        }
+        function couponCard(h){
           var legs=(h.legs||[]).map(function(l){
             var cls=l.hit===true?"hit":l.hit===false?"miss":"pending";
             var mark=l.hit===true?"✓ trafione":l.hit===false?"✗ nietrafione":"… oczekuje";
-            return '<li><div class="leg-main"><div class="what">'+esc(l.what)+'</div><div class="when">'+esc(l.detail)+'</div></div><div class="mark '+cls+'">'+mark+'</div></li>';
+            var what=l.what||l.match||l.tip||"";
+            var detailParts=[];
+            if(l.detail) detailParts.push(l.detail);
+            if(l.match && l.tip && what.indexOf(l.tip)===-1) detailParts.push(l.tip);
+            if(l.when && detailParts.join(" ").indexOf(l.when)===-1) detailParts.push(l.when);
+            if(l.odds) detailParts.push("kurs "+l.odds);
+            var result=l.result||l.score||l.ft||"";
+            if(result && detailParts.join(" ").indexOf(result)===-1) detailParts.push("wynik "+result);
+            if(l.status && detailParts.join(" ").indexOf(l.status)===-1) detailParts.push(l.status);
+            return '<li><div class="leg-main"><div class="what">'+esc(what)+'</div>'+
+              (detailParts.length?'<div class="when">'+esc(detailParts.join(" · "))+'</div>':"")+
+              '</div><div class="mark '+cls+'">'+mark+'</div></li>';
           }).join("");
+          var metaParts=[];
+          if(h.date) metaParts.push(h.date);
+          if(h.odds) metaParts.push("kurs "+h.odds);
+          metaParts.push((h.legs||[]).length+" "+legWord((h.legs||[]).length));
           return '<details class="hist"><summary class="hist-sum"><span class="hist-main">'+
-            '<span class="name">'+esc(h.name)+'</span>'+
-            '<span class="meta">'+esc(h.date)+' · kurs '+esc(h.odds)+' · '+(h.legs||[]).length+' zdarzenia</span></span>'+
-            '<span class="badge '+h.status+'">'+STATUS_TXT[h.status]+'</span></summary>'+
-            '<div class="hist-body"><ul class="legs">'+legs+'</ul><p class="note">'+(h.note||"")+'</p></div></details>';
-        }).join("");
+            '<span class="name">'+esc(h.name||"Kupon")+'</span>'+
+            '<span class="meta">'+esc(metaParts.join(" · "))+'</span></span>'+
+            '<span class="badge '+(h.status||"pending")+'">'+(STATUS_TXT[h.status]||"Oczekujący")+'</span></summary>'+
+            '<div class="hist-body"><ul class="legs">'+legs+'</ul>'+
+            (h.note?'<p class="note">'+h.note+'</p>':"")+'</div></details>';
+        }
+        document.getElementById("history").innerHTML = HISTORY.map(couponCard).join("");
+        // rozwijane sekcje: trafione / nietrafione / oczekujące kupony
+        var couponGroups=[
+          {status:"hit", icon:"✓", title:"Trafione kupony", empty:"Brak trafionych kuponów."},
+          {status:"miss", icon:"✗", title:"Nietrafione kupony", empty:"Brak nietrafionych kuponów."},
+          {status:"pending", icon:"◷", title:"Oczekujące kupony", empty:"Brak oczekujących kuponów."}
+        ];
+        var groupsBox=document.getElementById("coupon-status-groups");
+        if(groupsBox){
+          groupsBox.innerHTML = couponGroups.map(function(g){
+            var list=HISTORY.filter(function(h){
+              return g.status==="pending"
+                ? (h.status!=="hit" && h.status!=="miss")
+                : h.status===g.status;
+            });
+            return '<details class="catalog coupon-group '+g.status+'" id="coupons-'+g.status+'">'+
+              '<summary><span class="cat-title"><span class="cg-ico" aria-hidden="true">'+g.icon+'</span>'+
+              g.title+'<span class="cg-count">'+list.length+'</span></span>'+
+              '<span class="cat-hint">kliknij, aby rozwinąć listę</span></summary>'+
+              '<div class="cat-body">'+
+              (list.length
+                ? '<div class="history">'+list.map(couponCard).join("")+'</div>'
+                : '<p class="cg-empty">'+g.empty+'</p>')+
+              '</div></details>';
+          }).join("");
+        }
+        // liczniki otwierają odpowiednią sekcję i przewijają do niej
+        document.querySelectorAll("#counters [data-coupon-jump]").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            var target=btn.getAttribute("data-coupon-jump");
+            var sec=document.getElementById(target==="events"
+              ? "coupon-events-breakdown" : "coupons-"+target);
+            if(!sec) return;
+            sec.open=true;
+            var reduce=false;
+            try{ reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+            sec.scrollIntoView({behavior:reduce?"auto":"smooth", block:"start"});
+            var sum=sec.querySelector("summary");
+            if(sum) sum.focus({preventScroll:true});
+          });
+        });
         document.getElementById("break-league").innerHTML = breakdown("league");
         document.getElementById("break-market").innerHTML = breakdown("market");
       }
@@ -6163,7 +6337,7 @@ var STATS_HISTORY = [];
         FATIGUE={}; PROP_EST={}; PROP_ODDS={};
         cHit=cMiss=cPend=lHit=lMiss=cSettled=lSettled=cPct=lPct=0;
         ["leagues","chips","coupons","alarm-rows","k-presets","reserve-list","live-rows",
-         "day-details-body","counters","main-pick-breakdown","break-league","break-market",
+         "day-details-body","counters","coupon-status-groups","main-pick-breakdown","break-league","break-market",
          "history","admin-main-eff","free-banner","match-of-day","top-value","hero-stats"].forEach(function(id){
           var e=document.getElementById(id); if(e) e.innerHTML="";
         });
