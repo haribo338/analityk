@@ -1491,6 +1491,18 @@
         .admin-eff-total .frac{font-size:1.55rem}
       }
 
+
+      /* ===== panel admina: wejścia na stronę (analityka bez cookies) ===== */
+      .admin-analytics{border:1px solid rgba(182,255,46,.55);border-radius:22px;padding:24px;margin:0 0 26px;background:linear-gradient(160deg,#141a10,#101311 58%,#0c0e0c)}
+      .admin-analytics h3{margin:0 0 4px}
+      .an-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}
+      .an-card{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px}
+      .an-card .an-label{font-size:.8rem;opacity:.75}
+      .an-card .an-val{font-size:1.9rem;font-weight:800;line-height:1.1}
+      .an-card .an-sub{font-size:.85rem;opacity:.85}
+      .an-table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}
+      .an-table th,.an-table td{text-align:right;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.08)}
+      .an-table th:first-child,.an-table td:first-child{text-align:left}
       /* ===== panel admina: kupon tylko dla mnie (tylko admin) ===== */
       .admin-coupon{border:1px solid rgba(255,176,46,.65);border-radius:22px;
         padding:24px;margin:0 0 26px;
@@ -4266,7 +4278,7 @@
 
       <section class="panel" id="panel-admin" role="tabpanel" aria-labelledby="tab-admin" hidden>
       <h2 class="sec">Panel admina</h2>
-      <p class="secsub">Kupon tylko dla mnie, skuteczność i konta PRO.</p>
+      <p class="secsub">Kupon tylko dla mnie, wejścia na stronę, skuteczność i konta PRO.</p>
 
       <section class="admin-coupon" id="admin-coupon" aria-labelledby="admin-coupon-title" hidden>
         <div class="admin-coupon-head">
@@ -4296,6 +4308,14 @@
           <summary>Jak liczy się skuteczność</summary>
           <p class="admin-eff-note">Liczy się <b>automatycznie z głównego typu każdego rozstrzygniętego meczu</b> — z historii statystyk i bieżących dni, jeden mecz to jeden typ. Po każdym rozliczeniu meczu bilans aktualizuje się sam; mecze oczekujące nie wliczają się do procentu. To skuteczność typów meczów, nie kuponów.</p>
         </details>
+      </section>
+
+
+      <section class="admin-analytics" aria-labelledby="admin-analytics-title">
+        <h3 id="admin-analytics-title">Wejścia na stronę</h3>
+        <p class="secsub">Odsłony, goście, rejestracje i kliknięcia Kup. Bez cookies i bez danych osobowych — tylko Ty to widzisz.</p>
+        <div id="admin-analytics-body"><p class="secsub">Ładuję statystyki wejść…</p></div>
+        <button class="logout-btn" id="refresh-analytics" type="button">Odśwież wejścia</button>
       </section>
 
       <div class="admin-sec">
@@ -4422,7 +4442,7 @@
         <p><b>Co kupujesz:</b> dostęp PRO do analiz piłki i NBA oraz 3 kuponów dziennie na 14 albo 30 dni od aktywacji. Zakup jednorazowy, bez auto-odnowienia i bez zobowiązań. Po zakończeniu pakietu konto samo wraca do Free.</p>
         <p><b>18+ i brak gwarancji:</b> tylko osoby pełnoletnie. Analizy to szacunki prawdopodobieństwa, nie gwarancja wygranej. Analityk nie jest bukmacherem i nie przyjmuje zakładów.</p>
         <p><b>Zwroty i reklamacje:</b> podwójne obciążenie, płatność bez aktywacji PRO albo inny błąd po naszej stronie = pełny zwrot tą samą metodą płatności. Reklamację zgłoś na adres e-mail sprzedawcy z regulaminu na stronie głównej; odpowiadamy w 14 dni. Nie zwracamy za niewykorzystane dni ani za wyniki typów.</p>
-        <p><b>Prywatność:</b> dane płatności (BLIK/karta) obsługuje operator płatności — nie przechowujemy ich. Na koncie trzymamy login, e-mail i status PRO.</p>
+        <p><b>Prywatność:</b> dane płatności (BLIK/karta) obsługuje operator płatności — nie przechowujemy ich. Na koncie trzymamy login, e-mail i status PRO. Wejścia na stronę liczymy anonimowo, bez cookies i bez zapisywania adresu IP — tylko zbiorcze liczby odsłon i źródeł ruchu.</p>
       </div></details>
       <div class="pay-consent">
         <label><input type="checkbox" id="pay-consent-terms"><span>Mam ukończone 18 lat i akceptuję regulamin zakupu PRO oraz zasady zwrotów. Rozumiem, że analizy nie gwarantują wygranej.</span></label>
@@ -6922,6 +6942,71 @@ var STATS_HISTORY = [];
             list.appendChild(li);
           });
         }
+
+        // ---------- analityka wejść (bez cookies, tylko admin widzi) ----------
+        function analyticsSource(){
+          try{
+            var q = new URLSearchParams(location.search);
+            var utm = q.get("utm_source");
+            if(utm) return utm.toLowerCase().slice(0,60);
+            if(document.referrer){
+              var host = new URL(document.referrer).hostname.replace(/^www\./,"");
+              if(host && host !== location.hostname) return host.slice(0,60);
+            }
+          }catch(e){}
+          return "direct";
+        }
+        function trackEvent(event, pkg){
+          try{
+            fetch(SB_URL + "/functions/v1/track-event", {
+              method: "POST", keepalive: true,
+              headers: {"apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json"},
+              body: JSON.stringify({event: event, source: analyticsSource(), package: pkg || null})
+            }).catch(function(){});
+          }catch(e){}
+        }
+        trackEvent("pageview");
+        function anCard(label, val, sub){
+          return '<div class="an-card"><div class="an-label">'+label+'</div><div class="an-val">'+val+'</div><div class="an-sub">'+sub+'</div></div>';
+        }
+        function loadAnalytics(){
+          var box = $("admin-analytics-body");
+          if(!box || !session) return Promise.resolve();
+          return sbFetch("/rest/v1/rpc/analytics_summary", {method:"POST", token: session.access_token, body:{}})
+            .then(function(d){
+              var per = d.periods || {};
+              function row(k){ return per[k] || {pageviews:0,visitors:0,signups:0,buy_clicks:0}; }
+              var t=row("today"), w=row("d7"), m=row("d30");
+              var html = '<div class="an-grid">'
+                + anCard("Goście dziś", t.visitors, t.pageviews + " odsłon")
+                + anCard("Goście 7 dni", w.visitors, w.pageviews + " odsłon")
+                + anCard("Goście 30 dni", m.visitors, m.pageviews + " odsłon")
+                + anCard("Rejestracje 30 dni", m.signups, "dziś: " + t.signups)
+                + anCard("Kliknięcia Kup 30 dni", m.buy_clicks, "dziś: " + t.buy_clicks)
+                + anCard("Konta łącznie", d.accounts_total, "w tym PRO/admin: " + d.accounts_pro)
+                + '</div>';
+              var src = d.sources_30d || [];
+              if(src.length){
+                html += '<h4>Skąd wchodzą (30 dni)</h4><table class="an-table"><tr><th>Źródło</th><th>Goście</th><th>Odsłony</th></tr>'
+                  + src.map(function(r){ return '<tr><td>'+escText(r.source)+'</td><td>'+r.visitors+'</td><td>'+r.pageviews+'</td></tr>'; }).join("")
+                  + '</table><p class="secsub">TikTok liczysz linkiem z bio: dodaj na końcu adresu ?utm_source=tiktok, a wejścia pokażą się tu jako „tiktok”.</p>';
+              }
+              var daily = (d.daily_14d || []).filter(function(r){ return r.pageviews || r.signups || r.buy_clicks; });
+              if(daily.length){
+                html += '<h4>Ostatnie dni</h4><table class="an-table"><tr><th>Dzień</th><th>Goście</th><th>Odsłony</th><th>Rejestracje</th><th>Kup</th></tr>'
+                  + daily.slice().reverse().map(function(r){ return '<tr><td>'+escText(r.day)+'</td><td>'+r.visitors+'</td><td>'+r.pageviews+'</td><td>'+r.signups+'</td><td>'+r.buy_clicks+'</td></tr>'; }).join("")
+                  + '</table>';
+              }
+              if(d.since) html += '<p class="secsub">Licznik działa od ' + escText(String(d.since).slice(0,10)) + '.</p>';
+              box.innerHTML = html;
+            }).catch(function(){
+              box.innerHTML = '<p class="secsub">Nie udało się pobrać statystyk wejść. Kliknij „Odśwież wejścia”.</p>';
+            });
+        }
+        var refreshAnalyticsBtn = $("refresh-analytics");
+        if(refreshAnalyticsBtn) refreshAnalyticsBtn.addEventListener("click", function(){
+          if(current && current.role === "admin") loadAnalytics();
+        });
         function loadAccounts(){
           return profilesFetch("/rest/v1/profiles?select=id,login,role,created_at,must_reset,email&order=created_at.asc")
             .then(function(rows){
@@ -6932,6 +7017,7 @@ var STATS_HISTORY = [];
                 return a.createdAt - b.createdAt;
               });
               renderAccounts();
+              loadAnalytics();
               return accounts;
             });
         }
@@ -7300,6 +7386,7 @@ var STATS_HISTORY = [];
             ? e.target.closest("[data-buy]") : null;
           if(btn){
             e.preventDefault();
+            trackEvent("buy_click", btn.getAttribute("data-buy"));
             startBuy(btn.getAttribute("data-buy"));
           }
         });
@@ -7504,6 +7591,7 @@ var STATS_HISTORY = [];
               return finishLogin(login, pass);
             });
           }).then(function(){
+            trackEvent("signup");
             errorEl.hidden = true;
             form.reset();
             $("register-form").hidden = true;
