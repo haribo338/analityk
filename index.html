@@ -39,6 +39,24 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a08'/%3E%3Ctext x='30' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='900' fill='%23f2f7ee' text-anchor='middle'%3EA%3C/text%3E%3Ccircle cx='47' cy='42' r='5' fill='%23b6ff2e'/%3E%3C/svg%3E" />
     <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Analityk%20by%20haribo%22%2C%22short_name%22%3A%22Analityk%22%2C%22lang%22%3A%22pl%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23060a08%22%2C%22theme_color%22%3A%22%23060a08%22%2C%22start_url%22%3A%22.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%252064%252064'%253E%253Crect%2520width%3D'64'%2520height%3D'64'%2520rx%3D'14'%2520fill%3D'%2523060a08'%2F%253E%253Ctext%2520x%3D'30'%2520y%3D'44'%2520font-family%3D'Arial'%2520font-size%3D'36'%2520font-weight%3D'900'%2520fill%3D'%2523f2f7ee'%2520text-anchor%3D'middle'%253EA%253C%2Ftext%253E%253Ccircle%2520cx%3D'47'%2520cy%3D'42'%2520r%3D'5'%2520fill%3D'%2523b6ff2e'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
     <title>Analityk by haribo — analizy piłki i NBA</title>
+    <script>
+      /* Google AdSense — jedyne miejsce konfiguracji reklam.
+         Reklamy są WYŁĄCZONE. Włącz dopiero po akceptacji konta AdSense
+         i utworzeniu jednostek reklamowych: ustaw enabled:true oraz wpisz
+         prawdziwy identyfikator wydawcy (publisherId) i identyfikatory
+         jednostek (slots.landing, slots.free). Dopóki enabled=false albo
+         brakuje identyfikatorów, strona nie ładuje żadnego skryptu
+         reklamowego, nie pokazuje ramek reklam ani banera cookies.
+         Po włączeniu reklamy widzą tylko wylogowani (landing) i konto
+         Free — nigdy PRO ani admin — i dopiero po zgodzie na cookies
+         reklamowe. Tylko ręczne jednostki: maksymalnie 1 slot na landingu
+         i 1 slot dla konta Free, bez reklam automatycznych. */
+      window.ANALITYK_ADSENSE = {
+        enabled: false,
+        publisherId: "",
+        slots: { landing: "", free: "" }
+      };
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Barlow+Condensed:ital,wght@1,600;1,700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -3727,6 +3745,42 @@
         button.counter,button.counter .expand-hint .chev{transition:none}
         button.counter:active{transform:none}
       }
+
+      /* ===== Google AdSense (przygotowanie): sloty, zgoda cookies, O serwisie =====
+         Przy wyłączonej konfiguracji sloty i baner są ukryte (hidden),
+         więc nie zajmują miejsca i nie powodują przesunięć układu. */
+      .ad-slot[hidden],.ad-consent[hidden],[data-cookie-settings-row][hidden]{display:none!important}
+      .ad-slot{margin:48px auto 4px;max-width:760px;text-align:center}
+      .ad-slot .ad-label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+      .ad-slot .ad-box{min-height:250px;border:1px solid var(--line);border-radius:16px;
+        background:var(--panel);display:flex;align-items:center;justify-content:center;overflow:hidden}
+      .ad-slot .ad-box ins{width:100%}
+      main .ad-slot{margin:40px auto 0;max-width:728px}
+      html[data-hatch-view="widget"] .ad-slot,
+      html[data-hatch-view="widget"] .ad-consent{display:none!important}
+      .ad-consent{position:fixed;left:14px;right:14px;z-index:70;max-width:680px;margin:0 auto;
+        bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+        background:#101613;border:1px solid var(--line);border-radius:18px;padding:16px 18px;
+        box-shadow:0 24px 60px -24px rgba(0,0,0,.85)}
+      @media(min-width:760px){.ad-consent{bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+      .ad-consent h2{margin:0;font-size:1rem;font-weight:900}
+      .ad-consent p{margin:8px 0 0;color:#cbd3ca;font-size:.9rem;line-height:1.6}
+      .ad-consent p a{color:var(--lime)}
+      .ad-consent-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+      .ad-consent-btns button{flex:1 1 180px;min-height:48px;border-radius:12px;font-weight:800;
+        font-size:.95rem;padding:12px 16px;cursor:pointer}
+      .ad-consent-accept{background:var(--lime);border:1px solid var(--lime);color:#0a1405}
+      .ad-consent-reject{background:transparent;border:1px solid var(--line);color:var(--ink)}
+      .cookie-settings-btn{background:none;border:0;padding:6px 2px;min-height:40px;color:var(--lime);
+        font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+      .about-box{margin-top:26px;background:linear-gradient(180deg,#0f1a12,#0b130d);
+        border:1px solid rgba(182,255,46,.35);border-radius:20px;padding:22px}
+      .about-box p{margin:0;color:#cbd3ca;line-height:1.7;font-size:.98rem;max-width:82ch}
+      .about-box p + p{margin-top:14px}
+      .about-box b{color:var(--ink)}
+      .about-box a{color:var(--lime)}
+      @media(min-width:760px){.about-box{padding:28px}}
     </style>
   </head>
   <body data-tab="analiza">
@@ -4019,6 +4073,21 @@
         </div>
       </section>
 
+      <div class="ad-slot" data-ad-placement="landing" role="complementary" aria-label="Reklama" hidden>
+        <span class="ad-label">Reklama</span>
+        <div class="ad-box"></div>
+      </div>
+
+      <section class="lp-section" id="lp-o-serwisie" aria-label="O serwisie Analityk">
+        <h2 class="lp-h2">O serwisie</h2>
+        <p class="lp-h2sub">Czym jest Analityk i jak powstają analizy — wprost, bez obietnic.</p>
+        <div class="about-box">
+          <p><b>Analityk by haribo</b> to serwis informacyjny z analizami meczów piłki nożnej i NBA dla osób pełnoletnich (18+). Nie jesteśmy bukmacherem, nie przyjmujemy zakładów i nie wypłacamy wygranych. Pokazujemy typ, szacowaną szansę w procentach, radar value (Value / Słaby kurs) i uzasadnienie „Dlaczego ten typ”, żebyś sam mógł ocenić, czy dany kurs ma sens.</p>
+          <p>Każdy mecz ocenia <b>10 analityków</b>: forma, mecze bezpośrednie (H2H), kontuzje i składy, xG / jakość okazji, strzelcy nazwiskami, kartki i sędzia, zmęczenie i terminarz, pogoda i tempo, kursy i value oraz adwokat diabła, czyli to, co może pójść źle. Końcowy procent to średnia ich ocen, a rozrzut pokazujemy na karcie meczu. Analizy, składy, kontuzje i kursy <b>aktualizujemy co godzinę</b>; zakończone mecze znikają z Analizy, a ich wyniki zostają w historii skuteczności.</p>
+          <p>Konto darmowe widzi pełną analizę <b>2 meczów co 12 godzin</b> (losowania o 00:00 i 12:00 czasu polskiego; najpierw piłka, braki uzupełnia NBA). PRO odblokowuje wszystkie mecze i 3 kupony dziennie. Żadna analiza <b>nie gwarantuje wygranej ani zysku</b> — procent to szacunek prawdopodobieństwa, a przeszła skuteczność nie gwarantuje przyszłych wyników. Graj odpowiedzialnie, tylko za kwoty, które możesz stracić. Kontakt: <a href="mailto:analitykbiznes@gmail.com">analitykbiznes@gmail.com</a>.</p>
+        </div>
+      </section>
+
       <section class="lp-section" id="lp-regulamin" aria-label="Regulamin, zwroty i zasady PRO">
         <h2 class="lp-h2">Regulamin, zwroty i zasady PRO</h2>
         <p class="lp-h2sub">Krótko i po ludzku — te zasady akceptujesz przed zakupem PRO. 18+</p>
@@ -4043,7 +4112,10 @@
           </div></details>
           <details><summary>Prywatność w skrócie</summary><div class="faq-body">
             <p>Na koncie przechowujemy login, adres e-mail (do logowania i resetu hasła) oraz status i termin PRO. Dane płatności (BLIK/karta) obsługuje operator płatności — nie widzimy i nie przechowujemy danych Twojej karty.</p>
-            <p>Sesję logowania zapisujemy lokalnie w Twojej przeglądarce, żebyś nie musiał logować się przy każdej wizycie. Nie sprzedajemy danych osobowych. W sprawie dostępu do danych, poprawienia ich albo usunięcia konta napisz na adres e-mail <a href="mailto:analitykbiznes@gmail.com">analitykbiznes@gmail.com</a>. Administratorem danych jest Analityk (kontakt: <a href="mailto:analitykbiznes@gmail.com">analitykbiznes@gmail.com</a>).</p>
+            <p>Sesję logowania zapisujemy lokalnie w Twojej przeglądarce, żebyś nie musiał logować się przy każdej wizycie. Wejścia na stronę liczymy anonimowo, bez cookies i bez zapisywania adresu IP — tylko zbiorcze liczby odsłon i źródeł ruchu. Nie sprzedajemy danych osobowych. W sprawie dostępu do danych, poprawienia ich albo usunięcia konta napisz na adres e-mail <a href="mailto:analitykbiznes@gmail.com">analitykbiznes@gmail.com</a>. Administratorem danych jest Analityk (kontakt: <a href="mailto:analitykbiznes@gmail.com">analitykbiznes@gmail.com</a>).</p>
+            <p><b>Cookies i reklamy:</b> obecnie nie używamy cookies reklamowych i nie ładujemy żadnego skryptu reklamowego. Dopiero po włączeniu reklam Google AdSense w serwisie mogą pojawić się reklamy — wyłącznie dla osób wylogowanych i na koncie darmowym (Free), nigdy na koncie PRO ani admina. Reklamy oznaczymy etykietą „Reklama”.</p>
+            <p>Po włączeniu reklam Google i jego partnerzy mogą używać cookies oraz podobnych identyfikatorów do wyświetlania i pomiaru reklam, a personalizacja reklam będzie odbywać się <b>tylko za Twoją zgodą</b>. Przed wyrażeniem zgody nie ładujemy skryptu reklamowego Google; odrzucenie zgody oznacza brak reklam i brak tego skryptu. Swój wybór zapiszemy lokalnie w Twojej przeglądarce.</p>
+            <p>Zgodę możesz w każdej chwili zmienić albo odwołać w „Ustawieniach cookies” w stopce strony (link pojawi się po włączeniu reklam). Odwołanie zgody wyłącza reklamy w serwisie; cookies zapisane wcześniej przez Google możesz dodatkowo usunąć w ustawieniach swojej przeglądarki. Zasady reklam Google opisuje strona <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">policies.google.com/technologies/ads</a>, a personalizacją reklam zarządzasz też na <a href="https://adssettings.google.com/" target="_blank" rel="noopener">adssettings.google.com</a>.</p>
           </div></details>
         </div>
       </section>
@@ -4059,7 +4131,8 @@
 
       <footer class="lp-foot">
         <p><b>18+ Graj odpowiedzialnie.</b> Analityk by haribo to serwis informacyjny — analizy i szacowane prawdopodobieństwa, bez gwarancji wyniku. Nie jesteśmy bukmacherem i nie przyjmujemy zakładów. Kursy są orientacyjne i mogą się zmienić. Graj tylko za kwoty, które możesz stracić, ustal własny limit i nigdy nie odrabiaj strat. Zakłady to rozrywka, nie sposób na zarobek. Przeszła skuteczność nie gwarantuje przyszłych wyników.</p>
-        <p><a href="#lp-regulamin">Regulamin zakupu PRO</a> · <a href="#lp-regulamin">Zwroty i reklamacje</a> · <a href="#lp-regulamin">Prywatność</a> · <a href="#lp-cennik">Cennik</a> · Kontakt: <a href="mailto:analitykbiznes@gmail.com">analitykbiznes@gmail.com</a></p>
+        <p><a href="#lp-regulamin">Regulamin zakupu PRO</a> · <a href="#lp-regulamin">Zwroty i reklamacje</a> · <a href="#lp-regulamin">Prywatność</a> · <a href="#lp-o-serwisie">O serwisie</a> · <a href="#lp-cennik">Cennik</a> · Kontakt: <a href="mailto:analitykbiznes@gmail.com">analitykbiznes@gmail.com</a></p>
+        <p data-cookie-settings-row hidden><button type="button" class="cookie-settings-btn" data-cookie-settings>Ustawienia cookies</button></p>
       </footer>
       </div>
       <div class="lp-sticky-cta">
@@ -4510,6 +4583,11 @@
       </details>
       </section>
 
+      <div class="ad-slot" data-ad-placement="free" role="complementary" aria-label="Reklama" hidden>
+        <span class="ad-label">Reklama</span>
+        <div class="ad-box"></div>
+      </div>
+
       <footer>
         <details class="catalog">
           <summary><span class="cat-title">Jak to liczymy</span><span class="cat-hint">radar value · chipy</span></summary>
@@ -4522,6 +4600,7 @@
           </div>
         </details>
         <p class="foot-note">Kursy orientacyjne, mogą się zmienić. Analiza informacyjna, bez gwarancji wyniku — graj odpowiedzialnie, tylko za kwoty, które możesz stracić, i nie odrabiaj strat. 18+</p>
+        <p data-cookie-settings-row hidden><button type="button" class="cookie-settings-btn" data-cookie-settings>Ustawienia cookies</button></p>
       </footer>
     </main>
 
@@ -4549,6 +4628,15 @@
         <button class="lp-btn primary" type="button" id="pay-confirm" disabled>Zapłać 49,99 zł — BLIK / karta</button>
       </div>
     </dialog>
+
+    <section class="ad-consent" id="ad-consent" aria-label="Zgoda na cookies reklamowe" hidden>
+      <h2>Cookies reklamowe</h2>
+      <p>Jeśli zaakceptujesz, pokażemy reklamy Google AdSense — tylko wylogowanym i na koncie Free, nigdy PRO ani adminowi. Google i jego partnerzy mogą wtedy używać cookies i podobnych identyfikatorów do wyświetlania, pomiaru i personalizacji reklam. Jeśli odrzucisz, nie ładujemy skryptu reklamowego. Wybór zmienisz w „Ustawieniach cookies” w stopce. Szczegóły: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">zasady reklam Google</a>.</p>
+      <div class="ad-consent-btns">
+        <button type="button" class="ad-consent-accept" id="ad-consent-accept">Akceptuję reklamy</button>
+        <button type="button" class="ad-consent-reject" id="ad-consent-reject">Odrzucam</button>
+      </div>
+    </section>
 
     <script>
       
@@ -7608,7 +7696,7 @@ var STATS_HISTORY = [];
             var url = data && (data.url || data.checkout_url ||
                                data.checkoutUrl || data.session_url);
             if(url && /^https:\/\//i.test(url)){
-              location.href = url;
+              window.location.assign(url);
               return;
             }
             throw new Error("Brak adresu płatności w odpowiedzi serwera");
@@ -8990,6 +9078,195 @@ var STATS_HISTORY = [];
           if(sum) sum.focus();
         }
       });
+    })();
+    </script>
+
+    <script>
+    /* Google AdSense — ładowanie reklam (przygotowanie, domyślnie wyłączone).
+       Konfiguracja: window.ANALITYK_ADSENSE w <head>. Przy enabled=false albo
+       bez prawdziwego publisherId/slotów ten kod kończy się od razu: brak
+       skryptu Google, brak banera cookies, sloty ukryte, zero przesunięć.
+       Po włączeniu: reklamy tylko dla wylogowanych (landing) i konta Free
+       (zakładka Analiza, slot przed stopką), nigdy PRO/admin, dopiero po
+       zgodzie na cookies reklamowe i gdy slot zbliża się do ekranu.
+       Nazwa klasy/skryptu Google jest składana dynamicznie, żeby przy
+       wyłączonej konfiguracji w HTML nie było kodu reklamowego ani ID. */
+    (function(){
+      "use strict";
+      var cfg = window.ANALITYK_ADSENSE || {};
+      var slotsCfg = cfg.slots || {};
+      function clean(v){ return typeof v === "string" ? v.trim() : ""; }
+      var publisherId = clean(cfg.publisherId);
+      if(cfg.enabled !== true || !publisherId || /\s/.test(publisherId)) return;
+
+      var placements = [
+        { name: "landing", slotId: clean(slotsCfg.landing),
+          el: document.querySelector('[data-ad-placement="landing"]'),
+          loaded: false, observer: null },
+        { name: "free", slotId: clean(slotsCfg.free),
+          el: document.querySelector('[data-ad-placement="free"]'),
+          loaded: false, observer: null }
+      ].filter(function(p){
+        return !!p.el && !!p.slotId && !/\s/.test(p.slotId);
+      });
+      if(!placements.length) return;
+
+      var CONSENT_KEY = "analityk-ad-consent-v1";
+      var AD_CLASS = "adsby" + "google";
+      var banner = document.getElementById("ad-consent");
+      var scriptState = "idle"; /* idle | loading | loaded | failed */
+      var scriptQueue = [];
+
+      Array.prototype.forEach.call(
+        document.querySelectorAll("[data-cookie-settings-row]"),
+        function(row){ row.hidden = false; }
+      );
+
+      function consent(){
+        try{ return localStorage.getItem(CONSENT_KEY); }catch(e){ return null; }
+      }
+      function setConsent(value){
+        try{ localStorage.setItem(CONSENT_KEY, value); }catch(e){}
+      }
+      function isWidget(){
+        return document.documentElement.getAttribute("data-hatch-view") === "widget";
+      }
+      function eligible(p){
+        if(isWidget()) return false;
+        var b = document.body;
+        if(b.classList.contains("role-pro") ||
+           b.classList.contains("role-admin") ||
+           b.classList.contains("must-reset")) return false;
+        if(p.name === "landing") return !b.classList.contains("authed");
+        if(p.name === "free"){
+          return b.classList.contains("authed") &&
+                 b.classList.contains("role-free") &&
+                 b.getAttribute("data-tab") === "analiza";
+        }
+        return false;
+      }
+      function loadScript(done){
+        if(scriptState === "loaded"){ done(); return; }
+        if(scriptState === "failed") return;
+        if(scriptState === "loading"){ scriptQueue.push(done); return; }
+        scriptState = "loading";
+        scriptQueue = [done];
+        var s = document.createElement("script");
+        s.async = true;
+        s.crossOrigin = "anonymous";
+        s.src = "https://pagead2.googlesyndication.com/pagead/js/" + AD_CLASS +
+                ".js?client=" + encodeURIComponent(publisherId);
+        s.onload = function(){
+          scriptState = "loaded";
+          var queue = scriptQueue;
+          scriptQueue = [];
+          queue.forEach(function(fn){ fn(); });
+        };
+        s.onerror = function(){
+          scriptState = "failed";
+          scriptQueue = [];
+          refresh();
+        };
+        document.head.appendChild(s);
+      }
+      function fillSlot(p){
+        if(p.loaded || consent() !== "accepted" || !eligible(p)) return;
+        loadScript(function(){
+          if(p.loaded || consent() !== "accepted" || !eligible(p) || p.el.hidden) return;
+          var box = p.el.querySelector(".ad-box");
+          if(!box) return;
+          box.innerHTML = "";
+          var ins = document.createElement("ins");
+          ins.className = AD_CLASS;
+          ins.style.display = "block";
+          ins.setAttribute("data-ad-client", publisherId);
+          ins.setAttribute("data-ad-slot", p.slotId);
+          ins.setAttribute("data-ad-format", "auto");
+          ins.setAttribute("data-full-width-responsive", "true");
+          box.appendChild(ins);
+          p.loaded = true;
+          try{ (window[AD_CLASS] = window[AD_CLASS] || []).push({}); }catch(e){}
+        });
+      }
+      function activate(p){
+        p.el.hidden = false;
+        if(p.loaded) return;
+        if("IntersectionObserver" in window){
+          if(!p.observer){
+            p.observer = new IntersectionObserver(function(entries){
+              entries.forEach(function(entry){
+                if(entry.isIntersecting){
+                  if(p.observer) p.observer.disconnect();
+                  fillSlot(p);
+                }
+              });
+            }, { rootMargin: "600px 0px" });
+          }
+          p.observer.observe(p.el);
+        }else{
+          fillSlot(p);
+        }
+      }
+      function deactivate(p, removeContent){
+        if(p.observer) p.observer.disconnect();
+        p.el.hidden = true;
+        if(removeContent){
+          var box = p.el.querySelector(".ad-box");
+          if(box) box.innerHTML = "";
+          p.loaded = false;
+        }
+      }
+      function refresh(){
+        var choice = consent();
+        var b = document.body;
+        var privileged = b.classList.contains("role-pro") ||
+                         b.classList.contains("role-admin");
+        var anyEligible = placements.some(eligible);
+        if(banner){
+          var forced = banner.getAttribute("data-force-open") === "1";
+          banner.hidden = !(forced ||
+            (choice !== "accepted" && choice !== "rejected" && anyEligible));
+        }
+        placements.forEach(function(p){
+          if(choice === "accepted" && scriptState !== "failed" && eligible(p)){
+            activate(p);
+          }else{
+            /* PRO/admin, brak zgody albo błąd skryptu: usuń treść reklamy.
+               Sama zmiana zakładki/logowanie na Free tylko ukrywa slot. */
+            deactivate(p, choice !== "accepted" || privileged ||
+                          scriptState === "failed");
+          }
+        });
+      }
+      function choose(value){
+        setConsent(value);
+        if(banner) banner.removeAttribute("data-force-open");
+        refresh();
+      }
+      var acceptBtn = document.getElementById("ad-consent-accept");
+      var rejectBtn = document.getElementById("ad-consent-reject");
+      if(acceptBtn) acceptBtn.addEventListener("click", function(){ choose("accepted"); });
+      if(rejectBtn) rejectBtn.addEventListener("click", function(){ choose("rejected"); });
+      Array.prototype.forEach.call(
+        document.querySelectorAll("[data-cookie-settings]"),
+        function(btn){
+          btn.addEventListener("click", function(){
+            if(!banner) return;
+            banner.setAttribute("data-force-open", "1");
+            banner.hidden = false;
+            var target = consent() === "accepted" ? rejectBtn : acceptBtn;
+            if(target) target.focus();
+          });
+        }
+      );
+      /* Zmiana roli (Free -> PRO/admin), logowanie/wylogowanie i zmiana
+         zakładki od razu ukrywają albo pokazują sloty. */
+      if("MutationObserver" in window){
+        new MutationObserver(refresh).observe(document.body, {
+          attributes: true, attributeFilter: ["class", "data-tab"]
+        });
+      }
+      refresh();
     })();
     </script>
   </body>
