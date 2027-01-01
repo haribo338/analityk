@@ -26,7 +26,9 @@
     <meta name="color-scheme" content="dark" />
     <meta name="description" content="Analityk by haribo — analizy piłki nożnej i NBA aktualizowane co godzinę. Każdy mecz ocenia 10 analityków: typ, szacowana szansa w procentach, radar value (Value / Słaby kurs) i uzasadnienie. Konto darmowe: pełna analiza 2 meczów co 12 godzin. 18+, bez gwarancji wygranej." />
     <meta name="theme-color" content="#060a08" />
+    <link rel="canonical" href="https://analitykbyharibo.pl/" />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://analitykbyharibo.pl/" />
     <meta property="og:locale" content="pl_PL" />
     <meta property="og:site_name" content="Analityk by haribo" />
     <meta property="og:title" content="Analityk by haribo — analizy piłki i NBA" />
@@ -8139,7 +8141,7 @@ var STATS_HISTORY = [];
           // Komunikat zawsze neutralny — nie ujawniamy, czy konto istnieje.
           sbFetch("/auth/v1/recover", {
             method: "POST",
-            body: { email: email, redirect_to: "https://haribo338.github.io/analityk/" }
+            body: { email: email, redirect_to: window.location.origin + "/" }
           }).catch(function(){}).then(function(){
             msg.textContent = "Jeśli konto z tym adresem istnieje, wysłaliśmy na niego link do ustawienia nowego hasła. Sprawdź skrzynkę (także spam) — link działa przez godzinę.";
             msg.className = "auth-msg";
@@ -8190,7 +8192,7 @@ var STATS_HISTORY = [];
           }).then(function(){
             return sbFetch("/auth/v1/user", {
               method: "PUT", token: session.access_token,
-              body: { email: email, email_redirect_to: "https://haribo338.github.io/analityk/" }
+              body: { email: email, email_redirect_to: window.location.origin + "/" }
             });
           }).then(function(){
             // NIE zapisujemy nowego adresu w profilu przed potwierdzeniem.
