@@ -4410,6 +4410,7 @@
         <p class="secsub">Odsłony, goście, rejestracje i kliknięcia Kup. Bez cookies i bez danych osobowych — tylko Ty to widzisz.</p>
         <div id="admin-analytics-body"><p class="secsub">Ładuję statystyki wejść…</p></div>
         <button class="logout-btn" id="refresh-analytics" type="button">Odśwież wejścia</button>
+        <p class="secsub" id="admin-analytics-status" role="status" aria-live="polite"></p>
       </section>
 
       <div class="admin-sec">
@@ -7181,10 +7182,27 @@ var STATS_HISTORY = [];
         function anCard(label, val, sub){
           return '<div class="an-card"><div class="an-label">'+label+'</div><div class="an-val">'+val+'</div><div class="an-sub">'+sub+'</div></div>';
         }
+        var analyticsLoading = false;
+        var analyticsLoaded = false;
+        function analyticsStatus(text){
+          var el = $("admin-analytics-status");
+          if(el) el.textContent = text || "";
+        }
         function loadAnalytics(){
           var box = $("admin-analytics-body");
-          if(!box || !session) return Promise.resolve();
-          return sbFetch("/rest/v1/rpc/analytics_summary", {method:"POST", token: session.access_token, body:{}})
+          if(!box) return Promise.resolve(false);
+          if(!session || !current || current.role !== "admin"){
+            analyticsStatus("Zaloguj się jako admin, żeby odświeżyć wejścia.");
+            return Promise.resolve(false);
+          }
+          if(analyticsLoading) return Promise.resolve(false);
+          analyticsLoading = true;
+          var btn = $("refresh-analytics");
+          if(btn){ btn.disabled = true; btn.textContent = "Odświeżam…"; }
+          analyticsStatus("Odświeżam statystyki wejść…");
+          // profilesFetch odświeża token przed zapytaniem i ponawia raz po 401 —
+          // surowy sbFetch z wygasłym tokenem kończył się błędem bez retry.
+          return profilesFetch("/rest/v1/rpc/analytics_summary", {method:"POST", body:{}})
             .then(function(d){
               var per = d.periods || {};
               function row(k){ return per[k] || {pageviews:0,visitors:0,signups:0,buy_clicks:0}; }
@@ -7211,13 +7229,35 @@ var STATS_HISTORY = [];
               }
               if(d.since) html += '<p class="secsub">Licznik działa od ' + escText(String(d.since).slice(0,10)) + '.</p>';
               box.innerHTML = html;
-            }).catch(function(){
-              box.innerHTML = '<p class="secsub">Nie udało się pobrać statystyk wejść. Kliknij „Odśwież wejścia”.</p>';
+              analyticsLoaded = true;
+              var now = new Date();
+              var hh = String(now.getHours()).padStart(2,"0");
+              var mm = String(now.getMinutes()).padStart(2,"0");
+              var ss = String(now.getSeconds()).padStart(2,"0");
+              analyticsStatus("Odświeżono o " + hh + ":" + mm + ":" + ss + ".");
+              return true;
+            }).catch(function(err){
+              if(!analyticsLoaded){
+                box.innerHTML = '<p class="secsub">Nie udało się pobrać statystyk wejść. Kliknij „Odśwież wejścia”.</p>';
+              }
+              analyticsStatus("Nie udało się odświeżyć wejść" +
+                (err && err.status ? " (błąd " + err.status + ")" : "") +
+                ". Sprawdź połączenie i kliknij jeszcze raz.");
+              return false;
+            }).then(function(ok){
+              analyticsLoading = false;
+              var b = $("refresh-analytics");
+              if(b){ b.disabled = false; b.textContent = "Odśwież wejścia"; }
+              return ok;
             });
         }
-        var refreshAnalyticsBtn = $("refresh-analytics");
-        if(refreshAnalyticsBtn) refreshAnalyticsBtn.addEventListener("click", function(){
+        // Delegacja: handler działa też, gdyby sekcja admina została przebudowana.
+        document.addEventListener("click", function(e){
+          var t = e.target;
+          var btn = t && t.closest ? t.closest("#refresh-analytics") : null;
+          if(!btn) return;
           if(current && current.role === "admin") loadAnalytics();
+          else analyticsStatus("Zaloguj się jako admin, żeby odświeżyć wejścia.");
         });
         function loadAccounts(){
           return profilesFetch("/rest/v1/profiles?select=id,login,role,created_at,must_reset,email&order=created_at.asc")
